@@ -2,12 +2,12 @@
 
 ## Current phase · Mochi desktop release 0.1.2
 
-- Added three selectable original local timer scenes, saved with backward compatible settings; theme defaults select moonlight or meadow until the user makes an explicit choice.
+- Added three selectable local timer scenes with backward-compatible settings. The theme selects moonlight or meadow until the user chooses an illustration. An explicit scene keeps its text colors when the app theme changes.
 - Replaced the navy desktop chrome with warm charcoal Dark and vanilla paper Light across all views. Added a default Mochi accent and visible Settings swatches while preserving saved Teal, Blue, Violet, OLED, and System options.
 - Replaced rounded UI boxes with square edges across scenes, panels, navigation, controls, forms, dialogs, planner, charts, mini, and focus. Today secondary sections use dividers instead of cards.
 - The timer scene now shows the subject its idle Start button will start. First use opens the subject editor from the scene. Mochi has static expressions for timer states and a brief completion reaction.
 - Today now shows goal progress before the first star, time remaining, scheduled subject markers, and the active task. Planner shares the subject markers.
-- 0.1.2 TypeScript, ESLint, 19 unit tests, source Electron workflow, and unpacked Electron workflow passed with disposable profiles. Scene selection, settings persistence, pre-star goal progress, four window widths, square computed radii, timer, planner, mini, focus, backup, and relaunch are covered. Dark, Light, moonlit, meadow, nook, and planner screenshots were inspected in `artifacts/screens`.
+- 0.1.2 TypeScript, ESLint, 19 unit tests, source Electron workflow, and unpacked Electron workflow passed with disposable profiles. Scene selection, settings persistence, pre-star goal progress, all three scene foreground colors across Dark and Light, single-row stars at five window widths, square computed radii, timer, planner, mini, focus, backup, and relaunch are covered. Dark, Light, moonlit, meadow, nook, and planner screenshots were inspected in `artifacts/screens`.
 - Representative palette contrast ratios were computed from the final color tokens: Dark body 15.05:1, Light body 10.18:1, Light muted 5.61:1, unearned stars on sage 4.27:1. This is representative QA, not a full WCAG audit.
 - The final 0.1.2 installer and portable package built successfully. The portable launcher created a healthy SQLite database in a disposable profile; the earlier timeout did not reproduce.
 

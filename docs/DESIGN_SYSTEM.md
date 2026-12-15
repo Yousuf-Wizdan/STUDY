@@ -8,6 +8,10 @@ Dark now uses warm charcoal canvas `#211e22`, panel `#2d292e`, warm ivory ink, a
 
 All box-shaped UI has square corners: scene frame, panels, navigation selection, goal, task rows, buttons, inputs, dialogs, mini timer, charts, and tooltips. Use thin dividers and open sections on Today instead of extra raised cards. Keep the illustration's organic shapes, status dots, star rewards, and circular color swatches.
 
+## Scene readability
+
+Give each illustration its own text and control colors. Switching the surrounding app theme must leave the digits legible. Keep strong lines and changes in brightness away from the middle of the timer. In the campsite, the constellations sit to either side of the digits. In the nook, a single misty window pane sits behind the timer. Goal stars share one row and resize to the available space.
+
 ## Interface references
 
 - [Fluent 2 layout](https://fluent2.microsoft.design/layout): align content to a 4 px spacing base, use whitespace and thin dividers, and let the timer dominate.
@@ -23,7 +27,7 @@ The idle scene shows the exact subject that Start will use. Selecting another su
 
 Mochi is the chosen desktop direction. Use the original cat mark in the shell and the local original cat and landscape SVG artwork in the shared Today and Study Timer scene. Use the bundled Nunito font and keep the gallery as a design record. The timer scene always reads the authoritative `Snapshot` and uses the existing timer actions and subject picker. Today owns the adjacent daily goal stars and scheduled tasks. Stars scale up to 12 (`ceil(goalMinutes / 60)`, capped at 12) and fill by equal fractions of the configured daily goal so non-hour and 13–24h goals complete at the exact target; no goal displays a clear setting prompt.
 
-Dark opens by default with a moonlit blue scene and warm charcoal desktop surfaces. The sun shortcut switches to the exact cream Light palette; the moon returns to Dark. OLED keeps true black, and System follows Windows. Light uses vanilla `#fff8ed`, ink `#263b3d`, sky `#bfe5f7`, yellow `#ffda70`, and meadow greens from the SVG. Dark uses `#211e22` canvas, `#2d292e` surfaces, and a blue scene sky independent of the shell. Controls and scene frames have square corners and a clear thin outline. The face, timer, task, and action must remain readable at 720 px window width and 200% zoom.
+Dark opens by default with a moonlit blue scene and warm charcoal desktop surfaces. The sun shortcut switches to the exact cream Light palette; the moon returns to Dark. OLED keeps true black, and System follows Windows. Light uses vanilla `#fff8ed`, ink `#244341`, a teal `#286f65` primary action, and meadow greens from the SVG. Dark uses `#211e22` canvas, `#2d292e` surfaces, and a blue scene sky independent of the shell. Controls and scene frames have square corners and a clear thin outline. The face, timer, task, and action must remain readable at 720 px window width and 200% zoom.
 
 Planner uses a clickable seven day strip and a paper-like daily note. Focus uses a quiet twilight gradient, except OLED which stays black. Mini, dialogs, and secondary pages share the same font and palette. Keep all metrics grounded in stored sessions and the live timer. An empty day shows actions to add a subject or schedule a task. Keep the optional cloud path separate from local study flows.
 

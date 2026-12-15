@@ -4,9 +4,15 @@ Studyline is an offline Windows study timer, planner, and exam tracker. Start a 
 
 ## Install on Windows
 
-Run `Studyline-Setup-0.1.0.exe` from the release directory and follow the installer. You can also run `Studyline-Portable-0.1.0.exe`. Both use the Studyline profile under your Windows roaming application data folder.
+Run `Studyline-Setup-0.1.2.exe` from the release directory and follow the installer. You can also run `Studyline-Portable-0.1.2.exe`. Both use the Studyline profile under your Windows roaming application data folder.
 
 The build is unsigned. Packaging and verification status appears in [TASKS.md](TASKS.md).
+
+## Choose your study space
+
+Open the palette button in the top left of the timer to choose **Moonlit campsite**, **Sunny meadow**, or **Rainy study nook**. Studyline remembers your choice across restarts. Until you choose a scene, the artwork follows your theme.
+
+Use the sun or moon in the title bar to switch between Light and Dark. **Settings → Appearance** also offers OLED, System and accent colors. Select **Mochi** for apricot controls in Dark and teal controls in Light. Existing profiles keep their saved accent.
 
 ## Start studying
 
