@@ -42,9 +42,13 @@ try{
     assert.ok(layout?.clockFits,'Clock must fit inside scene container')
     assert.ok((layout?.gap??0)>=24,`Expected >=24px gap between controls and cat, got ${layout?.gap}`)
   }
-  for(const width of [720,800,1101,1450]){
+  for(const width of [720,800,1101,1310,1450]){
     await page.setViewportSize({width,height:width===800?700:950})
     await checkSceneLayout()
+    assert.ok(await page.locator('.mochi-stars').evaluate(el=>{
+      const stars=[...el.children].map(star=>star.getBoundingClientRect())
+      return stars.length===8 && stars.every(s=>s.top===stars[0].top && s.right<=el.getBoundingClientRect().right+1)
+    }),'Daily stars should fit on one row at '+width+'px')
     if(width===800)await page.screenshot({path:join(shots,'dashboard-small.png'),animations:'disabled'})
   }
   await page.getByRole('button',{name:'Switch to dark theme'}).click()
@@ -100,6 +104,7 @@ try{
   await page.locator('.mochi-scene').getByRole('button',{name:'Start Algorithms',exact:true}).click()
   await waitState(state=>state.elapsed>1000)
   assert.equal((await api()).active.status,'running')
+  assert.equal(await page.locator('.mochi-task').textContent(),(await api()).active.category)
   await page.locator('.mochi-scene').getByRole('button',{name:'Pause',exact:true}).click()
   assert.equal((await api()).active.status,'paused')
   await page.locator('.mochi-scene').getByRole('button',{name:'Resume',exact:true}).click()
@@ -123,6 +128,7 @@ try{
   await page.getByRole('checkbox',{name:'Complete Graph algorithms'}).uncheck()
   await page.getByRole('button',{name:'Start Graph algorithms'}).click()
   assert.equal((await api()).active.taskId,(await api()).data.tasks[0].id)
+  await shot('studying')
   await navigate('Study Timer')
   await shot('timer')
   const opened=app.waitForEvent('window')
