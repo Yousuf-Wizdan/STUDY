@@ -66,11 +66,15 @@ button:disabled{cursor:wait;opacity:.6}
 
 /* Mochi desktop identity */
 @font-face{font-family:Nunito;src:url('./art/nunito.woff2') format('woff2');font-style:normal;font-weight:200 900;font-display:swap}
-:root,[data-theme="Dark"]{--canvas:#172433;--surface:#223346;--hover:#30485b;--divider:#607484;--ink:#fff7dd;--muted:#c7d5dc;--accent:#ffd76e;--on-accent:#263b3d;--sky:#344e71;--scene-ink:#fff8df;color-scheme:dark}
-[data-theme="Light"]{--canvas:#fff9e9;--surface:#fffdf4;--hover:#f9e5c1;--divider:#a6a99a;--ink:#263b3d;--muted:#536767;--accent:#ffda70;--on-accent:#263b3d;--sky:#bfe5f7;--scene-ink:#263b3d;color-scheme:light}
-[data-theme="OLED"]{--canvas:#000;--surface:#10191d;--hover:#223038;--divider:#5b6a70;--ink:#fff7e5;--muted:#c8d4d3;--accent:#ffda70;--on-accent:#263b3d;--sky:#182833;--scene-ink:#fff7e5;color-scheme:dark}
-@media(prefers-color-scheme:light){[data-theme="System"]{--canvas:#fff9e9;--surface:#fffdf4;--hover:#f9e5c1;--divider:#a6a99a;--ink:#263b3d;--muted:#536767;--accent:#ffda70;--on-accent:#263b3d;--sky:#bfe5f7;--scene-ink:#263b3d;color-scheme:light}}
-@media(prefers-color-scheme:dark){[data-theme="System"]{--canvas:#172433;--surface:#223346;--hover:#30485b;--divider:#607484;--ink:#fff7dd;--muted:#c7d5dc;--accent:#ffd76e;--on-accent:#263b3d;--sky:#344e71;--scene-ink:#fff8df;color-scheme:dark}}
+:root,[data-theme="Dark"]{--canvas:#211e22;--surface:#2d292e;--hover:#413439;--divider:#6e5c5d;--ink:#fff3e2;--muted:#d8c7ba;--accent:#ffb27e;--on-accent:#352522;--sky:#344e71;--scene-ink:#fff8df;color-scheme:dark}
+[data-theme="Light"]{--canvas:#fff8ed;--surface:#fffdf7;--hover:#fbe8da;--divider:#c6ada0;--ink:#244341;--muted:#526960;--accent:#286f65;--on-accent:#fff9e9;--sky:#bfe5f7;--scene-ink:#263b3d;color-scheme:light}
+[data-theme="OLED"]{--canvas:#000;--surface:#111012;--hover:#242024;--divider:#62595c;--ink:#fff4e5;--muted:#d0c3ba;--accent:#ffb27e;--on-accent:#352522;--sky:#182833;--scene-ink:#fff7e5;color-scheme:dark}
+@media(prefers-color-scheme:light){[data-theme="System"]{--canvas:#fff8ed;--surface:#fffdf7;--hover:#fbe8da;--divider:#c6ada0;--ink:#244341;--muted:#526960;--accent:#286f65;--on-accent:#fff9e9;--sky:#bfe5f7;--scene-ink:#263b3d;color-scheme:light}}
+@media(prefers-color-scheme:dark){[data-theme="System"]{--canvas:#211e22;--surface:#2d292e;--hover:#413439;--divider:#6e5c5d;--ink:#fff3e2;--muted:#d8c7ba;--accent:#ffb27e;--on-accent:#352522;--sky:#344e71;--scene-ink:#fff8df;color-scheme:dark}}
+[data-theme="Dark"][data-accent="Teal"],[data-theme="OLED"][data-accent="Teal"]{--accent:#70d9c9;--on-accent:#092c29}
+[data-theme="Light"][data-accent="Teal"]{--accent:#006d65;--on-accent:#fff}
+@media(prefers-color-scheme:light){[data-theme="System"][data-accent="Teal"]{--accent:#006d65;--on-accent:#fff}}
+@media(prefers-color-scheme:dark){[data-theme="System"][data-accent="Teal"]{--accent:#70d9c9;--on-accent:#092c29}}
 :root{font-family:Nunito,"Segoe UI",sans-serif;font-size:15px;font-weight:600}
 h1,h2,h3{font-family:Nunito,"Segoe UI",sans-serif;font-weight:900;letter-spacing:-.035em}
 button{border-radius:12px;font-weight:800}input:not([type=checkbox]),select,textarea{border-radius:10px}.panel,dialog{border-radius:18px}.nav.active{color:var(--ink);background:var(--hover);border-color:transparent}.nav{border-radius:12px}
@@ -91,3 +95,65 @@ button{border-radius:12px;font-weight:800}input:not([type=checkbox]),select,text
 .paused-focus .focus-clock{opacity:.68}.quiet-focus .focus-content .actions,.quiet-focus .focus-exit{opacity:.16}.quiet-focus .focus-content .actions:focus-within,.quiet-focus .focus-exit:focus-visible{opacity:1}
 .mini{padding:5px 8px}.mini-body{padding:2px 3px}.mini-title button:hover{background:var(--hover)}
 .task-check{padding-left:26px}.task-row{border-top:1px solid var(--divider)}.task-row:first-child{border-top:0}
+.mochi-scene .mochi-cat{max-height:34%}
+.mochi-scene.scene-meadow{--sky:#bfe5f7;color:#263b3d}
+.mochi-scene.scene-meadow .mochi-subject select{color:#263b3d}
+.mochi-scene.scene-moonlit,.mochi-scene.scene-nook{background:#233c62}
+.mochi-scene.scene-nook{color:#3b3433}
+.mochi-scene.scene-moonlit .mochi-field,.mochi-scene.scene-nook .mochi-field{inset:0;width:100%;height:100%;object-fit:cover}
+.mochi-scene.scene-nook .mochi-field{object-position:center}
+.mochi-scene-top{position:absolute;top:14px;left:16px;z-index:5}
+.mochi-scene-switch{min-height:32px;border:1px solid currentColor;border-radius:18px;background:color-mix(in srgb,var(--sky) 82%,transparent);color:inherit;font-size:12px;padding:4px 11px}
+.mochi-scene-switch:hover{background:var(--sky)}
+.mochi-scene-switch svg{width:14px;height:14px}
+.mochi-scene-picker{position:absolute;top:40px;left:0;width:min(310px,80vw);padding:8px;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--divider);box-shadow:0 12px 30px #1118;display:grid;gap:6px}
+.mochi-scene-picker button{min-width:0;justify-content:flex-start;gap:10px;border:2px solid transparent;background:transparent;padding:5px;border-radius:10px}
+.mochi-scene-picker button.selected{border-color:var(--accent);background:var(--hover)}
+.mochi-scene-picker img{width:64px;height:39px;object-fit:cover;border-radius:7px}
+.mochi-scene-content{padding-top:42px}
+.mochi-scene.scene-moonlit .mochi-scene-content{text-shadow:0 2px 8px #101f49}
+.mochi-scene.scene-nook .mochi-scene-content{text-shadow:0 1px 8px #ffe7b4}
+.mochi-scene.scene-nook .mochi-clock,.mochi-scene.scene-nook .mochi-task{background:#fff1d4dd;border-radius:20px;padding:0 16px;text-shadow:none}
+.mochi-scene.scene-nook .mochi-subject{background:#fff1d4ee;border-radius:20px;padding:2px 12px;text-shadow:none}
+.mochi-scene.scene-nook .mochi-clock{font-size:clamp(45px,12cqw,94px)}
+.mochi-scene.scene-nook .mochi-scene-switch{background:#fff1d4;color:#3b3433}
+.mochi-scene.scene-meadow .mochi-extra button{color:#263b3d}
+.mochi-scene.scene-nook .mochi-subject select{color:#3b3433}
+.mochi-add-subject{background:#fff6db;color:#263b3d;border-color:#263b3d}
+.mochi-expression{position:absolute;left:calc(50% + 116px);bottom:29%;z-index:1;color:#ffecab;font-size:22px;font-weight:900;text-shadow:0 2px 3px #263b3d;pointer-events:none}
+.mood-happy .mochi-expression{font-size:19px;background:#fff5d2;color:#614f37;border:2px solid #614f37;border-radius:22px;padding:3px 10px;text-shadow:none}
+.mochi-goal-track{height:7px;background:#b6cba8;border-radius:8px;margin:14px 0 5px;overflow:hidden}
+.mochi-goal-track i{display:block;height:100%;border-radius:8px;background:#e6a949}
+.mochi-goal small{color:#4e684f}
+.mochi-task-row{border-left:4px solid var(--subject-color);background:color-mix(in srgb,var(--subject-color) 10%,transparent)}
+.mochi-task-row:not(.active):hover{background:color-mix(in srgb,var(--subject-color) 18%,transparent)}
+.mochi-task-name strong,.mochi-task-name small{overflow:hidden;text-overflow:ellipsis;max-width:100%;white-space:nowrap}
+.planner-weekstrip button:has(i:not(:empty)){border-bottom:4px solid var(--accent)}
+.block.planned{border-left:5px solid var(--block-color,var(--accent));background:color-mix(in srgb,var(--block-color,var(--accent)) 15%,var(--surface))}
+.task-row{border-left:4px solid var(--subject-color,var(--accent));padding-left:8px}
+@media(max-width:900px){.mochi-scene-content{padding-top:38px}.mochi-scene-switch span{display:none}.mochi-scene-switch{width:34px;padding:0}.mochi-expression{left:calc(50% + 80px)}}
+@media(prefers-reduced-motion:reduce){.mochi-scene *{animation:none!important;transition:none!important}}
+[data-theme="Dark"][data-accent="Blue"],[data-theme="OLED"][data-accent="Blue"]{--accent:#aac8ff;--on-accent:#122849}
+[data-theme="Dark"][data-accent="Violet"],[data-theme="OLED"][data-accent="Violet"]{--accent:#d3b9ff;--on-accent:#2c1946}
+@media(prefers-color-scheme:dark){[data-theme="System"][data-accent="Blue"]{--accent:#aac8ff;--on-accent:#122849}[data-theme="System"][data-accent="Violet"]{--accent:#d3b9ff;--on-accent:#2c1946}}
+.focus-view{background:radial-gradient(circle at 50% 82%,#67493f 0,#352c2d 55%,#211e22 100%)}
+[data-theme="Light"] .focus-view{background:linear-gradient(#fff0d9 0 65%,#a9d5b8 65% 100%);color:#244341}
+[data-theme="OLED"] .focus-view{background:#000}
+.nav.active{background:var(--hover);color:var(--accent)}
+.accent-swatches{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.accent-swatches button{padding:5px 12px;min-height:34px}
+.accent-swatches button.selected{border-color:var(--accent);background:var(--hover)}
+.accent-chip{width:17px;height:17px;border-radius:50%;border:1px solid #777;display:inline-block}
+.accent-mochi{background:#ffb27e}.accent-teal{background:#70d9c9}.accent-blue{background:#aac8ff}.accent-violet{background:#d3b9ff}
+[data-theme="Light"] .accent-mochi{background:#286f65}
+.planner-weekstrip button.selected small{color:var(--on-accent)}
+button,input:not([type=checkbox]),select,textarea,dialog,.panel,.mochi-scene,.mochi-goal,.mochi-task-row,.mochi-clock,.mochi-task,.mochi-subject,.mochi-scene-picker,.mochi-scene-picker img,.goal-track,.combined-goal,.mochi-goal-track,.daily-note,.block,.heatmap span,kbd,.notice,.error-banner,.mini,.calendar,.exam-chip,.mochi-expression,.recharts-default-tooltip{border-radius:0!important}
+.combined-goal i,.mochi-goal-track i{border-radius:0!important}
+.mochi-scene,.planner-panel,.calendar{box-shadow:none}
+.today-grid>.panel{background:transparent;border:0;border-top:1px solid var(--divider);padding:18px 0}
+.mochi-goal{border-left:4px solid #8ab997}
+.mochi-controls .primary,.mochi-controls>button:not(.primary){box-shadow:none}
+:root{font-weight:500}
+.mochi-controls .primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mochi-controls .primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--canvas))}
+.mochi-stars span{border-color:#58755b;color:#58755b}

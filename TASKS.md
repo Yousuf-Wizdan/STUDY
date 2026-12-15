@@ -1,6 +1,15 @@
 # Studyline implementation status
 
-## Current phase · Mochi desktop release 0.1.1
+## Current phase · Mochi desktop release 0.1.2
+
+- Added three selectable original local timer scenes, saved with backward compatible settings; theme defaults select moonlight or meadow until the user makes an explicit choice.
+- Replaced the navy desktop chrome with warm charcoal Dark and vanilla paper Light across all views. Added a default Mochi accent and visible Settings swatches while preserving saved Teal, Blue, Violet, OLED, and System options.
+- Replaced rounded UI boxes with square edges across scenes, panels, navigation, controls, forms, dialogs, planner, charts, mini, and focus. Today secondary sections use dividers instead of cards.
+- The timer scene now shows the subject its idle Start button will start. First use opens the subject editor from the scene. Mochi has static expressions for timer states and a brief completion reaction.
+- Today now shows goal progress before the first star, time remaining, scheduled subject markers, and the active task. Planner shares the subject markers.
+- 0.1.2 TypeScript, ESLint, 19 unit tests, source Electron workflow, and unpacked Electron workflow passed with disposable profiles. Scene selection, settings persistence, pre-star goal progress, four window widths, square computed radii, timer, planner, mini, focus, backup, and relaunch are covered. Dark, Light, moonlit, meadow, nook, and planner screenshots were inspected in `artifacts/screens`.
+- Representative palette contrast ratios were computed from the final color tokens: Dark body 15.05:1, Light body 10.18:1, Light muted 5.61:1, unearned stars on sage 4.27:1. This is representative QA, not a full WCAG audit.
+- The final 0.1.2 installer and portable package built successfully. The portable launcher created a healthy SQLite database in a disposable profile; the earlier timeout did not reproduce.
 
 - Implemented the chosen Mochi direction in Today and Study Timer with one shared timer scene. It reads the existing live `Snapshot` and uses the original actions, presets, subject switching, notes, recovery, and session editing.
 - Today shows real daily goal stars, streak, checkable scheduled tasks, task editing and direct starts. Quick Add subject, GATE setup, and task creation remain available. The planner has a clickable weekday strip and journal-style notes. Dark remains the default, with cream Light, OLED, System, and a titlebar theme shortcut.

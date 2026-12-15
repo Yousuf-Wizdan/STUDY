@@ -1,26 +1,47 @@
-import { Headphones, Maximize2, PanelTop } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Headphones, Maximize2, PanelTop, Palette, Play, Plus } from 'lucide-react'
 import type { Snapshot } from '../shared/model'
 import { display } from '../shared/time'
-import { run } from './store'
-import { SubjectPicker, TimerActions, useElapsed } from './ui'
+import { begin, run } from './store'
+import { TimerActions, useElapsed } from './ui'
 import cat from './art/cat.svg'
+import studyingCat from './art/cat-studying.svg'
+import pausedCat from './art/cat-paused.svg'
+import breakCat from './art/cat-break.svg'
+import happyCat from './art/cat-happy.svg'
 import meadow from './art/meadow.svg'
+import moonlit from './art/moonlit.svg'
+import nook from './art/nook.svg'
 
-export function TimerScene({state,children}:{state:Snapshot;children?:ReactNode}){
+const scenes={meadow:{name:'Sunny meadow',art:meadow},moonlit:{name:'Moonlit campsite',art:moonlit},nook:{name:'Rainy study nook',art:nook}} as const
+type Scene=keyof typeof scenes
+
+export function TimerScene({state,children,onAddSubject,celebrating=false}:{state:Snapshot;children?:ReactNode;onAddSubject?:()=>void;celebrating?:boolean}){
   const elapsed=useElapsed()
-  const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)
+  const [picker,setPicker]=useState(false)
+  const [chosen,setChosen]=useState<string|null>(null)
+  const available=state.data.subjects.filter(s=>!s.archived).sort((a,b)=>a.order-b.order)
+  const previous=state.data.sessions.filter(s=>s.kind==='study').at(-1)?.subjectId
+  const ready=available.find(s=>s.id===chosen)??available.find(s=>s.id===previous)??available[0]
+  const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)??ready
   const task=state.data.tasks.find(t=>t.id===state.active?.taskId)
   const time=state.target?Math.max(0,state.target-elapsed):elapsed
-  return <section className="mochi-scene" aria-label="Study timer">
-    <img className="mochi-field" src={meadow} alt=""/>
+  const light=state.settings.theme==='Light'||state.settings.theme==='System'&&window.matchMedia('(prefers-color-scheme: light)').matches
+  const scene:Scene=state.settings.scene??(light?'meadow':'moonlit')
+  const mood=celebrating?'happy':state.active?.kind==='break'?'break':state.active&&!state.running?'paused':state.running?'studying':'idle'
+  useEffect(()=>{if(!picker)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setPicker(false)};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[picker])
+  return <section className={'mochi-scene scene-'+scene+' mood-'+mood} aria-label="Study timer" data-scene={scene} data-mood={mood}>
+    <img className="mochi-field" src={scenes[scene].art} alt=""/>
+    <div className="mochi-scene-top"><button className="mochi-scene-switch" aria-label="Choose timer scene" aria-expanded={picker} onClick={()=>setPicker(!picker)}><Palette/><span>{scenes[scene].name}</span></button>
+      {picker&&<div className="mochi-scene-picker" role="group" aria-label="Timer scenes">{(Object.keys(scenes) as Scene[]).map(key=><button key={key} className={scene===key?'selected':''} aria-pressed={scene===key} onClick={()=>{void run({kind:'settings',value:{...state.settings,scene:key}});setPicker(false)}}><img src={scenes[key].art} alt=""/><span>{scenes[key].name}</span></button>)}</div>}</div>
     <div className="mochi-scene-content">
-      <div className="mochi-subject"><Headphones aria-hidden="true"/>{state.data.subjects.some(s=>!s.archived)?<SubjectPicker state={state}/>:<span>Choose a subject to start</span>}</div>
+      <div className="mochi-subject"><Headphones aria-hidden="true"/>{available.length?<select aria-label="Study subject" value={subject?.id??''} onChange={event=>{const next=available.find(s=>s.id===event.target.value);if(!next)return;if(state.active){if(next.id!==state.active.subjectId)void begin(next)}else setChosen(next.id)}}>{available.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>:<span>Your first study session</span>}</div>
       <div className="mochi-clock" role="timer" aria-label="Study time">{display(time)}</div>
-      <p className="mochi-task">{task?.name??(state.active?.kind==='break'?'Take a breath':state.active?.status==='paused'?'Paused and ready when you are':subject?'Your study time starts here':'Make today a good study day')}</p>
-      <div className="mochi-controls"><TimerActions state={state}/><button className="mochi-round" title="Open focus mode" aria-label="Open focus mode" onClick={()=>void run({kind:'window',action:'focus'})}><Maximize2/></button></div>
+      <p className="mochi-task">{state.active?.kind==='break'?'Break · A little pause for Mochi':state.active?.status==='paused'?'Paused · '+(task?.name??subject?.name??'Mochi is waiting'):task?.name??(subject?'Ready for '+subject.name:'Pick a subject and settle in')}</p>
+      <div className="mochi-controls">{state.active?<TimerActions state={state}/>:<button className="primary" aria-label={subject?'Start '+subject.name:'Add subject to start'} onClick={()=>subject?void begin(subject):onAddSubject?.()}>{subject?<Play/>:<Plus/>}{subject?'Start '+subject.name:'Add subject'}</button>}<button className="mochi-round" title="Open focus mode" aria-label="Open focus mode" onClick={()=>void run({kind:'window',action:'focus'})}><Maximize2/></button></div>
       <div className="mochi-extra"><button className="quiet" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/> Mini timer</button>{children}</div>
     </div>
-    <img className="mochi-cat" src={cat} alt="A cat wearing headphones studies with a book"/>
+    <img className="mochi-cat" src={{idle:cat,studying:studyingCat,paused:pausedCat,break:breakCat,happy:happyCat}[mood]} alt="Mochi the cat studies with headphones and a book"/>
+    <span className="mochi-expression" aria-hidden="true">{mood==='happy'?'✦  Yay!':mood==='paused'?'…':mood==='break'?'☕':mood==='studying'?'✦':''}</span>
   </section>
 }

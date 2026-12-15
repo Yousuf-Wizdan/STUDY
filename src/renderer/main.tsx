@@ -51,9 +51,10 @@ function Mini({state}:{state:Snapshot}){
 function SessionBar({state}:{state:Snapshot}){
   const ms=useElapsed()
   const route=useUI(s=>s.route)
-  const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)
+  const previous=state.data.sessions.filter(s=>s.kind==='study').at(-1)?.subjectId
+  const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)??state.data.subjects.find(s=>s.id===previous&&!s.archived)??state.data.subjects.filter(s=>!s.archived).sort((a,b)=>a.order-b.order)[0]
   const task=state.data.tasks.find(t=>t.id===state.active?.taskId)
-  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No active session'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??'Ready to study')}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span><TimerActions state={state}/><SubjectPicker state={state}/><button className="icon" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
+  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No subject yet'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??'Ready to study')}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span><TimerActions state={state}/>{state.active&&<SubjectPicker state={state}/>}<button className="icon" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
 }
 function ClockPump(){useClockPump(useUI(s=>s.state));return null}
 function App(){

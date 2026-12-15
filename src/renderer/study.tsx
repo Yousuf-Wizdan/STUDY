@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Plus, ArrowUpRight, CalendarDays, Play, Star, Flame } from 'lucide-react'
 import type { Session, Snapshot, Subject } from '../shared/model'
 import { categories } from '../shared/model'
@@ -24,6 +24,8 @@ export function Today({state}:{state:Snapshot}){
   const [subjectEdit,setSubject]=useState<boolean>(false)
   const [sessionEdit,setSession]=useState<Session|null>(null)
   const [taskEdit,setTask]=useState<ReturnType<typeof tasksOn>[number]|null|undefined>(undefined)
+  const [celebrating,setCelebrating]=useState(false)
+  useEffect(()=>{if(!celebrating)return;const timeout=window.setTimeout(()=>setCelebrating(false),1800);return()=>window.clearTimeout(timeout)},[celebrating])
   const today=studyDay(Date.now(),state.settings)
   const slices=split(state.data.sessions.filter(s=>s.kind==='study'),state.settings)
   const byDay=(date:string)=>slices.filter(s=>s.date===date).reduce((sum,s)=>sum+s.ms,0)
@@ -48,12 +50,12 @@ export function Today({state}:{state:Snapshot}){
   const goal=dailyGoalProgress(studied,state.settings.daily)
   return <><Heading title="Today" actions={<button onClick={()=>{setDate(today);route('Planner')}}><CalendarDays/> Open planner</button>}/>
     {state.active?.status==='interrupted'&&<Recovery state={state}/>}
-    <div className="mochi-dashboard"><TimerScene state={state}/><section className="mochi-day">
+    <div className="mochi-dashboard"><TimerScene state={state} onAddSubject={()=>setSubject(true)} celebrating={celebrating}/><section className="mochi-day">
       <div className="mochi-day-heading"><h2>My day</h2><span>{formDate(today)}</span></div>
-      <div className="mochi-goal"><div className="mochi-goal-heading"><strong>Daily goal</strong><span>{duration(studied)} / {state.settings.daily?duration(state.settings.daily*60000):'No goal'}</span></div>{goal.starCount>0?<div className="mochi-stars" role="meter" aria-label="Daily study goal" aria-valuemin={0} aria-valuemax={state.settings.daily} aria-valuenow={goal.completed/60000} aria-valuetext={`${duration(studied)} of ${duration(state.settings.daily*60000)}`}>{Array.from({length:goal.starCount},(_,i)=><span key={i} className={i<goal.earned?'earned':''}><Star fill={i<goal.earned?'currentColor':'none'}/></span>)}</div>:<p className="muted">Set a daily goal in Settings to earn stars.</p>}</div>
+      <div className="mochi-goal"><div className="mochi-goal-heading"><strong>Daily goal</strong><span>{duration(studied)} / {state.settings.daily?duration(state.settings.daily*60000):'No goal'}</span></div>{goal.starCount>0?<><div className="mochi-stars" role="meter" aria-label="Daily study goal" aria-valuemin={0} aria-valuemax={state.settings.daily} aria-valuenow={goal.completed/60000} aria-valuetext={`${duration(studied)} of ${duration(state.settings.daily*60000)}`}>{Array.from({length:goal.starCount},(_,i)=><span key={i} className={i<goal.earned?'earned':''}><Star fill={i<goal.earned?'currentColor':'none'}/></span>)}</div><div className="mochi-goal-track"><i style={{width:Math.min(100,studied/(state.settings.daily*60000)*100)+'%'}}/></div><small>{goal.earned===goal.starCount?'Goal complete!':duration(Math.max(0,state.settings.daily*60000-studied))+' to go'}</small></>:<p className="muted">Set a daily goal in Settings to earn stars.</p>}</div>
       {sections.includes('tasks')&&<><div className="mochi-task-head"><h3>Study list</h3><span>{todayTasks.filter(t=>t.done).length} / {todayTasks.length}</span></div>
-      <div className="mochi-task-list">{todayTasks.length?todayTasks.sort((a,b)=>a.start-b.start).map(t=>{const subject=state.data.subjects.find(s=>s.id===t.subjectId&&!s.archived);return <div className={'mochi-task-row '+(state.active?.taskId===t.id?'active':'')} key={t.id}><input type="checkbox" aria-label={'Complete '+t.name} checked={t.done} onChange={()=>void run({kind:'put',entry:{table:'tasks',value:{...t,done:!t.done}}})}/><button className="mochi-task-name" onClick={()=>setTask(t)}><strong className={t.done?'done':''}>{t.name}</strong><small>{subject?.name??duration(t.duration*60000)}</small></button>{subject&&<button className="icon quiet" aria-label={'Start '+t.name} onClick={()=>void begin(subject,t)}><Play/></button>}</div>}):<div className="mochi-empty"><p>No study blocks planned yet.</p></div>}</div></>}
-      <div className="mochi-day-actions">{sections.includes('tasks')&&<button onClick={()=>setTask(null)}><Plus/> Add task</button>}<button onClick={()=>setSubject(true)}><Plus/> Add subject</button></div>
+      <div className="mochi-task-list">{todayTasks.length?todayTasks.sort((a,b)=>a.start-b.start).map(t=>{const subject=state.data.subjects.find(s=>s.id===t.subjectId&&!s.archived);const active=state.active?.taskId===t.id;return <div className={'mochi-task-row '+(active?'active':'')} key={t.id} style={{'--subject-color':subject?.color??'#e9a64d'} as CSSProperties}><input type="checkbox" aria-label={'Complete '+t.name} checked={t.done} onChange={async()=>{if(await run({kind:'put',entry:{table:'tasks',value:{...t,done:!t.done}}})&&!t.done)setCelebrating(true)}}/><button className="mochi-task-name" onClick={()=>setTask(t)}><strong className={t.done?'done':''}>{t.name}</strong><small>{String(Math.floor(t.start/60)).padStart(2,'0')}:{String(t.start%60).padStart(2,'0')} · {subject?.name??duration(t.duration*60000)}{active?' · Studying now':''}</small></button>{subject&&!t.done&&!active&&<button className="icon quiet" aria-label={'Start '+t.name} onClick={()=>void begin(subject,t)}><Play/></button>}</div>}):<div className="mochi-empty"><p>No study blocks planned yet.</p></div>}</div></>}
+      <div className="mochi-day-actions">{sections.includes('tasks')&&<button onClick={()=>setTask(null)}><Plus/> Add task</button>}</div>
       <div className="mochi-streak"><Flame aria-hidden="true"/><strong>{streak} day{streak===1?'':'s'} streak</strong><span>Longest focus today {duration(maxFocus)}</span></div>
     </section></div>
     <div className="today-grid">
@@ -77,7 +79,7 @@ export function Study({state}:{state:Snapshot}){
   const recent=[...new Map(split(state.data.sessions,state.settings).filter(s=>s.date===today).map(s=>[s.session.id,s.session])).values()].reverse()
   return <><Heading title="Study timer" detail={formDate(today)} actions={<button onClick={()=>setRecord(null)}><Plus/> Log session</button>}/>
     {active?.status==='interrupted'&&<Recovery state={state}/>}
-    <div className="study-grid"><div><TimerScene state={state}>{active&&<button className="quiet" onClick={()=>setNotes(true)}>Session details</button>}</TimerScene>
+    <div className="study-grid"><div><TimerScene state={state} onAddSubject={()=>setSubject(null)}>{active&&<button className="quiet" onClick={()=>setNotes(true)}>Session details</button>}</TimerScene>
       {!active&&<div className="actions preset-row">{[['25 / 5',25,5],['50 / 10',50,10],['90 / 15',90,15]].map(([label,work,short])=><button key={label} onClick={()=>void run({kind:'settings',value:{...state.settings,config:{...state.settings.config,mode:'Pomodoro',work:Number(work),short:Number(short)}}})}>{label}</button>)}<select aria-label="Timer mode" value={state.settings.config.mode} onChange={event=>{const mode=event.target.value;if(mode==='Stopwatch'||mode==='Countdown'||mode==='Pomodoro')void run({kind:'settings',value:{...state.settings,config:{...state.settings.config,mode}}})}}><option>Stopwatch</option><option>Countdown</option><option>Pomodoro</option></select></div>}</div><Panel title="Subjects" action={<button className="quiet" onClick={()=>setSubject(null)}><Plus/> Add subject</button>}>{!state.data.subjects.some(s=>!s.archived)&&<Empty><button onClick={()=>void addGate(state)}>Choose GATE subjects</button></Empty>}<SubjectRows state={state} onEdit={setSubject}/></Panel></div>
     <Panel title="Today’s intervals"><SessionRows state={state} sessions={recent} onEdit={setRecord}/></Panel>
     {subject!==undefined&&<SubjectEditor state={state} value={subject} close={()=>setSubject(undefined)}/>}
@@ -118,4 +120,3 @@ export function StartTopic({state,topicId,subjectId,category='New syllabus'}:{st
   const s=state.data.subjects.find(s=>s.id===subjectId&&!s.archived)
   return s?<button onClick={()=>void begin(s,null,{topicId,category})}>Study</button>:null
 }
-

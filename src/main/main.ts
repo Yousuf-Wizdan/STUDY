@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Tray, Menu, Notification, dialog, globalShortcut, ipcMain, nativeImage, powerMonitor, powerSaveBlocker, screen, session, type Rectangle } from 'electron'
+import { app, BrowserWindow, Tray, Menu, Notification, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, powerMonitor, powerSaveBlocker, screen, session, type Rectangle } from 'electron'
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -177,8 +177,8 @@ function applySettings(){
   shortcuts()
   mini?.setAlwaysOnTop(settings.top)
   mini?.setOpacity(settings.opacity)
-  const light=settings.theme==='Light'
-  main?.setTitleBarOverlay({color:light?'#fff9e9':settings.theme==='OLED'?'#000000':'#172433',symbolColor:light?'#263b3d':'#fff7dd',height:39})
+  const light=settings.theme==='Light'||settings.theme==='System'&&!nativeTheme.shouldUseDarkColors
+  main?.setTitleBarOverlay({color:light?'#fff8ed':settings.theme==='OLED'?'#000000':'#211e22',symbolColor:light?'#244341':'#fff3e2',height:39})
   if(app.isPackaged&&process.platform==='win32')app.setLoginItemSettings({openAtLogin:settings.startup})
 }
 async function handle(command:Command){
@@ -261,6 +261,7 @@ void app.whenReady().then(()=>{
   })
   showMain()
   applySettings()
+  nativeTheme.on('updated',()=>{if(db.settings.theme==='System'){applySettings();publish()}})
   tray=new Tray(nativeImage.createFromPath(icon))
   tray.on('click',showMain)
   publish()

@@ -1,13 +1,20 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Database } from '../src/main/database'
 import { Timer } from '../src/main/timer'
-import { commandSchema, defaults } from '../src/shared/model'
+import { commandSchema, defaults, settingsSchema } from '../src/shared/model'
 import { split, studyDay, total, wallTime } from '../src/shared/time'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const cleanups:Array<()=>void>=[]
+it('loads pre-scene settings without replacing the saved theme or accent',()=>{
+  const legacy=Object.fromEntries(Object.entries(defaults).filter(([key])=>key!=='scene'))
+  const settings=settingsSchema.parse({...legacy,theme:'Light',accent:'Violet'})
+  expect(settings.scene).toBeNull()
+  expect(settings.theme).toBe('Light')
+  expect(settings.accent).toBe('Violet')
+})
 afterEach(()=>{while(cleanups.length)cleanups.pop()?.()})
 function setup(){
   const folder=mkdtempSync(join(tmpdir(),'studyline-test-'))

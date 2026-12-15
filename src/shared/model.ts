@@ -23,11 +23,11 @@ export const config = z.object({mode:z.enum(['Stopwatch','Countdown','Pomodoro']
 export const activeSchema = z.object({id,...link,kind:z.enum(['study','break']),segments:z.array(segment).max(5000),status:z.enum(['running','paused','interrupted']),checkpoint:stamp,config,cycle:z.number().int().min(1).max(30)})
 const shortcut = z.string().max(80).regex(/^[\w+ -]*$/)
 export const settingsSchema = z.object({
-  theme:z.enum(['Dark','Light','OLED','System']),accent:z.enum(['Teal','Blue','Violet']),font:z.enum(['Default','Large']),zone:z.string().max(80).refine(zone=>{try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}),
+  theme:z.enum(['Dark','Light','OLED','System']),scene:z.enum(['meadow','moonlit','nook']).nullable().default(null),accent:z.enum(['Mochi','Teal','Blue','Violet']),font:z.enum(['Default','Large']),zone:z.string().max(80).refine(zone=>{try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}),
   rollover:z.number().int().min(0).max(1439),daily:minute,weekly:z.number().int().min(0).max(10080),idle:minute,notify:z.boolean(),sound:z.boolean(),tray:z.boolean(),startup:z.boolean(),top:z.boolean(),opacity:z.number().min(.5).max(1),wake:z.boolean(),clock:z.boolean(),backup:z.boolean(),collapsed:z.boolean(),sections:z.array(z.enum(['subjects','tasks','week','exams','history'])).max(5),
   shortcuts:z.object({timer:shortcut,mini:shortcut,main:shortcut,focus:shortcut}),policy:z.enum(['Off','Monitor','Warning','Strict']),appList:z.string().max(5000),listMode:z.enum(['Blacklist','Whitelist']),config
 })
-export const defaults: Settings = {theme:'Dark',accent:'Teal',font:'Default',zone:'Asia/Kolkata',rollover:240,daily:480,weekly:2400,idle:0,notify:true,sound:false,tray:true,startup:false,top:true,opacity:1,wake:false,clock:false,backup:true,collapsed:false,sections:['subjects','tasks','week','exams','history'],shortcuts:{timer:'Ctrl+Shift+Space',mini:'Ctrl+Shift+T',main:'Ctrl+Shift+Y',focus:'Ctrl+Shift+F'},policy:'Off',appList:'',listMode:'Blacklist',config:{mode:'Stopwatch',work:25,short:5,long:15,cycles:4,auto:false}}
+export const defaults: Settings = {theme:'Dark',scene:null,accent:'Mochi',font:'Default',zone:'Asia/Kolkata',rollover:240,daily:480,weekly:2400,idle:0,notify:true,sound:false,tray:true,startup:false,top:true,opacity:1,wake:false,clock:false,backup:true,collapsed:false,sections:['subjects','tasks','week','exams','history'],shortcuts:{timer:'Ctrl+Shift+Space',mini:'Ctrl+Shift+T',main:'Ctrl+Shift+Y',focus:'Ctrl+Shift+F'},policy:'Off',appList:'',listMode:'Blacklist',config:{mode:'Stopwatch',work:25,short:5,long:15,cycles:4,auto:false}}
 export const schemas = {subjects:subject,tasks:task,exams:exam,topics:topic,mocks:mock,notes:dailyNote,sessions:session,interruptions:interruption}
 export const dataSchema = z.object({subjects:z.array(subject),tasks:z.array(task),exams:z.array(exam),topics:z.array(topic),mocks:z.array(mock),notes:z.array(dailyNote),sessions:z.array(session),interruptions:z.array(interruption)})
 export const backupSchema = z.object({version:z.literal(1),settings:settingsSchema,data:dataSchema})
@@ -65,4 +65,3 @@ export interface Desktop {
   cloud(command:CloudCommand):Promise<CloudState>
   watchCloud(listener:(state:CloudState)=>void):()=>void
 }
-

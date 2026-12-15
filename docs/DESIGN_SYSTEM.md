@@ -2,11 +2,28 @@
 
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
 
-## Mochi identity · 0.1.1
+## Mochi identity · 0.1.2
 
-Mochi is the chosen desktop direction. Use the original cat mark in the shell, and the exact `cat()` and `meadow()` SVG artwork from `docs/designs/art.mjs` in the shared Today and Study Timer scene. Use the bundled Nunito font and keep the gallery as a design record. The timer scene always reads the authoritative `Snapshot` and uses the existing timer actions and subject picker. Today owns the adjacent daily goal stars and scheduled tasks. Stars scale up to 12 (`ceil(goalMinutes / 60)`, capped at 12) and fill by equal fractions of the configured daily goal so non-hour and 13–24h goals complete at the exact target; no goal displays a clear setting prompt.
+Dark now uses warm charcoal canvas `#211e22`, panel `#2d292e`, warm ivory ink, and apricot `#ffb27e` Mochi accent. Light uses vanilla paper `#fff8ed`, deep teal ink and default accent, peach selection, and mint details. These tokens drive every standard page, planner, charts, forms, shell, mini timer, and native Windows title bar overlay. OLED keeps a true black canvas. System follows the Windows appearance. The existing Teal, Blue, and Violet accents remain selectable; new profiles default to Mochi, and existing saved choices remain intact. Settings shows the accent palette as swatches.
 
-Dark opens by default with a twilight blue sky and warm dark surfaces. The sun shortcut switches to the exact cream Light palette; the moon returns to Dark. OLED keeps true black, and System follows Windows. Light uses cream `#fff9e9`, ink `#263b3d`, sky `#bfe5f7`, yellow `#ffda70`, and meadow greens from the SVG. Dark uses `#172433` canvas, `#223346` surfaces, and `#344e71` sky. Controls have rounded corners and the scene and primary action have a solid ink outline with a small raised edge. The face, timer, task, and action must remain readable at 720 px window width and 200% zoom.
+All box-shaped UI has square corners: scene frame, panels, navigation selection, goal, task rows, buttons, inputs, dialogs, mini timer, charts, and tooltips. Use thin dividers and open sections on Today instead of extra raised cards. Keep the illustration's organic shapes, status dots, star rewards, and circular color swatches.
+
+## Interface references
+
+- [Fluent 2 layout](https://fluent2.microsoft.design/layout): align content to a 4 px spacing base, use whitespace and thin dividers, and let the timer dominate.
+- [Fluent 2 buttons](https://fluent2.microsoft.design/components/web/react/core/button/usage): reserve the strongest action style for Start, Pause, and Resume. Label icon-only controls with accessible names and tooltips where useful.
+- [Windows color](https://learn.microsoft.com/en-us/windows/apps/design/style/color): apply accent to meaningful actions and active states, with subject colors used as stable identifiers.
+- [Nielsen Norman Group usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/): make the timed subject and paused or break state visible, respond immediately to completion, and keep task completion reversible.
+- [Windows motion](https://learn.microsoft.com/en-us/windows/apps/design/motion/): keep reactions brief and triggered by input; respect reduced motion.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): target 4.5:1 for normal text, 3:1 for large text and essential nontext cues, visible keyboard focus, and at least 24×24 CSS px targets or sufficient spacing. Representative theme checks are part of release QA; this is not a certification claim.
+
+The timer scene has three local vector settings. Moonlit campsite is the Dark, OLED, and dark System default. Sunny meadow is the Light and light System default. Rainy study nook is an explicit third choice. A scene selection persists in local settings and overrides theme defaults. The scene picker lives in the scene's upper left corner, has labeled previews, and stays out of focus mode. Timer, subject, task, and controls occupy quiet space above Mochi. The cat has static idle, studying, paused, break, and completion expressions. Reduced motion has no continuous animation.
+
+The idle scene shows the exact subject that Start will use. Selecting another subject before starting changes the pending selection without starting a session. Starting a linked task still carries its real subject and task. Today shows daily goal stars plus a continuous track and time remaining before the first star. Task rows carry subject color and scheduled time. Completing a task gives a brief local reaction without blocking work. Planner uses the same subject markers; high priority blocks get a diamond. All settings and artwork remain local.
+
+Mochi is the chosen desktop direction. Use the original cat mark in the shell and the local original cat and landscape SVG artwork in the shared Today and Study Timer scene. Use the bundled Nunito font and keep the gallery as a design record. The timer scene always reads the authoritative `Snapshot` and uses the existing timer actions and subject picker. Today owns the adjacent daily goal stars and scheduled tasks. Stars scale up to 12 (`ceil(goalMinutes / 60)`, capped at 12) and fill by equal fractions of the configured daily goal so non-hour and 13–24h goals complete at the exact target; no goal displays a clear setting prompt.
+
+Dark opens by default with a moonlit blue scene and warm charcoal desktop surfaces. The sun shortcut switches to the exact cream Light palette; the moon returns to Dark. OLED keeps true black, and System follows Windows. Light uses vanilla `#fff8ed`, ink `#263b3d`, sky `#bfe5f7`, yellow `#ffda70`, and meadow greens from the SVG. Dark uses `#211e22` canvas, `#2d292e` surfaces, and a blue scene sky independent of the shell. Controls and scene frames have square corners and a clear thin outline. The face, timer, task, and action must remain readable at 720 px window width and 200% zoom.
 
 Planner uses a clickable seven day strip and a paper-like daily note. Focus uses a quiet twilight gradient, except OLED which stays black. Mini, dialogs, and secondary pages share the same font and palette. Keep all metrics grounded in stored sessions and the live timer. An empty day shows actions to add a subject or schedule a task. Keep the optional cloud path separate from local study flows.
 
@@ -16,18 +33,18 @@ Draw two parallel horizontal rules on a 24 px square. Outline the upper rule and
 
 ## Theme tokens
 
-Use CSS custom properties on every window. Follow Windows by default. Offer explicit Light, Dark, and OLED overrides.
+Use CSS custom properties on every window. Dark is the initial theme. System follows Windows when selected. This table shows the Mochi accent; Teal, Blue, and Violet are explicit alternatives.
 
 | Token | Light | Dark | OLED |
 | --- | --- | --- | --- |
-| `--canvas` | #F5F7F8 | #14181D | #000000 |
-| `--surface` | #FFFFFF | #1D232A | #0C0E10 |
-| `--hover` | #E9EEF2 | #28313B | #191D21 |
-| `--divider` | #DCE2E6 | #343D46 | #282C30 |
-| `--ink` | #17232D | #EDF2F6 | #E3E8EC |
-| `--muted` | #526271 | #ABB8C5 | #A6B1BB |
-| `--accent` | #006D65 | #70D9C9 | #62C9B9 |
-| `--on-accent` | #FFFFFF | #092C29 | #05221F |
+| `--canvas` | #FFF8ED | #211E22 | #000000 |
+| `--surface` | #FFFDF7 | #2D292E | #111012 |
+| `--hover` | #FBE8DA | #413439 | #242024 |
+| `--divider` | #C6ADA0 | #6E5C5D | #62595C |
+| `--ink` | #244341 | #FFF3E2 | #FFF4E5 |
+| `--muted` | #526960 | #D8C7BA | #D0C3BA |
+| `--accent` | #286F65 | #FFB27E | #FFB27E |
+| `--on-accent` | #FFF9E9 | #352522 | #352522 |
 | `--warning` | #895000 | #F6C16E | #F6C16E |
 | `--danger` | #AC263E | #FF96A5 | #FF96A5 |
 
@@ -35,9 +52,9 @@ Reserve accent for primary actions, focus, and selection. Offer blue and violet 
 
 ## Type and layout
 
-Use local Segoe UI Variable with Segoe UI and sans-serif fallbacks. Set body at 14 px with 20 px line height, captions at 12 with 16, section titles at 18 with 24, and page titles at 28 with 36. Use weights 400 and 600. Set clocks in tabular numerals at 64 px with 76 px line height. Reserve eight digits and separators for long durations. Right-align numeric columns.
+Use bundled Nunito with Segoe UI fallback. Set the body at 15 px with medium weight; reserve heavy weight for headings, navigation, and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
 
-Use logical pixels. Space elements by 4, 8, 12, 16, 24, or 32. Use 6 px control corners and 10 px panel corners. Limit shadows to overlays. Use 16 px outline icons in 36 px buttons. Avoid gradients, nested cards, decorative gauges, and animated digits.
+Use logical pixels. Space elements by 4, 8, 12, 16, 24, or 32. Use square control and panel corners. Limit shadows to overlays. Use 16 px outline icons in 36 px buttons. Avoid gradients, nested cards, decorative gauges, and animated digits.
 
 - At 1200 px and wider, use a 40 px title bar, 216 px navigation column, 32 px page padding, and 24 px gutters. Cap content at 1440 px. Give the inspector 320 px.
 - At 900 to 1199 px, collapse navigation to a 64 px rail with named buttons. Use 20 px padding and a dismissible inspector.
