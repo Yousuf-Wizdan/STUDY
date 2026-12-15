@@ -60,6 +60,19 @@ try{
   await page.getByRole('button',{name:'Choose timer scene'}).click()
   await page.getByRole('button',{name:'Moonlit campsite'}).click()
   await page.screenshot({path:join(shots,'scene-moonlit.png'),animations:'disabled'})
+  // A manually selected backdrop keeps its own readable foreground in either app theme.
+  for (const scene of ['Moonlit campsite', 'Rainy study nook', 'Sunny meadow']) {
+    await page.getByRole('button',{name:'Choose timer scene'}).click()
+    await page.getByRole('button',{name:scene}).click()
+    const ink=()=>page.locator('.mochi-clock').evaluate(el=>getComputedStyle(el).color)
+    const darkInk=await ink()
+    await page.getByRole('button',{name:'Switch to light theme'}).click()
+    await checkSceneLayout()
+    assert.equal(await ink(),darkInk,scene+' clock ink must stay readable when the shell changes')
+    await page.getByRole('button',{name:'Switch to dark theme'}).click()
+  }
+  await page.getByRole('button',{name:'Choose timer scene'}).click()
+  await page.getByRole('button',{name:'Moonlit campsite'}).click()
   await page.getByRole('meter',{name:'Daily study goal'}).waitFor()
   assert.equal(await page.locator('.mochi-goal-track i').evaluate(el=>el.style.width),'0%')
   await page.getByText('8h 0m to go').waitFor()
