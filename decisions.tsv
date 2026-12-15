@@ -1,0 +1,10 @@
+ts	phase	decision	why	evidence	result
+2026-12-15T00:00:00Z	start	Started in an empty workspace	Build the desktop app as a new project	package.json	in progress
+2026-12-15T00:00:01Z	core	Use one timer owner in Electron main	Tray and windows share one authoritative active session	docs/ARCHITECTURE.md	in progress
+2026-12-15T00:00:02Z	design	Use Astra's Studyline design system	Keep the timer and planning views visually consistent	docs/DESIGN_SYSTEM.md	applied
+2026-12-15T00:00:03Z	verification	Use validated text fields for date and time	Adding a native date input crashed the Windows renderer	tests/desktop.mjs	Electron planner test passes
+2026-12-15T00:00:04Z	cloud	Verify policies as separate database roles	Check membership and backup privacy without a hosted project	tests/cloud.test.ts	local policy test passes
+2026-12-15T00:00:05Z	design	Apply the final Astra visual review	Improve chart labels, planner density, and timer controls	docs/DESIGN_SYSTEM.md	applied
+2026-12-15T00:00:06Z	release	Install and run the final NSIS artifact in a disposable location	Verify the distributed application and remove the temporary installation	release/SHA256SUMS.txt	installed workflow and uninstall passed
+2026-12-15T00:00:07Z	release	Smoke-test the portable wrapper with a clean Electron launch environment	Verify it starts and creates a healthy local database	scripts/smoke-portable.ps1	passed
+2026-12-15T00:00:08Z	release	Measure startup and idle behavior on the unpacked release	Record actual Windows observations without a speedup claim	artifacts/performance.json	three runs

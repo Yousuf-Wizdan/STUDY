@@ -1,0 +1,38 @@
+# Studyline implementation status
+
+## Current phase · Mochi desktop release 0.1.1
+
+- Implemented the chosen Mochi direction in Today and Study Timer with one shared timer scene. It reads the existing live `Snapshot` and uses the original actions, presets, subject switching, notes, recovery, and session editing.
+- Today shows real daily goal stars, streak, checkable scheduled tasks, task editing and direct starts. Quick Add subject, GATE setup, and task creation remain available. The planner has a clickable weekday strip and journal-style notes. Dark remains the default, with cream Light, OLED, System, and a titlebar theme shortcut.
+- Electron workflow passed with a disposable profile, including theme switching, Today task editing/completion, hidden-tasks section toggle, 720/800/1101/1450 px scene layout checks, timer, planner, mini, focus, recovery, backup, and persistence. TypeScript, lint, and 18 unit tests (including `dailyGoalProgress` edge cases) passed. Light, Dark, timer, and 800 px screenshots were inspected.
+- Windows installer and portable packaging passed for 0.1.1. The unpacked app passed the full Electron workflow, and the portable executable launched with a disposable profile and passed SQLite integrity. The Nunito OFL notice is included in the packaged app.
+
+## Visual exploration archive
+
+- Built [five interactive desktop concepts](docs/designs/Studyline.html) with isolated, disposable sample state. The Electron release and user profile are unchanged.
+- Chrome checks passed for timer pause and resume, switching away and back, focus mode, task completion, progress panels and comparison sizing at 380, 728 and 1200 pixels.
+- Mochi was selected for integration into the desktop app. The gallery remains unchanged.
+
+## Release verification
+
+- TypeScript, ESLint, and 13 automated tests passed on Windows 11. The tests cover long-running monotonic timing, pause/resume, subject switches, interruption recovery, Pomodoro breaks, study-day boundaries, storage, task and topic validation, and Supabase row-level policies.
+- The Electron workflow passed from source, from the unpacked package, and from a disposable installation of the NSIS installer. It covered subject creation, timed sessions, tray hiding, simulated suspend and resume, shortcut registration, planner, floating timer, focus mode, syllabus, backup, and relaunch. The unpacked release also passed JSON restoration.
+- Two Astra 6.3 Medium sessions supplied the initial design and final screenshot critique. Codex implemented the design and subsequent changes.
+
+- The portable executable launched and created a SQLite profile that passed its integrity check.
+- Three runs of the unpacked release reached the Today heading in 493–556 ms, with a 539 ms median. Summed process working sets were 382–387 MiB. Five-second idle windows used 0.32%, 9.14%, and 0.75% of one logical CPU, so this short sample does not establish sustained idle CPU use. The Windows test host exposed 12 logical CPUs. Each run used an empty disposable profile with the Today screen visible. See `artifacts/performance.json`.
+
+## Implemented
+
+- Offline subject timing, corrections, stopwatch, countdown, Pomodoro, recovery, and study-day settings.
+- Windows mini timer, full-screen focus, tray controls, and configurable global shortcuts.
+- Daily 10-minute planner, weekly planner, calendar, recurrence, deadlines, checklists, task-linked timing, and scheduled notifications.
+- Dashboard, date-range analytics with exports, historical intervals, annual heatmap, and exam preparation with GATE subjects, topics, revisions, and mock scores.
+- SQLite migrations, JSON and SQLite backup/restore, CSV exports, ICS import/export, and local foreground application monitoring.
+- Optional Supabase sign-in, groups, live activity, chat, group rankings, sharing controls, and explicit personal cloud backup.
+
+## Pending checks and scope
+
+- Investigate the idle CPU variation if longer samples reproduce it.
+- Validate a live Supabase project and physical Windows sleep, Windows login startup, multi-monitor positioning, and global keystroke delivery.
+- See [known limitations](docs/KNOWN_LIMITATIONS.md) for features outside the release.

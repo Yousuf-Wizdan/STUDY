@@ -1,0 +1,18 @@
+Add-Type -AssemblyName System.Drawing
+New-Item -ItemType Directory -Force resources | Out-Null
+$bitmap = [Drawing.Bitmap]::new(256,256)
+$g = [Drawing.Graphics]::FromImage($bitmap)
+$g.Clear([Drawing.Color]::FromArgb(20,24,29))
+$pen = [Drawing.Pen]::new([Drawing.Color]::FromArgb(112,217,201),9)
+$ink = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(112,217,201))
+$g.DrawRectangle($pen,44,77,166,29)
+$g.FillRectangle($ink,44,139,112,30)
+$g.DrawLine($pen,158,125,158,186)
+$bitmap.Save((Join-Path (Get-Location) 'resources/icon.png'),[Drawing.Imaging.ImageFormat]::Png)
+$png = [IO.File]::ReadAllBytes((Join-Path (Get-Location) 'resources/icon.png'))
+$file = [IO.BinaryWriter]::new([IO.File]::Create((Join-Path (Get-Location) 'resources/icon.ico')))
+$file.Write([byte[]]@(0,0,1,0,1,0,0,0,0,0,1,0,32,0))
+$file.Write([int]$png.Length)
+$file.Write([int]22)
+$file.Write($png)
+$file.Dispose();$g.Dispose();$bitmap.Dispose();$ink.Dispose();$pen.Dispose()
