@@ -26,6 +26,11 @@ export function TimerScene({state,children,onAddSubject,celebrating=false}:{stat
   const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)??ready
   const task=state.data.tasks.find(t=>t.id===state.active?.taskId)
   const time=state.target?Math.max(0,state.target-elapsed):elapsed
+  const caption = state.active?.status==='interrupted' ? (task?.name??'Review the gap before resuming')
+    : state.active?.kind==='break' ? (state.running?'Break time':'Break paused')
+    : state.active?.status==='paused' ? 'Paused · '+(task?.name??subject?.name)
+    : state.running ? task?.name??state.active?.category??'Studying'
+    : subject ? state.settings.config.mode : 'What are you studying today?'
   const light=state.settings.theme==='Light'||state.settings.theme==='System'&&window.matchMedia('(prefers-color-scheme: light)').matches
   const scene:Scene=state.settings.scene??(light?'meadow':'moonlit')
   const mood=celebrating?'happy':state.active?.kind==='break'?'break':state.active&&!state.running?'paused':state.running?'studying':'idle'
@@ -37,8 +42,8 @@ export function TimerScene({state,children,onAddSubject,celebrating=false}:{stat
     <div className="mochi-scene-content">
       <div className="mochi-subject"><Headphones aria-hidden="true"/>{available.length?<select aria-label="Study subject" value={subject?.id??''} onChange={event=>{const next=available.find(s=>s.id===event.target.value);if(!next)return;if(state.active){if(next.id!==state.active.subjectId)void begin(next)}else setChosen(next.id)}}>{available.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>:<span>Your first study session</span>}</div>
       <div className="mochi-clock" role="timer" aria-label="Study time">{display(time)}</div>
-      <p className="mochi-task">{state.active?.kind==='break'?'Break · A little pause for Mochi':state.active?.status==='paused'?'Paused · '+(task?.name??subject?.name??'Mochi is waiting'):task?.name??(subject?'Ready for '+subject.name:'Pick a subject and settle in')}</p>
-      <div className="mochi-controls">{state.active?<TimerActions state={state}/>:<button className="primary" aria-label={subject?'Start '+subject.name:'Add subject to start'} onClick={()=>subject?void begin(subject):onAddSubject?.()}>{subject?<Play/>:<Plus/>}{subject?'Start '+subject.name:'Add subject'}</button>}<button className="mochi-round" title="Open focus mode" aria-label="Open focus mode" onClick={()=>void run({kind:'window',action:'focus'})}><Maximize2/></button></div>
+      <p className="mochi-task" title={caption}>{caption}</p>
+      <div className="mochi-controls">{state.active?<TimerActions state={state}/>:<button className="primary" aria-label={subject?'Start '+subject.name:'Add subject to start'} onClick={()=>subject?void begin(subject):onAddSubject?.()}>{subject?<Play/>:<Plus/>}<span title={subject?.name}>{subject?'Start '+subject.name:'Add subject'}</span></button>}<button className="mochi-round" title="Open focus mode" aria-label="Open focus mode" onClick={()=>void run({kind:'window',action:'focus'})}><Maximize2/></button></div>
       <div className="mochi-extra"><button className="quiet" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/> Mini timer</button>{children}</div>
     </div>
     <img className="mochi-cat" src={{idle:cat,studying:studyingCat,paused:pausedCat,break:breakCat,happy:happyCat}[mood]} alt="Mochi the cat studies with headphones and a book"/>
