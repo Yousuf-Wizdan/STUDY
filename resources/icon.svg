@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#282c3f"/>
+      <stop offset="100%" stop-color="#1e1b20"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffbb6b"/>
+      <stop offset="100%" stop-color="#f59a42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Windows app icon tile -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)" stroke="#ffb27e" stroke-opacity="0.38" stroke-width="8"/>
+
+  <!-- Subtle study sparkles -->
+  <path fill="#ffe271" d="M104 108l8 20 20 8-20 8-8 20-8-20-20-8 20-8Z"/>
+  <path fill="#ffe271" d="M406 94l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/>
+
+  <!-- Headphone band -->
+  <path d="M150 228c0-78 48-126 106-126s106 48 106 126" fill="none" stroke="#382b31" stroke-width="32" stroke-linecap="round"/>
+  <path d="M150 228c0-78 48-126 106-126s106 48 106 126" fill="none" stroke="#718de3" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Mochi head & ears -->
+  <g stroke="#382b31" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#fur)" d="M138 242l-6-86c-1-22 22-34 40-20l46 34c25-7 51-7 76 0l46-34c18-14 41-2 40 20l-6 86c22 72-20 132-118 132s-140-60-118-132Z"/>
+    <path fill="#ff8275" stroke="none" d="M153 162l34 25-32 19zm206 0-34 25 32 19Z"/>
+    <!-- Forehead stripes -->
+    <path stroke="#d77731" stroke-width="12" d="M232 174l2 18m22-22v26m24-22-2 18"/>
+    <!-- Cream muzzle -->
+    <ellipse cx="256" cy="292" rx="64" ry="42" fill="#fff2d1" stroke="none"/>
+    <!-- Cheek blush -->
+    <ellipse cx="182" cy="272" rx="16" ry="9" fill="#ff8275" stroke="none" opacity="0.85"/>
+    <ellipse cx="330" cy="272" rx="16" ry="9" fill="#ff8275" stroke="none" opacity="0.85"/>
+    <!-- Closed calm eyes, nose & mouth -->
+    <path fill="none" stroke-width="12" d="M188 238q15 16 30 0m76 0q15 16 30 0"/>
+    <path fill="#5d322c" stroke-width="8" d="M246 266h20l-10 11Z"/>
+    <path fill="none" stroke-width="10" d="M256 277q-10 22-28 11m28-11q10 22 28 11"/>
+  </g>
+
+  <!-- Headphone earcups -->
+  <g stroke="#382b31" stroke-width="12" stroke-linejoin="round">
+    <rect x="108" y="206" width="44" height="86" rx="20" fill="#718de3"/>
+    <rect x="360" y="206" width="44" height="86" rx="20" fill="#718de3"/>
+    <rect x="118" y="226" width="16" height="46" rx="8" fill="#ffdf8e" stroke="none"/>
+    <rect x="378" y="226" width="16" height="46" rx="8" fill="#ffdf8e" stroke="none"/>
+  </g>
+
+  <!-- Open study book -->
+  <g stroke="#382b31" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Book cover -->
+    <path d="M104 358l152 24 152-24v46l-152 26-152-26Z" fill="#6995d7"/>
+    <!-- Book pages -->
+    <path d="M116 334q70-16 140 16 70-32 140-16v58q-70-14-140 14-70-28-140-14Z" fill="#fff6dd"/>
+    <path d="M256 350v56" fill="none" stroke-width="9"/>
+    <!-- Mochi paws resting on the book -->
+    <ellipse cx="176" cy="346" rx="28" ry="18" fill="#ffbb6b"/>
+    <ellipse cx="336" cy="346" rx="28" ry="18" fill="#ffbb6b"/>
+  </g>
+</svg>

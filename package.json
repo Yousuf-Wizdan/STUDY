@@ -1,5 +1,6 @@
 {
   "name": "studyline",
+  "productName": "Studyline",
   "version": "0.1.2",
   "description": "Offline Windows study planner and focus timer",
   "author": "Studyline",
@@ -34,13 +35,18 @@
         "nsis",
         "portable"
       ],
-      "signAndEditExecutable": false,
+      "signExecutable": false,
       "icon": "resources/icon.ico"
     },
     "nsis": {
       "artifactName": "Studyline-Setup-${version}.${ext}",
       "oneClick": false,
-      "perMachine": false
+      "perMachine": false,
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico",
+      "shortcutName": "Studyline",
+      "uninstallDisplayName": "Studyline ${version}"
     },
     "portable": {
       "artifactName": "Studyline-Portable-${version}.${ext}"
