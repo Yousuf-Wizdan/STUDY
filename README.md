@@ -13,7 +13,7 @@
 
 <br />
 
-<img src="docs/screenshots/hero-moonlit.png" alt="Studyline Today view with Moonlit campsite scene" width="900" />
+<img src="docs/screenshots/volt.png" alt="Studyline Today with the Volt theme" width="900" />
 
 </div>
 
@@ -27,7 +27,7 @@ No account required. No browser tabs stealing your attention. Just open it, pick
 
 ## Pick Your Study Vibe
 
-Click the palette button in the top-left corner of the timer to switch scenes anytime — or let Studyline match your Light/Dark theme automatically. Each scene locks in its own legible typography so late-night cram sessions stay easy on the eyes.
+Volt opens with a charcoal background and lime controls. Use the palette button on the timer to switch between Volt and three illustrated scenes. Studyline remembers your selection locally.
 
 <table>
   <tr>
@@ -59,6 +59,10 @@ Click the palette button in the top-left corner of the timer to switch scenes an
 
 ## Built for Real Study Days
 
+Planner opens on **Board**. Select **Up next** to bring a block with a subject into Today and Study Timer. This choice lasts until you close Studyline and leaves the schedule intact. Select **Day** for the ten-minute grid or **Week** and **Month** for a longer view.
+
+![Studyline task board](docs/screenshots/board.png)
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -80,7 +84,7 @@ Click the palette button in the top-left corner of the timer to switch scenes an
     <td width="50%" valign="top">
       <h3>🎯 Full-Screen Focus Mode</h3>
       <p>
-        One click (or <code>Ctrl+Shift+F</code>) hides the sidebar, planner, and clutter—leaving just your subject, your task, your daily goal bar, and giant crisp digits. Press <code>Esc</code> to pop right back out without pausing.
+        One click (or <code>Ctrl+Shift+F</code>) hides the tabs, planner, and clutter—leaving just your subject, your task, your daily goal bar, and giant crisp digits. Press <code>Esc</code> to pop right back out without pausing.
       </p>
       <img src="docs/screenshots/focus.png" alt="Studyline full-screen Focus Mode" />
     </td>
@@ -102,7 +106,7 @@ Click the palette button in the top-left corner of the timer to switch scenes an
 - **🎓 GATE CSE Ready Out of the Box** — One-click **Choose GATE subjects** setup, topic syllabus tracking, revision history, and mock test score logs.
 - **🛡️ Crash & Sleep Recovery** — Windows went to sleep mid-session? Studyline detects uncertain gaps and lets you **Exclude gap**, **Keep gap**, or **Edit end** instead of corrupting your stats.
 - **🚫 Focus App Guard** — Optional foreground app monitor (`Off`, `Monitor`, `Warning`, or `Strict` auto-pause) for when social feeds try to sneak in.
-- **🎨 4 Themes × 4 Accents** — `Dark`, `Light`, `OLED`, and `System` paired with `Mochi`, `Teal`, `Blue`, or `Violet` accents.
+- **🎨 4 Themes × 4 Accents** — `Dark`, `Light`, `OLED`, and `System` paired with `Volt`, `Honey`, `Coral`, or `Rose` accents.
 - **💾 Your Data Stays Yours** — Local SQLite storage with automatic backups plus one-click SQLite, JSON, CSV, and ICS import/export.
 
 ---

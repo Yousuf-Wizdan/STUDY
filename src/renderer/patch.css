@@ -1,0 +1,155 @@
+/* Patch / Volt. Light and System share the same semantic colors. */
+:root {
+  color-scheme:dark;
+  --canvas:light-dark(#f6f7ed,#111210);
+  --surface:light-dark(#fffef9,#1d1e1a);
+  --banner:light-dark(#f6f7ed,#171815);
+  --hover:light-dark(#ebefd6,#383f24);
+  --divider:light-dark(#989e83,#707361);
+  --edge:light-dark(#424832,#929680);
+  --shadow:light-dark(#424832,#040504);
+  --ink:light-dark(#202218,#fafaf4);
+  --muted:light-dark(#505640,#d2d3c6);
+  --accent:light-dark(#465c00,#d2fc42);
+  --on-accent:light-dark(white,#202501);
+  --warning:light-dark(#7e4800,#ffce72);
+  --danger:light-dark(#aa2930,#ff998c);
+  --hero:light-dark(#eff3d9,#282b20);
+  --reward:light-dark(#e6f2b4,#363e1d);
+  --hairline:color-mix(in srgb,var(--ink) 18%,transparent);
+}
+[data-theme=Light]{color-scheme:light}
+[data-theme=System]{color-scheme:light dark}
+[data-theme=OLED]{--canvas:black;--surface:#10110d;--banner:black}
+[data-accent=Teal]{--accent:light-dark(#785000,#ffcc50)}
+[data-accent=Blue]{--accent:light-dark(#962408,#ff9e78)}
+[data-accent=Violet]{--accent:light-dark(#971936,#ffa3b4)}
+.accent-mochi{background:#d2fc42}.accent-teal{background:#ffcc50}.accent-blue{background:#ff9e78}.accent-violet{background:#ffa3b4}
+::selection{background:var(--accent);color:var(--on-accent)}
+.titlebar{background:var(--banner);gap:18px;border-bottom:2px solid var(--edge);padding-right:154px}
+.wordmark{font-size:23px;gap:10px;padding-left:clamp(18px,4vw,72px)}
+.tabs{display:flex;align-items:flex-end;align-self:stretch;gap:5px;margin:0 auto}
+.tabs,.theme-toggle,.search-button{-webkit-app-region:no-drag}
+.tabs>.nav{flex:none;width:auto;padding:12px 20px;min-height:47px;color:var(--ink);border:2px solid transparent;border-bottom:0;border-radius:16px 16px 0 0;font-weight:850}
+.tabs>.active{position:relative;bottom:-2px;background:var(--canvas);border-color:var(--edge);color:var(--accent)}
+.tabs>.nav:hover{background:var(--hover)}
+.tabs>.nav:focus-visible{outline-offset:-5px}
+.collapsed .tabs>.nav span{display:none}
+.more-toggle{anchor-name:--more}
+#more-pages{position:fixed;position-anchor:--more;inset:anchor(bottom) auto auto min(anchor(left),calc(100vw - 234px));margin:6px 0 0;padding:8px;width:222px;max-height:calc(100vh - 86px);background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:15px;box-shadow:0 10px 36px #0005}
+#more-pages .nav{color:var(--ink)}
+#more-pages .active{color:var(--accent)}
+.search-button{width:auto;min-height:34px;margin:0}
+.search-button span{display:none}
+.theme-toggle{margin:0}
+.content{max-width:1250px;padding:28px 36px 48px}
+.page-heading h1{font-size:36px;line-height:1.25;font-weight:1000}
+.page-heading .eyebrow{font-size:14px}
+h2,.panel-head h2,.mochi-task-head h3{font-size:21px;font-weight:900}
+strong{font-weight:850}
+.panel,dialog,.checklist,.mochi-goal,.task-board article,.mochi-scene{
+  border:2px solid var(--edge);border-radius:20px;box-shadow:3px 3px var(--shadow);
+}
+.panel,dialog,.checklist,.task-board article{background:var(--surface)}
+button{border-radius:14px}
+.primary,.mochi-controls .primary{font-weight:900;border-radius:18px}
+.primary:not(.slot),.mochi-task-row .icon,.mochi-task-head button,.planner-weekstrip button{
+  box-shadow:2px 2px var(--shadow);border:2px solid var(--edge)
+}
+.primary:not(.slot){border-color:var(--accent)}
+button:active:not(:disabled){box-shadow:none}
+.session-bar{padding:0 clamp(18px,4vw,70px);border-color:var(--hairline)}
+.session-identity strong{display:block;text-overflow:ellipsis;overflow:hidden}
+.session-controls .primary,.mini .primary{box-shadow:none}
+.mochi-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px}
+.mochi-day{display:grid;gap:20px;padding:0}
+.mochi-goal{background:var(--reward);color:var(--ink);margin:0;padding:18px 24px}
+.mochi-goal-heading strong{font-size:21px}
+.mochi-goal-heading span{font-size:16px;color:var(--accent)}
+.mochi-goal small,.mochi-streak,.mochi-task-name small{color:var(--muted);opacity:1}
+.goal-summary{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:8px 0}
+.goal-summary strong{font-size:29px;letter-spacing:-.04em}
+.goal-summary small{font-size:16px;letter-spacing:0}
+.mochi-stars{margin:0;gap:4px;flex:1 1 220px;justify-content:flex-end}
+.mochi-task-row time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.mochi-stars span,.mochi-stars span.earned{border:none;background:none;color:var(--ink);flex-basis:26px}
+.mochi-stars span.earned{color:var(--accent)}
+.mochi-stars svg{width:100%}
+.mochi-goal-track{height:5px;background:var(--hairline)}
+.mochi-goal-track i{background:var(--accent)}
+.checklist{padding:20px 24px}
+.mochi-task-head button,.task-board button:not(.board-title,.primary){background:var(--hover);color:var(--accent)}
+.mochi-task-list{gap:0}
+.mochi-task-row{background:none;border:0;border-radius:0;padding:10px 2px}
+.mochi-task-row+.mochi-task-row{border-top:1px solid var(--hairline)}
+.mochi-task-row.active,.mochi-task-row:not(.active):hover{background:var(--hover);color:var(--ink)}
+.mochi-task-row .icon{border-radius:50%;color:var(--ink);background:var(--surface)}
+.mochi-task-row input{accent-color:var(--accent)}
+.mochi-task-name{grid-template-columns:minmax(0,1fr);justify-items:start}
+.mochi-task-name .done{opacity:1;color:var(--muted)}
+.mochi-streak{margin:0 4px}
+.mochi-streak svg{color:var(--accent)}
+.mochi-scene.scene-volt{--sky:var(--hero);--scene-ink:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:65px 18px 28px;min-height:500px}
+.scene-volt .mochi-cat{position:static;order:-1;transform:none;width:min(75%,340px);max-height:none}
+.scene-volt .companion{order:-2;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:900;color:var(--muted)}
+.scene-volt .mochi-scene-content{position:static;padding:0}
+.scene-volt .mochi-expression{top:16%;bottom:auto}
+.scene-volt .mochi-extra{top:12px}
+.scene-volt .mochi-subject select{color:var(--ink);font-size:16px}
+.mochi-subject option{color:var(--ink);background:var(--surface)}
+.scene-volt .mochi-task{font-size:clamp(20px,6cqw,34px);line-height:1.22;margin-top:6px;letter-spacing:-.035em}
+.scene-volt .mochi-clock{order:1;font-size:clamp(28px,8cqw,44px);font-weight:900;letter-spacing:-.035em}
+.scene-volt .mochi-controls{order:2;margin-top:18px}
+.scene-volt .mochi-controls>button:not(.primary){background:var(--surface);color:var(--ink);border-color:var(--edge)}
+.scene-volt .mochi-controls>button:not(.primary):hover{background:var(--hover)}
+.mochi-scene .mochi-controls .primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:2px 2px var(--shadow)}
+.mochi-scene .mochi-controls .primary:hover{background:color-mix(in srgb,var(--accent) 87%,var(--canvas))}
+.mochi-scene-switch,.mochi-scene .mochi-extra button{font-size:13px}
+.mochi-field,.mochi-scene-picker button:not(:first-child) img{filter:grayscale(1) sepia(.4)}
+.mochi-scene.scene-moonlit{--sky:#272a1f}
+.mochi-scene.scene-meadow{--sky:#edf2d9}
+.mochi-scene.scene-moonlit .mochi-scene-content{text-shadow:0 2px 8px #111}
+.study-grid{grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr)}
+.study-grid .scene-volt .mochi-cat{width:min(45%,218px)}
+.study-grid .scene-volt .mochi-clock{font-size:clamp(44px,14cqw,98px)}
+.study-grid .scene-volt .mochi-task{font-size:25px}
+.preset-row{margin:0 auto 16px}.preset-row [aria-pressed=true]{color:var(--accent);background:var(--hover);border-color:var(--accent)}
+.task-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.task-board section{background:var(--hero);padding:20px;border-radius:20px}
+.task-board section:nth-child(2){background:var(--reward)}
+.task-board section:last-child{background:light-dark(#f0f0e4,#36382d)}
+.task-board h2{margin-bottom:16px}
+.task-board article{margin-top:14px;padding:16px;overflow-wrap:anywhere;border-radius:16px}
+.board-title{display:block;width:100%;white-space:normal;text-align:left;padding:8px 0 12px;font-size:20px;font-weight:900;border:none;overflow-wrap:anywhere}
+.board-title small{display:block;font-size:14px;font-weight:650}
+.task-board .actions{gap:6px}
+.task-board .actions button:hover{background:var(--ink);color:var(--canvas)}
+.planner-weekstrip button{grid-template-columns:auto auto;justify-content:center;gap:8px;min-height:48px}
+.planner-weekstrip small{font-size:14px}
+.planner-weekstrip button:has(i:not(:empty)){border-bottom-width:2px}
+.calendar{overflow:hidden}
+.focus-view{background:var(--canvas);color:var(--ink)}
+.focus-clock{color:var(--accent)}
+@media(max-width:1080px){
+ .titlebar{gap:10px}.wordmark{padding-left:18px;font-size:20px}.tabs>.nav{padding:10px 12px}
+ .content{padding:20px}.checklist,.mochi-goal,.task-board section{padding:16px}
+ .mochi-dashboard{gap:18px}.task-board{gap:12px}
+}
+@media(max-width:930px){
+ .titlebar{gap:6px}.tabs>.nav{padding:8px 10px;font-size:14px}.tabs>.nav svg{display:none}
+ .collapsed .tabs>.nav svg{display:block}.wordmark{width:46px;overflow:hidden;gap:24px}
+ .search-button{width:34px;padding:0;justify-content:center}
+ .mochi-dashboard,.study-grid,.timer-page .today-grid{grid-template-columns:1fr}
+ .mochi-dashboard .scene-volt{min-height:420px}.mochi-dashboard .scene-volt .mochi-cat{width:245px}
+ .task-board section,.task-board article{padding:12px}.task-board h2{font-size:18px}
+}
+@media(max-width:760px){
+ .tabs>.nav span{display:none}.tabs>.nav svg{display:block}.tabs>.nav{padding:12px}
+ .planner-weekstrip button{display:flex;flex-wrap:wrap;gap:3px}.task-board{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .content{padding:14px}.titlebar{padding-right:144px;gap:2px}.tabs>.nav{padding:5px}
+ .wordmark{display:none}.session-bar{padding:0 6px}.session-identity{display:none}
+ .page-heading{flex-wrap:wrap}.timer-page .content{padding-top:14px}
+}
+@media(forced-colors:active){.tabs>.active,.planner-weekstrip .selected,.primary{outline:2px solid Highlight;outline-offset:-4px}}

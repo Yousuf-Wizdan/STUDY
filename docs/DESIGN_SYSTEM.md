@@ -2,11 +2,11 @@
 
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
 
-## Mochi identity · 0.1.2
+## Patch with Volt
 
-Dark now uses warm charcoal canvas `#211e22`, panel `#2d292e`, warm ivory ink, and apricot `#ffb27e` Mochi accent. Light uses vanilla paper `#fff8ed`, deep teal ink and default accent, peach selection, and mint details. These tokens drive every standard page, planner, charts, forms, shell, mini timer, and native Windows title bar overlay. OLED keeps a true black canvas. System follows the Windows appearance. The existing Teal, Blue, and Violet accents remain selectable; new profiles default to Mochi, and existing saved choices remain intact. Settings shows the accent palette as swatches.
+The selected design uses a charcoal workspace, electric lime actions, Nunito and the original Mochi illustration. Keep blue out of application colors, focus rings, scene treatments and icon artwork. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
 
-All box-shaped UI has square corners: scene frame, panels, navigation selection, goal, task rows, buttons, inputs, dialogs, mini timer, charts, and tooltips. Use thin dividers and open sections on Today instead of extra raised cards. Keep the illustration's organic shapes, status dots, star rewards, and circular color swatches.
+Use 20 px panel radii, 2 px outlines, 3 px solid shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
 
 ## Scene readability
 
@@ -21,49 +21,30 @@ Give each illustration its own text and control colors. Switching the surroundin
 - [Windows motion](https://learn.microsoft.com/en-us/windows/apps/design/motion/): keep reactions brief and triggered by input; respect reduced motion.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): target 4.5:1 for normal text, 3:1 for large text and essential nontext cues, visible keyboard focus, and at least 24×24 CSS px targets or sufficient spacing. Representative theme checks are part of release QA; this is not a certification claim.
 
-The timer scene has three local vector settings. Moonlit campsite is the Dark, OLED, and dark System default. Sunny meadow is the Light and light System default. Rainy study nook is an explicit third choice. A scene selection persists in local settings and overrides theme defaults. The scene picker lives in the scene's upper left corner, has labeled previews, and stays out of focus mode. Timer, subject, task, and controls occupy quiet space above Mochi. The cat has static idle, studying, paused, break, and completion expressions. Reduced motion has no continuous animation.
+Volt is the default scene. Keep Mochi above the selected task and controls. The clock takes more space in Study Timer. Focus removes the illustration. The other three local scenes remain available with warm monochrome artwork and their own foregrounds. The existing null scene value selects Volt. Explicit saved scenes still open.
 
-The idle scene shows the exact subject that Start will use. Selecting another subject before starting changes the pending selection without starting a session. Starting a linked task still carries its real subject and task. Today shows daily goal stars plus a continuous track and time remaining before the first star. Task rows carry subject color and scheduled time. Completing a task gives a brief local reaction without blocking work. Planner uses the same subject markers; high priority blocks get a diamond. All settings and artwork remain local.
-
-Mochi is the chosen desktop direction. Use the original cat mark in the shell and the local original cat and landscape SVG artwork in the shared Today and Study Timer scene. Use the bundled Nunito font and keep the gallery as a design record. The timer scene always reads the authoritative `Snapshot` and uses the existing timer actions and subject picker. Today owns the adjacent daily goal stars and scheduled tasks. Stars scale up to 12 (`ceil(goalMinutes / 60)`, capped at 12) and fill by equal fractions of the configured daily goal so non-hour and 13–24h goals complete at the exact target; no goal displays a clear setting prompt.
-
-Dark opens by default with a moonlit blue scene and warm charcoal desktop surfaces. The sun shortcut switches to the exact cream Light palette; the moon returns to Dark. OLED keeps true black, and System follows Windows. Light uses vanilla `#fff8ed`, ink `#244341`, a teal `#286f65` primary action, and meadow greens from the SVG. Dark uses `#211e22` canvas, `#2d292e` surfaces, and a blue scene sky independent of the shell. Controls and scene frames have square corners and a clear thin outline. The face, timer, task, and action must remain readable at 720 px window width and 200% zoom.
-
-Planner uses a clickable seven day strip and a paper-like daily note. Focus uses a quiet twilight gradient, except OLED which stays black. Mini, dialogs, and secondary pages share the same font and palette. Keep all metrics grounded in stored sessions and the live timer. An empty day shows actions to add a subject or schedule a task. Keep the optional cloud path separate from local study flows.
-
-## Earlier release identity
-
-Draw two parallel horizontal rules on a 24 px square. Outline the upper rule and fill the lower one up to a vertical cursor. Repeat this planned and actual pair in Today, Planner, and Analytics. Set the wordmark in Segoe UI Variable Display Semibold. Use original artwork throughout. The [YPT site](https://www.yeolpumta.com/) and [store screenshots](https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped) inform the workflows only.
+Show real daily progress and a single row of up to 12 stars. The daily target determines the time each star represents. Task completion is independent of finishing a session. The Board groups the selected date into To study, Up next and Done. Up next uses the first unfinished task unless the user selects one. Keep that choice per date in renderer memory. It does not change the scheduled time or a running session. While idle, Today, Study Timer and the session strip can start today’s next block if its subject is available.
 
 ## Theme tokens
 
-Use CSS custom properties on every window. Dark is the initial theme. System follows Windows when selected. This table shows the Mochi accent; Teal, Blue, and Violet are explicit alternatives.
+[Patch tokens](../src/renderer/patch.css) apply to every window. Dark opens by default. System follows Windows. OLED uses a black canvas and a darker surface. Keep the stored accent keys compatible with existing backups. Display Mochi as Volt, Teal as Honey, Blue as Coral and Violet as Rose.
 
-| Token | Light | Dark | OLED |
-| --- | --- | --- | --- |
-| `--canvas` | #FFF8ED | #211E22 | #000000 |
-| `--surface` | #FFFDF7 | #2D292E | #111012 |
-| `--hover` | #FBE8DA | #413439 | #242024 |
-| `--divider` | #C6ADA0 | #6E5C5D | #62595C |
-| `--ink` | #244341 | #FFF3E2 | #FFF4E5 |
-| `--muted` | #526960 | #D8C7BA | #D0C3BA |
-| `--accent` | #286F65 | #FFB27E | #FFB27E |
-| `--on-accent` | #FFF9E9 | #352522 | #352522 |
-| `--warning` | #895000 | #F6C16E | #F6C16E |
-| `--danger` | #AC263E | #FF96A5 | #FF96A5 |
-
-Reserve accent for primary actions, focus, and selection. Offer blue and violet alternatives with matching foregrounds. Keep subject colors stable across themes and independent of accent. Pair each swatch with a name or code. Use ink for labels and muted for control outlines. Dividers separate rows only.
+| Role | Dark | Light |
+| --- | --- | --- |
+| Canvas | #111210 | #F6F7ED |
+| Surface | #1D1E1A | #FFFEF9 |
+| Ink | #FAFAF4 | #202218 |
+| Secondary text | #D2D3C6 | #505640 |
+| Action | #D2FC42 | #465C00 |
+| On action | #202501 | #FFFFFF |
+| Timer | #282B20 | #EFF3D9 |
+| Daily goal | #363E1D | #E6F2B4 |
 
 ## Type and layout
 
 Use bundled Nunito with Segoe UI fallback. Set the body at 15 px with medium weight; reserve heavy weight for headings, navigation, and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
 
-Use logical pixels. Space elements by 4, 8, 12, 16, 24, or 32. Use square control and panel corners. Limit shadows to overlays. Use 16 px outline icons in 36 px buttons. Avoid gradients, nested cards, decorative gauges, and animated digits.
-
-- At 1200 px and wider, use a 40 px title bar, 216 px navigation column, 32 px page padding, and 24 px gutters. Cap content at 1440 px. Give the inspector 320 px.
-- At 900 to 1199 px, collapse navigation to a 64 px rail with named buttons. Use 20 px padding and a dismissible inspector.
-- Below 900 px, use a navigation drawer, 16 px padding, and one column. Stack secondary lists below the main view. Keep both planner lanes visible. Allow local grid scrolling at high zoom.
-- Preserve native caption controls and snap behavior. Only blank title space drags. Keep the 56 px session bar below the title bar while content scrolls.
+Use a 64 px header with room for Windows caption buttons. Keep the session strip below it on secondary pages. Cap the content width at 1250 px. Stack the dashboard and timer columns at 930 px. At 760 px and below use named icon tabs and stack the board. Keep both lanes of the day grid accessible.
 
 ## Shared controls and states
 
@@ -72,7 +53,7 @@ The session bar, subject rows, tray, and mini timer show the same session. Keep 
 | State | Display and action |
 | --- | --- |
 | First use | Offer **Choose GATE subjects** and **Add subject**. Leave history empty. |
-| Idle | Show the last subject and **Start**. Open the subject picker if none exists. |
+| Idle | Show the next linked block or the last available subject and **Start**. Open the subject picker if none exists. |
 | Running | Show subject, task, elapsed time, **Pause**, **Switch**, and **Finish**. |
 | Paused | Freeze elapsed time. Show **Paused**, **Resume**, and **Finish**. Exclude the gap. |
 | Interrupted | Show the last confirmed time and uncertain interval after sleep, crash, or inactivity. Offer **Exclude gap**, **Keep gap**, and **Edit end**. Exclude unresolved time from totals. |
@@ -84,12 +65,12 @@ Each 48 px subject row has a play button, code, name, and daily total. Play on a
 
 - **Today** leads with the date, studied time against the daily goal, and paired time rules. Put pinned subject rows beside the next block and task list. If the day is empty, offer **Plan a block**. Starting requires no plan.
 - **Timer** centers elapsed time above session controls. Show the linked task, subject picker, and today's intervals below. Open an interval to correct its bounds and preview the change in totals.
-- **Planner** places date controls over a shared time axis. Give each ten minutes 24 px vertically. Label hours and mark now. Drag or enter times to create outlined planned blocks. Snap plan edits to ten minutes. Draw solid actual intervals at exact times. Selecting a short interval opens its full details. **Start task** carries the subject and task into the timer. Preserve the plan when work runs late.
+- **Planner** opens on Board. Day places date controls over a shared time axis at 90 px per hour. Label hours and mark now. Drag or enter times to create outlined planned blocks. Snap plan edits to ten minutes. Draw solid actual intervals at exact times. Selecting a short interval opens its full details. **Start task** carries the subject and task into the timer. Preserve the plan when work runs late.
 - **Calendar** shows a month with daily totals and paired rules. Select a date to inspect its sessions and open that day in Planner. Distinguish future dates from recorded zeroes.
 - **Analytics** starts with date range and subject filters. Follow with planned and actual totals, daily bars, subject breakdown, and source intervals. Sum elapsed seconds before rounding. Split intervals at local day boundaries. Exclude breaks and duplicate time. Label manual corrections. Show an absent goal as **No goal**. Let actual time exceed the goal.
 - **Syllabus** groups topics by subject. Show completed counts, revision dates, and filters for unfinished or due topics. A topic opens its tasks, study history, and **Start**. Only explicit completion changes coverage.
 - **Groups** and **Rankings** stay hidden until enabled. Show membership and sharing choices before joining. Rank consenting members within the selected group and period. Label the last update offline. Keep personal records independent of group availability.
-- **Settings** anchors navigation at the bottom. Group appearance, goals, subjects, shortcuts, idle recovery, tray behavior, privacy, and local backup controls. Preview theme changes immediately.
+- **Settings** opens from More. Group appearance, goals, subjects, shortcuts, idle recovery, tray behavior, privacy, and local backup controls. Preview theme changes immediately.
 
 ## Focus and keyboard
 
@@ -107,7 +88,25 @@ The app opens in Dark by user request. System theme remains available. A Windows
 
 The final review set the planner scale to 90 pixels per hour, added a current-time line, and kept planned blocks outlined with a light fill. The Study Timer view uses its primary controls in place of the session strip. Today has direct task starts and a single planned marker on the goal track. Focus shows paused status and dims secondary controls during a running interval. The floating window is 304 by 92 logical pixels in its compact state. The Analytics bar chart has a legend, duration labels, and a visible marker for small nonzero actual values.
 
-## Desktop concepts awaiting selection
+## Desktop prototypes for review · December 2026
+
+**Patch and Volt selected.** Keep Nunito, Mochi, outlined controls, the tabbed layout and the three-column planner. The original and first five alternatives were declined. Exclude blue and blue-tinted neutrals throughout Patch, including the headphones, notebook, keyboard focus and selection. [Compare the five alternatives](prototypes/Patch.html) with keys 1–5. T, S and P switch screens. [Palette tokens](prototypes/patch.css) define Carbon (paper white, black and orange), Poppy (red and cream), Honey (sunflower and ink), Merlot (burgundy and blush) and Volt (charcoal and lime). Run `node docs/prototypes/inspect-patch.mjs` after rebuilding to check the previews offline.
+
+Open the [offline prototype gallery](prototypes/Studyline.html) directly. These preserve the alternatives considered before implementing Patch. All five share a sample week, selected task, elapsed time, notes and edits in memory. Reload to reset. Use 1–5 to compare the same view, T for Today, S for Study timer, P for Planner, R to start or pause, F for focus, Esc to exit focus and Ctrl+K to search. Compare explains each direction.
+
+| Direction | Type and color | How it works | Extension to other views |
+| --- | --- | --- | --- |
+| Transit | Manrope, navy rail, teal actions, orange train | Today connects tasks as stops. A train marks the interval. Planner pairs outlined and filled duration tracks on one scale. | Calendar lanes, prerequisite routes in Syllabus and planned versus actual bars in Analytics. Keep task and next stop in Mini. |
+| Letterpress | Fraunces and Segoe UI, warm paper, vermilion ink | A dated spread pairs agenda and task. Large numerals replace the agenda in Timer. Choose a weekly column to reveal its day. | Expand the columns into Calendar. Use ruled tables for Analytics, a contents page for Syllabus and a thin elapsed rule in Mini. |
+| Observatory | Space Grotesk and JetBrains Mono, midnight and brass | A calibrated dial anchors the queue. Timer moves subjects to the left. Planner keeps the clock beside a vertical week selector. | Use the agenda for Calendar and topic lists. Pair circular totals with exact values in Analytics. Reduce Mini to digits and an arc. |
+| Patch | Nunito, lavender, yolk yellow, dark outlines | Mochi accompanies a checklist and half-hour stars. Tabs open the timer and a three-column task board. | Reuse tabs for Calendar, checklist groups for Syllabus, labeled stars for Analytics and a single expression in Mini. |
+| Glasshouse | Outfit, mint, deep green and lime | Choose a subject first. The greenhouse sits beside the timer. Filter weekly blocks by subject. | Share subject filters across Calendar, Analytics and Syllabus. Keep the subject glyph and name in Mini. |
+
+Keep text labels alongside subject colors, provide keyboard alternatives to dragging, remove illustration in focus mode and retain the existing offline and optional cloud boundaries. Retain the time grid, full editor, themes, recovery, settings and native Windows controls. The prototypes only simulate representative actions.
+
+Rebuild with `node docs/prototypes/build.mjs`. Run `node docs/prototypes/inspect.mjs` using installed Chrome to exercise the local file offline and capture the fifteen views in `artifacts/prototypes`. The standalone file embeds the existing licensed typefaces, Lucide icons, original vector scenes and Studyline’s Mochi artwork.
+
+## Earlier desktop concepts · Mochi selected for 0.1.2
 
 Open the [interactive comparison](designs/Studyline.html) offline. Each concept shows the same sample study day. The gallery shares temporary state across designs and resets when reloaded. The installed app still uses the release design.
 

@@ -1,6 +1,23 @@
 # Studyline implementation status
 
-## Current phase · Mochi desktop release 0.1.2
+## Patch with Volt · Windows build
+
+- Implemented Patch tabs, charcoal and lime Volt, revised Mochi art and Windows icon, goal and checklist panels, timer, focus, mini and shared styling. Light, OLED, System and the alternate scene options remain available. Existing accent preference keys map to the new non-blue swatches.
+- Planner opens on Board. Day, Week, Month, daily notes and the ten-minute editor remain available. Up next follows the selected date in memory and resets on relaunch. Starting a block retains its subject and task link.
+- TypeScript, lint, 19 unit tests and source Electron workflows passed with a disposable profile. Fixed narrow navigation and active task hover contrast after screenshot inspection. Rechecked linked task selection, completion, interruption recovery, backup, restore and relaunch.
+
+- Packaged the unsigned x64 portable preview under `artifacts/Patch` without replacing the installed app or existing release. Unpacked Electron workflows passed, including offline width checks at 720, 800, 950, 1200 and 1450 px. The portable launcher created a healthy disposable SQLite database. Screen-reader use, physical display scaling and live Supabase remain unverified.
+
+## Prototype history
+
+- Patch is selected. The first color round was declined. No blue shades. Replaced all five options and recolored the preview artwork and controls. [Compare five palettes](docs/prototypes/Patch.html) on the same three screens. Volt was selected.
+- Offline Chrome passed all 15 second-round combinations with grayscale text smoothing for screenshot inspection. Checked default visible text against solid backgrounds at 4.5:1, reviewed screenshots and verified that switching colors keeps a running timer. Native Windows and assistive technology testing remain pending.
+
+- Built [five offline prototypes](docs/prototypes/Studyline.html) for Today, Study timer and Planner. [Design notes](docs/DESIGN_SYSTEM.md#desktop-prototypes-for-review--december-2026) cover the remaining screens.
+- Passed `node docs/prototypes/inspect.mjs` in a disposable offline Chrome profile. Captured 15 views and checked timer controls, focus, notes, mini preview, task edits, completion, search, keyboard switching and horizontal overflow at 420, 640, 768, 960, 1120 and 1440 CSS pixels. Inspected desktop screenshots and revised the planner layouts.
+- Real data, full timer cycles and a complete accessibility audit remain unverified for these concepts.
+
+## Previous release · Mochi desktop 0.1.2
 
 - Added three selectable local timer scenes with backward-compatible settings. The theme selects moonlight or meadow until the user chooses an illustration. An explicit scene keeps its text colors when the app theme changes.
 - Replaced the navy desktop chrome with warm charcoal Dark and vanilla paper Light across all views. Added a default Mochi accent and visible Settings swatches while preserving saved Teal, Blue, Violet, OLED, and System options.

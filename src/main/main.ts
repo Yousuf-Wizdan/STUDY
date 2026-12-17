@@ -93,9 +93,9 @@ function createWindow(kind:'main'|'mini'){
   const floating=kind==='mini'
   const w=new BrowserWindow({
     ...(floating?{width:304,height:92,minWidth:280,minHeight:88,frame:false,skipTaskbar:true,alwaysOnTop:db.settings.top,opacity:db.settings.opacity}:{
-      width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#172433',symbolColor:'#fff7dd',height:39}
+      width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#171815',symbolColor:'#fff7dd',height:39}
     }),
-    title:'Studyline',icon,show:false,backgroundColor:'#14181d',
+    title:'Studyline',icon,show:false,backgroundColor:'#111210',
     webPreferences:{preload:join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}
   })
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
@@ -178,7 +178,7 @@ function applySettings(){
   mini?.setAlwaysOnTop(settings.top)
   mini?.setOpacity(settings.opacity)
   const light=settings.theme==='Light'||settings.theme==='System'&&!nativeTheme.shouldUseDarkColors
-  main?.setTitleBarOverlay({color:light?'#fff8ed':settings.theme==='OLED'?'#000000':'#211e22',symbolColor:light?'#244341':'#fff3e2',height:39})
+  main?.setTitleBarOverlay({color:light?'#f6f7ed':settings.theme==='OLED'?'#000000':'#171815',symbolColor:light?'#202218':'#fafaf4',height:39})
   if(app.isPackaged&&process.platform==='win32')app.setLoginItemSettings({openAtLogin:settings.startup})
 }
 async function handle(command:Command){

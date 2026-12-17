@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#282c3f"/>
-      <stop offset="100%" stop-color="#1e1b20"/>
+      <stop offset="0%" stop-color="#282b20"/>
+      <stop offset="100%" stop-color="#111210"/>
     </linearGradient>
     <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffbb6b"/>
@@ -19,7 +19,7 @@
 
   <!-- Headphone band -->
   <path d="M150 228c0-78 48-126 106-126s106 48 106 126" fill="none" stroke="#382b31" stroke-width="32" stroke-linecap="round"/>
-  <path d="M150 228c0-78 48-126 106-126s106 48 106 126" fill="none" stroke="#718de3" stroke-width="16" stroke-linecap="round"/>
+  <path d="M150 228c0-78 48-126 106-126s106 48 106 126" fill="none" stroke="#c7f348" stroke-width="16" stroke-linecap="round"/>
 
   <!-- Mochi head & ears -->
   <g stroke="#382b31" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
@@ -40,8 +40,8 @@
 
   <!-- Headphone earcups -->
   <g stroke="#382b31" stroke-width="12" stroke-linejoin="round">
-    <rect x="108" y="206" width="44" height="86" rx="20" fill="#718de3"/>
-    <rect x="360" y="206" width="44" height="86" rx="20" fill="#718de3"/>
+    <rect x="108" y="206" width="44" height="86" rx="20" fill="#c7f348"/>
+    <rect x="360" y="206" width="44" height="86" rx="20" fill="#c7f348"/>
     <rect x="118" y="226" width="16" height="46" rx="8" fill="#ffdf8e" stroke="none"/>
     <rect x="378" y="226" width="16" height="46" rx="8" fill="#ffdf8e" stroke="none"/>
   </g>
@@ -49,7 +49,7 @@
   <!-- Open study book -->
   <g stroke="#382b31" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
     <!-- Book cover -->
-    <path d="M104 358l152 24 152-24v46l-152 26-152-26Z" fill="#6995d7"/>
+    <path d="M104 358l152 24 152-24v46l-152 26-152-26Z" fill="#c7f348"/>
     <!-- Book pages -->
     <path d="M116 334q70-16 140 16 70-32 140-16v58q-70-14-140 14-70-28-140-14Z" fill="#fff6dd"/>
     <path d="M256 350v56" fill="none" stroke-width="9"/>

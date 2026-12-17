@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BarChart3, CalendarDays, CalendarRange, ChevronsLeft, ChevronsRight, Crosshair, GraduationCap, LayoutDashboard, Maximize2, Minimize2, Moon, PanelTop, Search, Settings2, Sun, Timer, Users, Trophy, X } from 'lucide-react'
+import { BarChart3, CalendarDays, CalendarRange, Menu, PanelTopClose, Play, Crosshair, GraduationCap, LayoutDashboard, Maximize2, Minimize2, Moon, PanelTop, Search, Settings2, Sun, Timer, Users, Trophy, X } from 'lucide-react'
 import type { Snapshot } from '../shared/model'
 import { display } from '../shared/time'
-import { pages, type Page, begin, run, useUI } from './store'
+import { pages, type Page, begin, run, useNextBlock, useUI } from './store'
 import { Modal, SubjectPicker, TimerActions, useClockPump, useElapsed } from './ui'
 import { Focus, Study, Today } from './study'
 import { CalendarPage, Planner } from './planner'
@@ -13,6 +13,7 @@ const Analytics=lazy(()=>import('./analytics').then(module=>({default:module.Ana
 import { Syllabus } from './exams'
 import { SettingsPage } from './settings'
 import './style.css'
+import './patch.css'
 import mochiLogo from '../../resources/mochi.svg'
 const miniWindow=new URLSearchParams(location.search).get('view')==='mini'
 const icons={Today:LayoutDashboard,'Study Timer':Timer,Planner:CalendarRange,Calendar:CalendarDays,Analytics:BarChart3,Syllabus:GraduationCap,'Focus Mode':Crosshair,Settings:Settings2,"Study Groups":Users,Leaderboard:Trophy}
@@ -51,10 +52,11 @@ function Mini({state}:{state:Snapshot}){
 function SessionBar({state}:{state:Snapshot}){
   const ms=useElapsed()
   const route=useUI(s=>s.route)
+  const next=useNextBlock(state)
   const previous=state.data.sessions.filter(s=>s.kind==='study').at(-1)?.subjectId
-  const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)??state.data.subjects.find(s=>s.id===previous&&!s.archived)??state.data.subjects.filter(s=>!s.archived).sort((a,b)=>a.order-b.order)[0]
-  const task=state.data.tasks.find(t=>t.id===state.active?.taskId)
-  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No subject yet'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??'Ready to study')}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span><TimerActions state={state}/>{state.active&&<SubjectPicker state={state}/>}<button className="icon" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
+  const subject=next?.subject??state.data.subjects.find(s=>s.id===state.active?.subjectId)??state.data.subjects.find(s=>s.id===previous&&!s.archived)??state.data.subjects.filter(s=>!s.archived).sort((a,b)=>a.order-b.order)[0]
+  const task=next?.task??state.data.tasks.find(t=>t.id===state.active?.taskId)
+  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No subject yet'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??'Ready to study')}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span>{next?<button className="primary" onClick={()=>void begin(next.subject,next.task)}><Play/> Start</button>:<TimerActions state={state}/>}{state.active&&<SubjectPicker state={state}/>}<button className="icon" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
 }
 function ClockPump(){useClockPump(useUI(s=>s.state));return null}
 function App(){
@@ -73,7 +75,7 @@ function App(){
   useEffect(()=>{
     const keys=(event:KeyboardEvent)=>{
       if(miniWindow)return
-      if(event.ctrlKey&&(event.key.toLowerCase()==='k'||event.shiftKey&&event.key.toLowerCase()==='p')){event.preventDefault();setPalette(!palette)}
+      if(event.ctrlKey&&(event.key.toLowerCase()==='k'||event.shiftKey&&event.key.toLowerCase()==='p')){event.preventDefault();document.getElementById('more-pages')?.hidePopover();setPalette(!palette)}
       if(event.key==='Escape'&&state?.focus&&!palette){event.preventDefault();void run({kind:'window',action:'focus'})}
     }
     window.addEventListener('keydown',keys)
@@ -88,18 +90,31 @@ function App(){
   if(!state)return <div className="empty">{error||'Opening Studyline…'}</div>
   const views={Today, 'Study Timer':Study, Planner, Calendar:CalendarPage, Analytics, Syllabus, Settings:SettingsPage}
   const View=page==='Focus Mode'||page==='Study Groups'||page==='Leaderboard'?Study:views[page]
-  const visiblePages=pages.filter(p=>p!=='Settings'&&((p!=='Study Groups'&&p!=='Leaderboard')||cloud.state?.configured))
+  const visiblePages=pages.filter(p=>((p!=='Study Groups'&&p!=='Leaderboard')||cloud.state?.configured))
+  const primary:Page[]=['Today','Study Timer','Planner']
+  function tab(p:Page){
+    const Icon=icons[p]
+    return <button key={p} className={page===p?'nav active':'nav'} title={p} aria-label={p} aria-current={page===p?'page':undefined} onClick={()=>navigate(p)}><Icon/><span>{p}</span></button>
+  }
   const dismissible=error&&<div className="error-banner" role="alert">{error}<button className="icon" aria-label="Dismiss error" onClick={()=>setError('')}><X/></button></div>
   if(miniWindow)return <><Mini state={state}/>{dismissible}</>
   if(state.focus)return <Focus state={state} exit={()=>void run({kind:'window',action:'focus'})}/>
   function navigate(next:Page){
+    document.getElementById('more-pages')?.hidePopover()
     if(next==='Focus Mode')void run({kind:'window',action:'focus'})
     else {route(next);document.querySelector('main')?.scrollTo(0,0)}
   }
   return <div className={'shell '+(state.settings.collapsed?'collapsed':'')+(['Study Timer','Today'].includes(page)?' timer-page':'')}>
-    <header className="titlebar"><div className="wordmark"><Mark/> Studyline</div><button className="search-button" onClick={()=>setPalette(true)}><Search/><span>Search Studyline</span><kbd>Ctrl K</kbd></button><button className="theme-toggle" aria-label={state.settings.theme==='Light'?'Switch to dark theme':'Switch to light theme'} title={state.settings.theme==='Light'?'Twilight theme':'Cream theme'} onClick={()=>void run({kind:'settings',value:{...state.settings,theme:state.settings.theme==='Light'?'Dark':'Light'}})}>{state.settings.theme==='Light'?<Moon/>:<Sun/>}</button></header>
-    <aside className="sidebar"><div className="nav-main">{visiblePages.map(p=>{const Icon=icons[p];return <button key={p} className={page===p?'nav active':'nav'} title={p} aria-current={page===p?'page':undefined} onClick={()=>navigate(p)}><Icon/><span>{p}</span></button>})}</div>
-    <div className="nav-bottom"><button className={'nav '+(page==='Settings'?'active':'')} title="Settings" onClick={()=>navigate('Settings')}><Settings2/><span>Settings</span></button><button className="nav collapse-button" aria-label={state.settings.collapsed?'Expand sidebar':'Collapse sidebar'} onClick={()=>void run({kind:'settings',value:{...state.settings,collapsed:!state.settings.collapsed}})}>{state.settings.collapsed?<ChevronsRight/>:<ChevronsLeft/>}<span>Collapse</span></button></div></aside>
+    <header className="titlebar"><div className="wordmark"><Mark/> Studyline</div>
+      <nav className="tabs" aria-label="Studyline">
+        {primary.map(tab)}
+        <button className={'more-toggle nav '+(!primary.includes(page)?'active':'')} aria-label="More" popoverTarget="more-pages"><Menu/><span>More</span></button>
+        <div id="more-pages" popover="auto">
+          {visiblePages.filter(p=>!primary.includes(p)).map(tab)}
+          <button className="nav" onClick={()=>void run({kind:'settings',value:{...state.settings,collapsed:!state.settings.collapsed}})}><PanelTopClose/>{state.settings.collapsed?'Show tab labels':'Compact tabs'}</button>
+        </div>
+      </nav>
+      <button aria-label="Search Studyline" className="search-button" onClick={()=>setPalette(true)}><Search/><span>Search Studyline</span><kbd>Ctrl K</kbd></button><button className="theme-toggle" aria-label={state.settings.theme==='Light'?'Switch to dark theme':'Switch to light theme'} title={state.settings.theme==='Light'?'Dark theme':'Light theme'} onClick={()=>void run({kind:'settings',value:{...state.settings,theme:state.settings.theme==='Light'?'Dark':'Light'}})}>{state.settings.theme==='Light'?<Moon/>:<Sun/>}</button></header>
     {page!=="Study Timer"&&page!=="Today"&&<SessionBar state={state}/>}
     <main key={page}><div className="content"><Suspense fallback={<p className="muted">Loading analytics…</p>}>{page==="Study Groups"||page==="Leaderboard"?<StudyGroups cloud={cloud} snapshot={state} ranking={page==="Leaderboard"}/>:<View state={state}/>}</Suspense></div></main>
     {palette&&<Palette state={state}/>}

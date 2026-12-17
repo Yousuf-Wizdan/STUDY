@@ -1,0 +1,42 @@
+/* Patch round two. Keep the artwork and controls within each palette. */
+[data-color=Carbon]{--paper:#f2f2f0;--surface:#fff;--type:#191919;--secondary:#535350;--banner:#fff;--hero:#fff;--reward:#232323;--action:#202020;--actionText:#fff;--tint:#eaeae7;--final:#e1e1de;--earned:#ff8a31;--gear:#484848}
+[data-color=Poppy]{--paper:#fffaf0;--surface:#fffefa;--type:#241914;--secondary:#57473f;--banner:#fffaf0;--hero:#b21d18;--reward:#ffe6b2;--action:#a41410;--actionText:#fff;--tint:#f8e5d2;--final:#eee4ce;--earned:#ed4525;--gear:#e8341b}
+[data-color=Honey]{--paper:#fffdf5;--surface:#fff;--type:#26200e;--secondary:#58451b;--banner:#ffc800;--hero:#ffda39;--reward:#fff;--action:#231f14;--actionText:#fff;--tint:#fff0aa;--final:#efece2;--earned:#ffbb00;--gear:#464034}
+[data-color=Merlot]{--paper:#210e12;--surface:#36191f;--type:#fff4e9;--secondary:#ebc7c0;--banner:#461822;--hero:#601e2d;--reward:#43202a;--action:#ffb5a6;--actionText:#350e13;--tint:#54252e;--final:#452123;--earned:#ffc865;--edge:#c48380;--depth:#100607;--gear:#b02c3a}
+[data-color=Volt]{--paper:#111210;--surface:#1d1e1a;--type:#fafaf4;--secondary:#d2d3c6;--banner:#171815;--hero:#282b20;--reward:#363e1d;--action:#d2fc42;--actionText:#202501;--tint:#383f24;--final:#36382d;--earned:#d2fc42;--edge:#929680;--depth:#040504;--gear:#c7f348}
+#app.v3{--bg:var(--paper);--panel:var(--surface);--ink:var(--type);--muted:var(--secondary);--accent:var(--action);--on:var(--actionText);--soft:var(--tint);--line:color-mix(in srgb,var(--ink) 26%,var(--panel))}
+.v3 header{background:var(--banner);border-color:var(--edge,var(--ink))}
+.v3 header nav .on{border-color:var(--edge,var(--ink))}
+.v3 .patchhero,.v3 .face,.board section:nth-child(2){background:var(--hero)}
+.v3 .goal,.board section:first-child{background:var(--reward)}
+.board section:last-child{background:var(--final)}
+.v3 .go,.v3 .finish,.board article{background:var(--panel)}
+.v3 .primary,.v3 .week .on,.v3 .done .box{background:var(--accent);color:var(--on)}
+.v3 :is(.patchhero,.goal,.agenda,.plan,.face,.courses,.history,.running,.go,.primary,.finish,.add,.week button,.board article){border-color:var(--edge,var(--ink));box-shadow:3px 3px var(--depth,var(--ink))}
+.v3 :is(.go,.finish,.add,.week button,.primary,.board .move):hover{background:var(--ink);color:var(--bg)}
+.v3 .stars svg{fill:transparent;stroke:var(--ink)}
+.v3 .stars .earned svg{fill:var(--earned)}
+.v3 .courses svg{color:var(--accent)}
+.v3 .mini .primary{background:var(--bg);color:var(--ink)}
+.v3 :focus-visible{outline-color:var(--accent)}
+#bar i{width:17px;height:17px;border:1px solid #888;border-radius:50%;background:var(--hero);box-shadow:inset -6px 0 var(--action)}
+body[data-color] dialog{background:var(--surface);color:var(--type)}
+dialog :is(input,textarea,select),dialog #results button{background:var(--paper);color:var(--type)}
+dialog .primary{background:var(--action);color:var(--actionText)}
+@media(max-width:540px){#bar button{padding:4px 7px}#bar button.on span{display:none}}
+[data-color=Carbon] .goal{--ink:#fff;--muted:#e5e5e5;--accent:#ff973f;--edge:#191919;--depth:#191919;color:var(--ink)}
+[data-color=Carbon] .board section:first-child{background:#dededb}
+[data-color=Poppy] .v3 :is(.patchhero,.face){--ink:#fffdf1;--muted:#fff5df;--accent:#fff5d5;--soft:#83140e;--on:#6c130c;--panel:#871812;--edge:#301710;--depth:#301710;--bg:#8f1510;color:var(--ink)}
+[data-color=Poppy] .board section:nth-child(2)>:is(h2,small){color:white}
+.cat [fill="#758fe9"],.cat [fill="#6995d7"]{fill:var(--gear)}
+.cat [stroke="#718de3"]{stroke:var(--gear)}
+.cat [fill="#7baf81"]{fill:#856d4a}
+body[data-color]{background:var(--paper);color:var(--type);accent-color:var(--action)}
+body[data-color] #bar{background:#202020;border-color:#555}
+body[data-color] #bar .on{color:#151515}
+body[data-color] #bar button:focus-visible{outline-color:#ffb823}
+body[data-color] dialog :focus-visible{outline-color:var(--action)}
+body[data-color] dialog::backdrop{background:#19161099}
+body[data-color] dialog small{color:var(--secondary)}
+body[data-color] ::selection{color:var(--actionText);background:var(--action)}
+.v3 .board .move:hover{background:var(--ink);color:var(--bg)}

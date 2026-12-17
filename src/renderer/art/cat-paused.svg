@@ -7,15 +7,15 @@
  <path d="M187 199Q234 178 307 211L319 261H183Z" fill="#fff2d2" stroke="none"/>
  <path d="M135 95Q147 7 159 9Q167 4 215 48C235 42 262 42 280 49Q328 9 336 16Q343 18 348 102C373 148 356 199 307 211Q246 232 176 207C126 192 105 148 135 95Z" fill="#ffad53"/>
  <path d="M151 74L161 33 191 56ZM302 57L325 37 330 79Z" fill="#ff837d" stroke="none"/>
- <path d="M182 54Q233 4 300 57" fill="none" stroke-width="16"/><path d="M182 54Q233 4 300 57" fill="none" stroke="#718de3" stroke-width="8"/>
+ <path d="M182 54Q233 4 300 57" fill="none" stroke-width="16"/><path d="M182 54Q233 4 300 57" fill="none" stroke="#c7f348" stroke-width="8"/>
  <path d="M216 49l5 16M240 47l-1 26M265 49l-5 16M133 105l25 10M129 124l23 3M342 105l-19 10M349 124l-21 3" fill="none" stroke="#da732f" stroke-width="10"/>
  <path d="M178 178Q185 130 240 143Q290 130 306 178Q309 212 244 213Q178 212 178 178Z" fill="#fff1cf" stroke="none"/>
  <path d="M184 133q10 12 22 0M276 133q11 12 22 0M226 167q14-7 28 0" fill="none"/>
  <path d="M234 150h12l-6 6Z" fill="#713a33" stroke-width="3"/>
  <g fill="#ff8070" stroke="none"><ellipse cx="175" cy="152" rx="14" ry="7"/><ellipse cx="306" cy="152" rx="14" ry="7"/></g>
- <g fill="#758fe9"><rect x="108" y="99" width="36" height="69" rx="16" transform="rotate(-10 126 133)"/><rect x="338" y="99" width="36" height="69" rx="16" transform="rotate(10 356 133)"/></g>
+ <g fill="#c7f348"><rect x="108" y="99" width="36" height="69" rx="16" transform="rotate(-10 126 133)"/><rect x="338" y="99" width="36" height="69" rx="16" transform="rotate(10 356 133)"/></g>
  <path d="M107 119q-14 17 5 34M374 119q14 17-5 34" fill="#ffdf8e"/>
- <path d="M65 256H390L426 292H94Z" fill="#6995d7"/><path d="M80 238L220 249Q249 245 269 237L373 229 402 276Q302 265 246 287Q178 267 93 279Z" fill="#fff6dd"/>
+ <path d="M65 256H390L426 292H94Z" fill="#c7f348"/><path d="M80 238L220 249Q249 245 269 237L373 229 402 276Q302 265 246 287Q178 267 93 279Z" fill="#fff6dd"/>
  <path d="M85 217Q165 203 242 229Q321 202 373 215L390 266Q317 256 245 281Q173 257 97 269Z" fill="#fffaf0"/>
  <path d="M242 229L245 281" fill="none" stroke-width="3"/>
  <path d="M148 213Q162 179 192 207Q208 232 188 237C172 245 139 240 148 213 M316 205Q329 191 347 201C366 210 361 230 345 234C305 244 301 220 316 205Z" fill="#ffbb64"/>

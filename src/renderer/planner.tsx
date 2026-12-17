@@ -4,7 +4,7 @@ import { day } from '../shared/model'
 import { tasksOn } from '../shared/report'
 import type { Session, Snapshot, Task } from '../shared/model'
 import { datePlus, duration, localTime, split, studyDay, wallTime } from '../shared/time'
-import { begin, run, useUI } from './store'
+import { begin, run, useUI, useUpNext } from './store'
 import { Empty, Heading, Modal, Pair, Panel, SessionEditor, SessionRows, Submit, formDate, num, str, val } from './ui'
 const hm=(minute:number)=>String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0')
 const toMinute=(value:string)=>{const [h,m]=value.split(':').map(Number);return h*60+m}
@@ -36,7 +36,7 @@ export function TaskEditor({state,value,date,minute,close}:{state:Snapshot;value
 export function Planner({state}:{state:Snapshot}){
   const date=useUI(s=>s.date)
   const setDate=useUI(s=>s.setDate)
-  const [view,setView]=useState('Day')
+  const [view,setView]=useState('Board')
   const [edit,setEdit]=useState<Task|null|undefined>()
   const [record,setRecord]=useState<Session|null>(null)
   const [minute,setMinute]=useState(540)
@@ -44,6 +44,12 @@ export function Planner({state}:{state:Snapshot}){
   const [notesOpen,setNotesOpen]=useState(false)
   const ref=useRef<HTMLDivElement>(null)
   const tasks=tasksFor(state,date).filter(t=>t.notes!=='Skipped occurrence')
+  const next=useUpNext(tasks,date)
+  const columns=[
+    {name:'To study',items:tasks.filter(t=>!t.done&&t!==next)},
+    {name:'Up next',items:next?[next]:[]},
+    {name:'Done',items:tasks.filter(t=>t.done)}
+  ]
   const settings=state.settings
   const data=state.data
   const start=wallTime(date,0,settings.zone)
@@ -70,7 +76,27 @@ export function Planner({state}:{state:Snapshot}){
   const weekDates=Array.from({length:7},(_,i)=>datePlus(weekStart,i))
   return <><Heading title="Planner" detail={formDate(date)} actions={<button className="primary" onClick={()=>planBlock()}><Plus/> Plan a block</button>}/>
     <div className="planner-weekstrip" aria-label="Choose a day">{weekDates.map(d=><button key={d} className={d===date?'selected':''} aria-pressed={d===date} onClick={()=>setDate(d)}><small>{new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</small><strong>{Number(d.slice(-2))}</strong><i>{tasksFor(state,d).length||''}</i></button>)}</div>
-    <div className="toolbar"><DateNav date={date} onDate={setDate} step={view==='Week'?7:1}/><div className="segmented">{['Day','Week','Month'].map(name=><button key={name} className={name===view?'active':''} onClick={()=>setView(name)}>{name}</button>)}</div><button onClick={()=>setNotesOpen(true)}>Daily notes</button><button onClick={()=>setTemplate(true)}>Copy schedule</button></div>
+    <div className="toolbar"><DateNav date={date} onDate={setDate} step={view==='Week'?7:1}/><div className="segmented">{['Board','Day','Week','Month'].map(name=><button key={name} aria-pressed={name===view} className={name===view?'active':''} onClick={()=>setView(name)}>{name}</button>)}</div><button onClick={()=>setNotesOpen(true)}>Daily notes</button><button onClick={()=>setTemplate(true)}>Copy schedule</button></div>
+    {view==='Board'&&<>
+      <div className="task-board">{columns.map(column=><section key={column.name}>
+        <h2>{column.name} · {column.items.length}</h2>
+        {column.items.map(t=>{
+          const subject=data.subjects.find(s=>s.id===t.subjectId&&!s.archived)
+          const active=state.active?.taskId===t.id
+          return <article key={t.id}>
+            <small>{subject?.name??'No subject'}{active?' · Current session':''}</small>
+            <button className="board-title" onClick={()=>setEdit(t)}>{t.name}<small>{hm(t.start)} · {duration(t.duration*60000)}</small></button>
+            <div className="actions">
+              {!t.done&&t!==next&&<button aria-label={'Study next: '+t.name} onClick={()=>useUI.setState(s=>({nextByDate:{...s.nextByDate,[date]:t.id}}))}>Up next</button>}
+              <button aria-label={(t.done?'Reopen ':'Complete ')+t.name} onClick={()=>void run({kind:'put',entry:{table:'tasks',value:{...t,done:!t.done}}})}>{t.done?'Reopen':'Done'}</button>
+              {subject&&!t.done&&!active&&<button className="icon primary" aria-label={'Start '+t.name} onClick={()=>void begin(subject,t)}><Play/></button>}
+            </div>
+          </article>
+        })}
+        {!column.items.length&&<p className="muted">{column.name==='Done'?'No completed blocks yet.':'No blocks here.'}</p>}
+      </section>)}</div>
+      {notes?.text&&<p className="daily-note">{notes.text}</p>}
+    </>}
     {view==='Day'&&<div className="planner-layout">
       <section className="panel planner-panel"><div className="planner-caption"><span>Time</span><span>Planned</span><span>Actual</span></div>
       <div className="planner-scroll" ref={ref}><div className="planner-grid" style={{height:gridHeight}}>
