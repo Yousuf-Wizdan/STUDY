@@ -2,6 +2,12 @@
 
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
 
+## Study block editor
+
+Today and Planner share one dialog. Focus **Task** first. Group **Date**, **Start** and **Duration** on one row, then show **Subject (optional)**. Keep **Save** outside the scrolling area. Collapse **More details** on entry for both new and saved blocks.
+
+Use the selected day and honor a selected time slot. Otherwise suggest the next ten-minute mark today or 09:00 on another day. Cap the suggestion at 23:50 and shorten the default hour when less time remains before midnight.
+
 ## Patch with Volt
 
 The selected design uses a charcoal workspace, electric lime actions, Nunito and the original Mochi illustration. Keep blue out of application colors, focus rings, scene treatments and icon artwork. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
