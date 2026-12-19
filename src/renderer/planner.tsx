@@ -12,24 +12,56 @@ export const tasksFor=(state:Snapshot,date:string)=>tasksOn(state.data.tasks,dat
 export function DateNav({date,onDate,step=1}:{date:string;onDate:(date:string)=>void;step?:number}){
   return <div className="actions date-nav"><button className="icon" aria-label="Previous date" onClick={()=>onDate(datePlus(date,-step))}><ChevronLeft/></button><input aria-label="Selected date" type="text" inputMode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" key={date} defaultValue={date} onChange={e=>{const parsed=day.safeParse(e.target.value);if(parsed.success)onDate(parsed.data)}}/><button className="icon" aria-label="Next date" onClick={()=>onDate(datePlus(date,step))}><ChevronRight/></button></div>
 }
-export function TaskEditor({state,value,date,minute,close}:{state:Snapshot;value:Task|null;date:string;minute:number;close:()=>void}){
-  return <Modal title={value?'Edit study block':'Plan a study block'} onClose={close}><form onSubmit={async event=>{
+function suggestedStart(date:string,settings:Snapshot['settings']){
+  const now=Date.now()
+  if(date!==studyDay(now,settings))return 540
+  const current=toMinute(localTime(now,settings.zone))
+  return Math.min(1430,(Math.floor(current/10)+1)*10)
+}
+export function TaskEditor({state,value,date,minute,close}:{state:Snapshot;value:Task|null;date:string;minute?:number;close:()=>void}){
+  const [startMinute]=useState(()=>value?.start??minute??suggestedStart(date,state.settings))
+  const detailsEdited=useRef(false)
+  const checklistText=value?.checklist?.map(item=>item.text).join('\n')??''
+  return <Modal title={value?'Edit study block':'Plan a study block'} onClose={close}><form className="block-form" onSubmit={async event=>{
     const f=val(event)
     const priority=str(f,'priority')
     const repeat=str(f,'repeat')
     if(priority!=='Low'&&priority!=='Normal'&&priority!=='High')return
     if(repeat!=='None'&&repeat!=='Daily'&&repeat!=='Weekly')return
     const start=Math.min(1430,Math.round(toMinute(str(f,'start'))/10)*10)
-    const block:Task={id:value?.id??crypto.randomUUID(),name:str(f,'name'),date:str(f,'date'),subjectId:str(f,'subject')||null,topicId:str(f,'topic')||null,start,duration:Math.min(1440-start,num(f,'duration')),priority,repeat,done:f.has('done'),notes:str(f,'notes'),deadline:str(f,'deadline')||null,checklist:str(f,'checklist').split(/\r?\n/).map(text=>text.trim()).filter(Boolean).map(text=>({text,done:value?.checklist?.find(item=>item.text===text)?.done??false}))}
+    const checklist=str(f,'checklist')
+    const details=value&&!detailsEdited.current?value:{
+      priority,repeat,topicId:str(f,'topic')||null,done:f.has('done'),notes:str(f,'notes'),deadline:str(f,'deadline')||null,
+      checklist:checklist===checklistText?value?.checklist:checklist.split(/\r?\n/).map(text=>text.trim()).filter(Boolean)
+        .map(text=>({text,done:value?.checklist?.find(item=>item.text===text)?.done??false}))
+    } satisfies Partial<Task>
+    const block:Task={
+      ...details,id:value?.id??crypto.randomUUID(),name:str(f,'name'),date:str(f,'date'),
+      start,duration:Math.min(1440-start,num(f,'duration')),subjectId:str(f,'subject')||null
+    }
     if(await run({kind:'put',entry:{table:'tasks',value:block}}))close()
   }}>
-    <label>Task<input name="name" required maxLength={160} defaultValue={value?.name} autoFocus/></label>
-    <div className="form-grid"><label>Date<input name="date" type="text" inputMode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" required defaultValue={value?.date??date}/></label><label>Start<input name="start" type="text" inputMode="numeric" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required defaultValue={hm(value?.start??minute)}/></label><label>Duration (minutes)<input name="duration" type="number" required min="10" max="1440" step="10" defaultValue={value?.duration??60}/></label><label>Priority<select name="priority" defaultValue={value?.priority??'Normal'}><option>Low</option><option>Normal</option><option>High</option></select></label>
-    <label>Subject<select name="subject" defaultValue={value?.subjectId??''}><option value="">No subject</option>{state.data.subjects.filter(s=>!s.archived||s.id===value?.subjectId).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Topic<select name="topic" defaultValue={value?.topicId??''}><option value="">No topic</option>{state.data.topics.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-    <label>Repeat<select name="repeat" defaultValue={value?.repeat??'None'}><option>None</option><option>Daily</option><option>Weekly</option></select></label><label className="check-label"><input type="checkbox" name="done" defaultChecked={value?.done}/> Completed</label></div>
-        <label>Deadline (YYYY-MM-DD)<input name="deadline" inputMode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" defaultValue={value?.deadline??''}/></label>
-    <label>Checklist items, one per line<textarea name="checklist" defaultValue={value?.checklist?.map(item=>item.text).join('\n')}/></label>
-    <label>Notes<textarea name="notes" defaultValue={value?.notes}/></label>
+    <div className="block-fields">
+      <label>Task<input name="name" required maxLength={160} defaultValue={value?.name} autoFocus/></label>
+      <div className="form-grid triple">
+        <label>Date<input name="date" type="text" inputMode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" required defaultValue={value?.date??date}/></label>
+        <label>Start<input name="start" type="text" inputMode="numeric" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" required defaultValue={hm(startMinute)}/></label>
+        <label>Duration (minutes)<input name="duration" type="number" required min="10" max="1440" step="10" defaultValue={value?.duration??Math.min(60,1440-startMinute)}/></label>
+      </div>
+      <label>Subject (optional)<select name="subject" defaultValue={value?.subjectId??''}><option value="">No subject</option>{state.data.subjects.filter(s=>!s.archived||s.id===value?.subjectId).map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <details onChange={()=>{detailsEdited.current=true}}>
+        <summary>More details</summary>
+        <div className="form-grid">
+          <label>Priority<select name="priority" defaultValue={value?.priority??'Normal'}><option>Low</option><option>Normal</option><option>High</option></select></label>
+          <label>Topic<select name="topic" defaultValue={value?.topicId??''}><option value="">No topic</option>{state.data.topics.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+          <label>Repeat<select name="repeat" defaultValue={value?.repeat??'None'}><option>None</option><option>Daily</option><option>Weekly</option></select></label>
+          <label>Deadline (YYYY-MM-DD)<input name="deadline" inputMode="numeric" placeholder="YYYY-MM-DD" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" defaultValue={value?.deadline??''}/></label>
+          <label className="check-label"><input type="checkbox" name="done" defaultChecked={value?.done}/> Completed</label>
+          <label className="block-wide">Checklist items, one per line<textarea name="checklist" defaultValue={checklistText}/></label>
+          <label className="block-wide">Notes<textarea name="notes" defaultValue={value?.notes}/></label>
+        </div>
+      </details>
+    </div>
     <footer className="actions">{value&&<button type="button" className="danger" onClick={async()=>{if(!state.data.tasks.some(t=>t.id===value.id)){if(await run({kind:'put',entry:{table:'tasks',value:{...value,done:true,duration:10,notes:'Skipped occurrence'}}}))close()}else if(confirm('Delete this study block?')&&await run({kind:'remove',table:'tasks',id:value.id}))close()}}>{state.data.tasks.some(t=>t.id===value.id)?'Delete':'Skip occurrence'}</button>}<Submit/></footer>
   </form></Modal>
 }
@@ -39,7 +71,7 @@ export function Planner({state}:{state:Snapshot}){
   const [view,setView]=useState('Board')
   const [edit,setEdit]=useState<Task|null|undefined>()
   const [record,setRecord]=useState<Session|null>(null)
-  const [minute,setMinute]=useState(540)
+  const [minute,setMinute]=useState<number>()
   const [template,setTemplate]=useState(false)
   const [notesOpen,setNotesOpen]=useState(false)
   const ref=useRef<HTMLDivElement>(null)
@@ -61,7 +93,7 @@ export function Planner({state}:{state:Snapshot}){
   const gridHeight=hourHeight*24
   const minuteAt=(time:number)=>Math.min(1440,toMinute(localTime(time,settings.zone))+(time===end?1440:0))
   useEffect(()=>{if(ref.current)ref.current.scrollTop=(Math.max(0,(tasks[0]?.start??480)-40)/60)*hourHeight},[date,view])
-  const planBlock=(at=540)=>{setMinute(at);setEdit(null)}
+  const planBlock=(at?:number)=>{setMinute(at);setEdit(null)}
   function drop(event:DragEvent<HTMLDivElement>){
     event.preventDefault()
     const item=tasks.find(t=>t.id===event.dataTransfer.getData('text/plain'))

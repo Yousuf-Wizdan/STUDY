@@ -95,7 +95,7 @@ export function Today({state}:{state:Snapshot}){
       {sections.includes('history')&&<Panel title="Recent sessions" classes="span-all"><SessionRows state={state} sessions={history} onEdit={setSession}/></Panel>}
     </div>
     {subjectEdit&&<SubjectEditor value={null} state={state} close={()=>setSubject(false)}/>}
-    {taskEdit!==undefined&&<TaskEditor state={state} value={taskEdit} date={today} minute={540} close={()=>setTask(undefined)}/>}
+    {taskEdit!==undefined&&<TaskEditor state={state} value={taskEdit} date={today} close={()=>setTask(undefined)}/>}
     {sessionEdit&&<SessionEditor value={sessionEdit} state={state} date={today} close={()=>setSession(null)}/>}
   </>
 }

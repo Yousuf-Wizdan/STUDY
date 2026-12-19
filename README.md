@@ -7,7 +7,7 @@
 ### *Meet Mochi — the cozy Windows study desk that keeps your clock ticking and your distractions out.*
 
 ![Platform](https://img.shields.io/badge/Windows-x64-1b3058?style=flat-square&logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/Release-0.1.2-ffb27e?style=flat-square&labelColor=211e22)
+![Version](https://img.shields.io/badge/Release-0.1.3-ffb27e?style=flat-square&labelColor=211e22)
 ![Offline First](https://img.shields.io/badge/Offline--First-SQLite-286f65?style=flat-square)
 ![Electron + React](https://img.shields.io/badge/Electron%20%2B%20React-TypeScript-718de3?style=flat-square)
 
@@ -117,8 +117,8 @@ Grab either artifact from [`release/`](release/) after building (or from your do
 
 | Option | File | Best for |
 | --- | --- | --- |
-| **Installer** | `Studyline-Setup-0.1.2.exe` | Standard Windows install with Start Menu &amp; Desktop shortcuts |
-| **Portable** | `Studyline-Portable-0.1.2.exe` | Zero-install single `.exe` you can run from anywhere |
+| **Installer** | `Studyline-Setup-0.1.3.exe` | Standard Windows install with Start Menu &amp; Desktop shortcuts |
+| **Portable** | `Studyline-Portable-0.1.3.exe` | Zero-install single `.exe` you can run from anywhere |
 
 Both store your study database under your Windows roaming `AppData` folder. Because the release is self-signed/unsigned, Windows SmartScreen may ask once — choose **More info → Run anyway**.
 

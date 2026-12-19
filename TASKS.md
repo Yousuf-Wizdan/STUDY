@@ -1,5 +1,12 @@
 # Studyline implementation status
 
+## Quick study blocks · Windows
+
+- Today and Planner share the compact editor. The selected day and time slot carry through. Seven secondary fields sit under **More details**. Basic edits retain the saved details.
+- Before, all 12 fields appeared and Save was below the fold at 1536 × 816 and 1100 × 651. After, five fields appear and Save is visible at both sizes and at 720 × 550.
+- Type checking, lint, build and the unit suite passed. Disposable Electron profiles passed creation and editing in both views, saved detail comparisons, late slots, collapsed edits and restart checks. One software-rendering run missed the transient celebration. Both normal rendering and the software rerun passed.
+- No pending work or blockers for this form.
+
 ## Patch with Volt · Windows build
 
 - Implemented Patch tabs, charcoal and lime Volt, revised Mochi art and Windows icon, goal and checklist panels, timer, focus, mini and shared styling. Light, OLED, System and the alternate scene options remain available. Existing accent preference keys map to the new non-blue swatches.
