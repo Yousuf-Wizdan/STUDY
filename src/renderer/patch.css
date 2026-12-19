@@ -153,3 +153,9 @@ button:active:not(:disabled){box-shadow:none}
  .page-heading{flex-wrap:wrap}.timer-page .content{padding-top:14px}
 }
 @media(forced-colors:active){.tabs>.active,.planner-weekstrip .selected,.primary{outline:2px solid Highlight;outline-offset:-4px}}
+.focus-limits{position:fixed;top:22px;left:22px;max-width:calc(100% - 210px)}
+.limit-bar,.limit-footer{display:flex;align-items:center;gap:12px;min-width:0}
+.limit-bar button,.limit-bar strong{white-space:nowrap}
+.limit-bar select{min-width:0;max-width:280px}
+.shell:has(.limit-footer){grid-template-rows:64px 56px minmax(0,1fr) auto}
+.limit-footer{justify-content:center;padding:8px;background:var(--banner);border-top:2px solid var(--edge)}

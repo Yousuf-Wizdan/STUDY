@@ -8,6 +8,12 @@ Today and Planner share one dialog. Focus **Task** first. Group **Date**, **Star
 
 Use the selected day and honor a selected time slot. Otherwise suggest the next ten-minute mark today or 09:00 on another day. Cap the suggestion at 23:50 and shorten the default hour when less time remains before midnight.
 
+## Focus Mode and app limits
+
+Keep full screen separate from app limits. Offer **Set app limits** during running study intervals in Focus Mode and Settings → Distractions. Use the existing dialog and one entry per line. Explain that allowing a browser permits all tabs.
+
+Keep **Exit app limits** at full contrast even when the timer fades its controls. In full screen, place it opposite **Exit full screen**. Elsewhere, keep it in a dedicated footer next to the site picker. Include the same exit in the Windows tray and study window menu. Show startup and failure in words. Describe minimization, warnings and pauses by their actual effects.
+
 ## Patch with Volt
 
 The selected design uses a charcoal workspace, electric lime actions, Nunito and the original Mochi illustration. Keep blue out of application colors, focus rings, scene treatments and icon artwork. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.

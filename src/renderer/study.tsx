@@ -136,7 +136,7 @@ export function Focus({state,exit}:{state:Snapshot;exit:()=>void}){
   const subject=state.data.subjects.find(s=>s.id===state.active?.subjectId)
   const studied=split(state.data.sessions.filter(s=>s.kind==='study'),state.settings).filter(s=>s.date===today).reduce((sum,s)=>sum+s.ms,0)
   return <div className={"focus-view "+(quiet?"quiet-focus ":"")+(state.active&&!state.running?"paused-focus":"")} data-theme={state.settings.theme==='Light'?'Light':'OLED'}>
-    <button className="focus-exit" onClick={exit}>Exit focus <kbd>Esc</kbd></button>
+    <button className="focus-exit" onClick={exit}>{state.guard==='active'||state.guard==='starting'?'Exit full screen':'Exit focus'} <kbd>Esc</kbd></button>
     <div className="focus-content"><div className="eyebrow">{state.active?.kind==='break'?'Break':subject?.name??'Deep work'}{state.active&&!state.running?' · '+state.active.status:''}</div>
     <div className="focus-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</div>
     {state.active?.taskId&&<p>{state.data.tasks.find(t=>t.id===state.active?.taskId)?.name}</p>}
