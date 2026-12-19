@@ -30,6 +30,15 @@ function setup(){
   const input={subjectId:'cs',taskId:null,topicId:null,category:'Revision',notes:''}
   return {db,timer,step,input,path,clock}
 }
+it('accepts only executable names and HTTPS sites for interval limits',()=>{
+  const input=(apps:string[],sites:string[])=>commandSchema.safeParse({kind:'enable-focus',sessionId:'study',lists:{apps,sites}})
+  expect(input([],[]).success).toBe(true)
+  expect(input(['Notes.exe'],['https://school.example/lesson']).success).toBe(true)
+  expect(input(['C:/Notes.exe'],[]).success).toBe(false)
+  for(const site of ['https://*.example','https://school.example@other.example','http://example.com','file:///tmp','javascript:alert(1)']){
+    expect(input([],[site]).success).toBe(false)
+  }
+})
 describe('study timer',()=>{
   it('tracks hours without ticks, ignores wall clock changes and excludes pauses',()=>{
     const {db,timer,step,input}=setup()
@@ -117,4 +126,3 @@ describe('reporting and storage',()=>{
     expect(commandSchema.safeParse({kind:'start',value:{subjectId:'cs'}}).success).toBe(false)
   })
 })
-

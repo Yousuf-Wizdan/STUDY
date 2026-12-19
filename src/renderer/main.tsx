@@ -11,6 +11,7 @@ import { lazy, Suspense } from 'react'
 import { StudyGroups, useCloud } from './cloud'
 const Analytics=lazy(()=>import('./analytics').then(module=>({default:module.Analytics})))
 import { Syllabus } from './exams'
+import { FocusLimits } from './focus-limits'
 import { SettingsPage } from './settings'
 import './style.css'
 import './patch.css'
@@ -76,7 +77,7 @@ function App(){
     const keys=(event:KeyboardEvent)=>{
       if(miniWindow)return
       if(event.ctrlKey&&(event.key.toLowerCase()==='k'||event.shiftKey&&event.key.toLowerCase()==='p')){event.preventDefault();document.getElementById('more-pages')?.hidePopover();setPalette(!palette)}
-      if(event.key==='Escape'&&state?.focus&&!palette){event.preventDefault();void run({kind:'window',action:'focus'})}
+      if(event.key==='Escape'&&state?.focus&&!palette&&!document.querySelector('dialog[open]')){event.preventDefault();void run({kind:'window',action:'focus'})}
     }
     window.addEventListener('keydown',keys)
     return()=>window.removeEventListener('keydown',keys)
@@ -98,7 +99,7 @@ function App(){
   }
   const dismissible=error&&<div className="error-banner" role="alert">{error}<button className="icon" aria-label="Dismiss error" onClick={()=>setError('')}><X/></button></div>
   if(miniWindow)return <><Mini state={state}/>{dismissible}</>
-  if(state.focus)return <Focus state={state} exit={()=>void run({kind:'window',action:'focus'})}/>
+  if(state.focus)return <><Focus state={state} exit={()=>void run({kind:'window',action:'focus'})}/><div className="focus-limits"><FocusLimits state={state}/></div></>
   function navigate(next:Page){
     document.getElementById('more-pages')?.hidePopover()
     if(next==='Focus Mode')void run({kind:'window',action:'focus'})
@@ -117,9 +118,9 @@ function App(){
       <button aria-label="Search Studyline" className="search-button" onClick={()=>setPalette(true)}><Search/><span>Search Studyline</span><kbd>Ctrl K</kbd></button><button className="theme-toggle" aria-label={state.settings.theme==='Light'?'Switch to dark theme':'Switch to light theme'} title={state.settings.theme==='Light'?'Dark theme':'Light theme'} onClick={()=>void run({kind:'settings',value:{...state.settings,theme:state.settings.theme==='Light'?'Dark':'Light'}})}>{state.settings.theme==='Light'?<Moon/>:<Sun/>}</button></header>
     {page!=="Study Timer"&&page!=="Today"&&<SessionBar state={state}/>}
     <main key={page}><div className="content"><Suspense fallback={<p className="muted">Loading analytics…</p>}>{page==="Study Groups"||page==="Leaderboard"?<StudyGroups cloud={cloud} snapshot={state} ranking={page==="Leaderboard"}/>:<View state={state}/>}</Suspense></div></main>
+    {state.guard!=='off'&&<div className="limit-footer"><FocusLimits state={state}/></div>}
     {palette&&<Palette state={state}/>}
     {dismissible}
   </div>
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><ClockPump/><App/></React.StrictMode>)
-

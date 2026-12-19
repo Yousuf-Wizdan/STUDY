@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
-import { commandSchema, type Command, type Snapshot } from '../shared/model'
+import { commandSchema, focusLists, type Command, type Snapshot } from '../shared/model'
 import { cloudInput } from '../shared/cloud'
 import { Cloud } from './cloud'
 import { tasksOn } from '../shared/report'
@@ -11,6 +11,7 @@ import { wallTime } from '../shared/time'
 import { Database } from './database'
 import { Timer } from './timer'
 import { fileAction, autoBackup, exportReport } from './files'
+import { FocusSession } from './focus'
 import { Foreground } from './foreground'
 
 app.setName('Studyline')
@@ -31,21 +32,57 @@ let shortcutErrors:string[]=[]
 let lastApp=''
 let lastNotification=0
 const watch=new Foreground()
+const savedLists=focusLists.catch({apps:[],sites:[]})
+let guard:FocusSession|null=null
+let guardFailed=false
+function clearGuard(){
+  guard?.close()
+  guard=null
+  guardFailed=false
+  watch.stop()
+  lastApp=''
+}
+function exitGuard(){
+  clearGuard()
+  publish()
+}
+function checkApp(name:string,pid:number){
+  if(!guard){
+    if(name)foreground(name)
+    return 'monitor'
+  }
+  if(!guard.ready){
+    guard.ready=true
+    publish()
+  }
+  return guard&&timer.active?.id===guard.id&&timer.active.status==='running'&&!guard.allowsApp(name,pid)?'minimize':'allow'
+}
+function watchFailed(){
+  if(!guard)return
+  clearGuard()
+  guardFailed=true
+  publish()
+}
 let data:Snapshot['data']
 let lastCheckpoint=0
 let quitDialog=false
 
 function snapshot():Snapshot{
-  return {data,settings:db.settings,active:timer.active,elapsed:timer.elapsed,running:timer.active?.status==='running',target:timer.target,focus,shortcutErrors}
+  return {
+    data,settings:db.settings,active:timer.active,elapsed:timer.elapsed,running:timer.active?.status==='running',
+    target:timer.target,focus,shortcutErrors,focusLists:savedLists.parse(db.readState('focusLists')),
+    guard:guard?(guard.ready?'active':'starting'):guardFailed?'failed':'off'
+  }
 }
 function publish(records=false){
+  const running=timer.active?.kind==='study'&&timer.active.status==='running'
+  if(!running||(guard&&guard.id!==timer.active?.id))clearGuard()
   if(records)data=db.data()
   const state=snapshot()
-  for(const w of BrowserWindow.getAllWindows())w.webContents.send('study:snapshot',state)
+  for(const w of [main,mini])w?.webContents.send('study:snapshot',state)
   trayUpdate()
-  const focused=state.running&&state.active?.kind==='study'
-  if(focused&&state.settings.policy!=='Off')watch.start(foreground)
-  else {watch.stop();lastApp=''}
+  if(running&&(guard||state.settings.policy!=='Off'))watch.start(checkApp,watchFailed)
+  else if(running){watch.stop();lastApp=''}
   if(focus&&state.settings.wake&&wake<0)wake=powerSaveBlocker.start('prevent-display-sleep')
   if((!focus||!state.settings.wake)&&wake>=0){powerSaveBlocker.stop(wake);wake=-1}
   return state
@@ -117,6 +154,7 @@ function createWindow(kind:'main'|'mini'){
   })
   w.on('closed',()=>{clearTimeout(save);if(floating)mini=null;else main=null})
   if(!floating){
+    w.webContents.on('render-process-gone',()=>{if(guard)exitGuard()})
     w.on('enter-full-screen',()=>{focus=true;publish()})
     w.on('leave-full-screen',()=>{focus=false;publish()})
   }
@@ -139,6 +177,7 @@ function trayUpdate(){
   const subject=data.subjects.find(s=>s.id===timer.active?.subjectId)
   tray.setToolTip(subject?'Studyline · '+subject.name+' · '+timer.active?.status:'Studyline · Ready')
   tray.setContextMenu(Menu.buildFromTemplate([
+    ...(guard?[{label:'Exit app limits',click:exitGuard}]:[]),
     {label:'Open Studyline',click:showMain},{label:'Toggle floating timer',click:toggleMini},
     {label:timer.active?.status==='running'?'Pause':'Start / Resume',click:()=>guarded(toggle)},
     {label:'Finish session',enabled:!!timer.active,click:()=>guarded(()=>{timer.finish();publish(true)})},
@@ -183,6 +222,18 @@ function applySettings(){
 }
 async function handle(command:Command){
   switch(command.kind){
+    case 'enable-focus':
+      if(process.platform!=='win32'||timer.active?.kind!=='study'||timer.active.status!=='running'||timer.active.id!==command.sessionId)
+        throw new Error('Start a Windows study interval first.')
+      db.state('focusLists',command.lists)
+      clearGuard()
+      guard=new FocusSession(command.sessionId,command.lists)
+      return publish()
+    case 'exit-focus':clearGuard();return publish()
+    case 'open-site':
+      if(!guard)throw new Error('App limits are off.')
+      guard.open(command.index,exitGuard)
+      return snapshot()
     case 'start': if(!data.subjects.some(s=>s.id===command.value.subjectId&&!s.archived))throw new Error('Choose an active subject.');timer.start(command.value);break
     case 'toggle':toggle();break
     case 'finish':timer.finish();break
@@ -226,7 +277,7 @@ async function handle(command:Command){
 }
 app.on('second-instance',()=>showMain())
 app.on('window-all-closed',()=>{})
-app.on('before-quit',event=>{if(!quit){event.preventDefault();void askQuit();return}globalShortcut.unregisterAll();watch.stop()})
+app.on('before-quit',event=>{if(!quit){event.preventDefault();void askQuit();return}globalShortcut.unregisterAll();clearGuard()})
 void app.whenReady().then(()=>{
   session.defaultSession.setPermissionRequestHandler((_webContents,_permission,callback)=>callback(false))
   session.defaultSession.setPermissionCheckHandler(()=>false)
@@ -309,4 +360,3 @@ void app.whenReady().then(()=>{
     }catch(error){process.stderr.write(String(error)+'\n')}
   },1000).unref()
 }).catch(error=>{dialog.showErrorBox('Studyline could not start',String(error));app.exit(1)})
-

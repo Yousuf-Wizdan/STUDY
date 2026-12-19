@@ -22,6 +22,16 @@ export const session = z.object({id,...link,kind:z.enum(['study','break']),sourc
 export const config = z.object({mode:z.enum(['Stopwatch','Countdown','Pomodoro']),work:minute.min(1),short:minute.min(1),long:minute.min(1),cycles:z.number().int().min(1).max(30),auto:z.boolean()})
 export const activeSchema = z.object({id,...link,kind:z.enum(['study','break']),segments:z.array(segment).max(5000),status:z.enum(['running','paused','interrupted']),checkpoint:stamp,config,cycle:z.number().int().min(1).max(30)})
 const shortcut = z.string().max(80).regex(/^[\w+ -]*$/)
+export const focusLists=z.object({
+  apps:z.array(z.string().trim().min(1).max(255).regex(/^[^\\/:*?"<>|\r\n]+$/, 'Use executable names only.')).max(100),
+  sites:z.array(z.string().trim().max(2048).refine(value=>{
+    try{
+      const url=new URL(value)
+      return url.protocol==='https:'&&!url.username&&!url.password&&!!url.hostname&&!url.hostname.includes('*')
+    }catch{return false}
+  },'Enter a full HTTPS address without credentials or wildcards.')).max(30)
+})
+export type FocusLists=z.infer<typeof focusLists>
 export const settingsSchema = z.object({
   theme:z.enum(['Dark','Light','OLED','System']),scene:z.enum(['meadow','moonlit','nook']).nullable().default(null),accent:z.enum(['Mochi','Teal','Blue','Violet']),font:z.enum(['Default','Large']),zone:z.string().max(80).refine(zone=>{try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}),
   rollover:z.number().int().min(0).max(1439),daily:minute,weekly:z.number().int().min(0).max(10080),idle:minute,notify:z.boolean(),sound:z.boolean(),tray:z.boolean(),startup:z.boolean(),top:z.boolean(),opacity:z.number().min(.5).max(1),wake:z.boolean(),clock:z.boolean(),backup:z.boolean(),collapsed:z.boolean(),sections:z.array(z.enum(['subjects','tasks','week','exams','history'])).max(5),
@@ -40,6 +50,8 @@ const put = z.discriminatedUnion('table',[
 export const commandSchema = z.discriminatedUnion('kind',[
   z.object({kind:z.literal('put'),entry:put}),z.object({kind:z.literal('remove'),table:collection,id}),z.object({kind:z.literal('settings'),value:settingsSchema}),
   z.object({kind:z.literal('start'),value:payload}),z.object({kind:z.literal('toggle')}),z.object({kind:z.literal('finish')}),z.object({kind:z.literal('annotate'),category:name,notes:note,topicId:id.nullable()}),z.object({kind:z.literal('recover'),action:z.enum(['resume','keep','finish','discard']),addMinutes:z.number().min(0).max(1440).optional()}),
+  z.object({kind:z.literal('enable-focus'),sessionId:id,lists:focusLists}),
+  z.object({kind:z.literal('exit-focus')}),z.object({kind:z.literal('open-site'),index:z.number().int().nonnegative()}),
   z.object({kind:z.literal('window'),action:z.enum(['mini','main','focus','close-mini','expand-mini','palette'])}),
   z.object({kind:z.literal('export-report'),start:day,end:day,subject:z.string().max(80),category:z.string().max(160)}),
   z.object({kind:z.literal('file'),action:z.enum(['backup','restore','csv','ics-export','ics-import','sqlite','sqlite-restore','clear','pick-app'])})
@@ -56,7 +68,7 @@ export type Exam = z.infer<typeof exam>
 export type Topic = z.infer<typeof topic>
 export type Mode = Settings['config']['mode']
 export type Start = z.infer<typeof payload>
-export type Snapshot = {data:Data;settings:Settings;active:Active|null;elapsed:number;running:boolean;target:number;focus:boolean;shortcutErrors:string[]}
+export type Snapshot = {data:Data;settings:Settings;active:Active|null;elapsed:number;running:boolean;target:number;focus:boolean;focusLists:FocusLists;guard:'off'|'starting'|'active'|'failed';shortcutErrors:string[]}
 export interface Desktop {
   read():Promise<Snapshot>
   command(command:Command):Promise<Snapshot>

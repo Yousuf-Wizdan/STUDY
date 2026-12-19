@@ -105,7 +105,9 @@ Planner opens on **Board**. Select **Up next** to bring a block with a subject i
 - **⭐ Hourly Daily Goal Stars & Streaks** — Set your daily target (default 8h, up to 12 stars) and watch the progress bar and stars fill in real time, even before your first full star.
 - **🎓 GATE CSE Ready Out of the Box** — One-click **Choose GATE subjects** setup, topic syllabus tracking, revision history, and mock test score logs.
 - **🛡️ Crash & Sleep Recovery** — Windows went to sleep mid-session? Studyline detects uncertain gaps and lets you **Exclude gap**, **Keep gap**, or **Edit end** instead of corrupting your stats.
-- **🚫 Focus App Guard** — Optional foreground app monitor (`Off`, `Monitor`, `Warning`, or `Strict` auto-pause) for when social feeds try to sneak in.
+- **Optional app limits**. Start studying, then choose **Set app limits** in Focus Mode or Settings → Distractions. List executable names such as `Notepad.exe`. Studyline tries to minimize other foreground windows. Windows system tools remain available and elevated apps may resist minimization.
+- **Allowed sites**. Add full HTTPS addresses and use **Open allowed site**. Studyline checks the host and port for pages and frames in its separate window. Each entry allows all paths on that origin. Other origins can still supply resources such as images. Leave regular browsers off the app list to avoid allowing every tab.
+- **Exit app limits** in Studyline, the study window menu or the tray keeps the timer running. Pausing, switching subjects, ending the interval or quitting also releases limits. Lists stay local. Each interval requires a fresh opt-in. The separate foreground monitor can log, warn or pause study time when limits are off.
 - **🎨 4 Themes × 4 Accents** — `Dark`, `Light`, `OLED`, and `System` paired with `Volt`, `Honey`, `Coral`, or `Rose` accents.
 - **💾 Your Data Stays Yours** — Local SQLite storage with automatic backups plus one-click SQLite, JSON, CSV, and ICS import/export.
 
