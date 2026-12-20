@@ -2,6 +2,12 @@
 
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
 
+## Focus Guard feature 2 · Blocked sites
+
+Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use the Patch surface, Nunito, a lime **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
+
+Give each domain a named **Remove** action and a thin divider. Offer removed defaults as suggestions. Keep **Restore defaults** available when the list is empty. Show validation beside the input. If saving fails, retain the saved list and offer **Retry**. Never display a blocked URL's query or fragment in the intervention.
+
 ## Study block editor
 
 Today and Planner share one dialog. Focus **Task** first. Group **Date**, **Start** and **Duration** on one row, then show **Subject (optional)**. Keep **Save** outside the scrolling area. Collapse **More details** on entry for both new and saved blocks.
