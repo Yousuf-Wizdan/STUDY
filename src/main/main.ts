@@ -158,7 +158,7 @@ function createWindow(kind:'main'|'mini'){
     ...(floating?{width:304,height:92,minWidth:280,minHeight:88,frame:false,skipTaskbar:true,alwaysOnTop:db.settings.top,opacity:db.settings.opacity}:{
       width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#171815',symbolColor:'#fff7dd',height:39}
     }),
-    title:'Studyline',icon,show:false,backgroundColor:'#111210',
+    title:'Studyline',icon: join(__dirname, 'icon.png'), show:false, backgroundColor:'#111210',
     webPreferences:{preload:join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}
   })
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
