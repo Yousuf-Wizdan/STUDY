@@ -2,6 +2,7 @@ import type { CloudState } from '../shared/cloud'
 import { contextBridge, ipcRenderer } from 'electron'
 import type { Desktop, Snapshot } from '../shared/model'
 const bridge: Desktop = {
+  pairingKey:()=>ipcRenderer.invoke('study:pairing-key'),
   read:()=>ipcRenderer.invoke('study:read'),
   command:command=>ipcRenderer.invoke('study:command',command),
   watch(listener){

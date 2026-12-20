@@ -26,11 +26,20 @@ export function FocusLimits({state}:{state:Snapshot}){
         const form=val(event)
         const parsed=focusLists.safeParse({apps:lines(str(form,'apps')),sites:lines(str(form,'sites'))})
         if(!parsed.success){setError(parsed.error.issues[0].message);return}
-        if(await run({kind:'enable-focus',sessionId:active.id,lists:parsed.data}))setEditing(false)
+        const app=form.get('browserApp')
+        const browserApp=app==='chrome'||app==='msedge'?app:undefined
+        if(await run({kind:'enable-focus',sessionId:active.id,lists:parsed.data,browserApp}))setEditing(false)
         else setError('Could not start limits. Check that study time is running.')
       }}>
         <p>Studyline tries to minimize other foreground apps. Windows system tools stay available. Leave both lists empty for Studyline and system tools only.</p>
         <label>Allowed apps · one executable per line<textarea name="apps" defaultValue={state.focusLists.apps.join('\n')} placeholder="Notepad.exe"/></label>
+        {state.browser.apps.length>0&&<>
+          <label>Allow a connected browser for this interval<select name="browserApp">
+            <option value="">Use the app list only</option>
+            {state.browser.apps.map(app=><option key={app} value={app}>{app==='chrome'?'Chrome':'Microsoft Edge'}</option>)}
+          </select></label>
+          <p className="muted">Windows allows all its tabs and profiles while connected. Only paired profiles receive session updates. The app list still applies after disconnection.</p>
+        </>}
         <label>Allowed sites · one HTTPS address per line<textarea name="sites" defaultValue={state.focusLists.sites.join('\n')} placeholder="https://en.wikipedia.org"/></label>
         <p>Each address allows its entire origin in a separate Studyline window. Add subdomains separately. Allowing a browser app gives access to every tab.</p>
         <p className="muted">Lists stay on this device. Limits replace monitoring until you pause, finish, switch subjects or choose Exit app limits here or in the tray.</p>

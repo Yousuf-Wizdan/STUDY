@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Studyline Companion</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><img src="icon.png" alt="" width="30" height="30">Studyline <span id="status" role="status">Connecting</span></header>
+  <main>
+    <section>
+      <img src="cat-studying.svg" alt="Mochi studying" width="176">
+      <div id="phase">Study companion</div>
+      <h1 id="subject">Connect your desktop</h1>
+      <div id="task"></div>
+      <time hidden></time>
+    </section>
+    <dl hidden>
+      <div><dt>Protection</dt><dd id="protection"></dd></div>
+      <div><dt>Level</dt><dd id="level"></dd></div>
+    </dl>
+    <form hidden>
+      <p>Open Studyline on Windows. In <b>Settings → Distractions</b>, enable browser protection and choose <b>Show pairing key</b>.</p>
+      <label>Private pairing key<input required type="password" autocomplete="off" placeholder="Paste key from Studyline" maxlength="64" pattern="[a-f0-9]{64}"></label>
+      <button>Connect</button>
+    </form>
+    <button id="open" hidden>Open Studyline</button>
+    <button id="retry" hidden>Retry connection</button>
+    <button id="forget" hidden>Forget this desktop</button>
+  </main>
+</body>
+</html>

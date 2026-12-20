@@ -1,5 +1,7 @@
-import { app, BrowserWindow, Tray, Menu, Notification, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, powerMonitor, powerSaveBlocker, screen, session, type Rectangle } from 'electron'
-import { randomUUID } from 'node:crypto'
+import { browserSettings, initialSettings, pairingKey } from '../../extension/core/contract'
+import { Companion } from './companion'
+import { safeStorage, app, BrowserWindow, Tray, Menu, Notification, dialog, globalShortcut, ipcMain, nativeImage, nativeTheme, powerMonitor, powerSaveBlocker, screen, session, type Rectangle } from 'electron'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
@@ -32,6 +34,27 @@ let shortcutErrors:string[]=[]
 let lastApp=''
 let lastNotification=0
 const watch=new Foreground()
+let browser=initialSettings
+const companion=new Companion(snapshot,()=>publish(),showMain)
+let browserKey=''
+let savingBrowser=false
+async function saveBrowser(next:typeof browser){
+  if(savingBrowser)throw new Error('Wait for browser settings to finish saving.')
+  savingBrowser=true
+  try{
+    const key=next.enabled?browserKey||randomBytes(32).toString('hex'):''
+    const encrypted=key?(await safeStorage.encryptStringAsync(key)).toString('base64'):null
+    db.transaction(()=>{
+      db.state('browserKey',encrypted)
+      db.state('browserSettings',next)
+    })
+    browserKey=key
+    browser=next
+    if(!key)companion.close()
+    else if(companion.status==='off'||companion.status==='unavailable')companion.start(key)
+    return publish()
+  }finally{savingBrowser=false}
+}
 const savedLists=focusLists.catch({apps:[],sites:[]})
 let guard:FocusSession|null=null
 let guardFailed=false
@@ -55,7 +78,7 @@ function checkApp(name:string,pid:number){
     guard.ready=true
     publish()
   }
-  return guard&&timer.active?.id===guard.id&&timer.active.status==='running'&&!guard.allowsApp(name,pid)?'minimize':'allow'
+  return guard&&timer.active?.id===guard.id&&timer.active.status==='running'&&!guard.allowsApp(name,pid,companion.apps)?'minimize':'allow'
 }
 function watchFailed(){
   if(!guard)return
@@ -69,6 +92,7 @@ let quitDialog=false
 
 function snapshot():Snapshot{
   return {
+    browser:{settings:browser,status:companion.status,apps:companion.apps},
     data,settings:db.settings,active:timer.active,elapsed:timer.elapsed,running:timer.active?.status==='running',
     target:timer.target,focus,shortcutErrors,focusLists:savedLists.parse(db.readState('focusLists')),
     guard:guard?(guard.ready?'active':'starting'):guardFailed?'failed':'off'
@@ -79,6 +103,7 @@ function publish(records=false){
   if(!running||(guard&&guard.id!==timer.active?.id))clearGuard()
   if(records)data=db.data()
   const state=snapshot()
+  companion.publish(state)
   for(const w of [main,mini])w?.webContents.send('study:snapshot',state)
   trayUpdate()
   if(running&&(guard||state.settings.policy!=='Off'))watch.start(checkApp,watchFailed)
@@ -222,12 +247,14 @@ function applySettings(){
 }
 async function handle(command:Command){
   switch(command.kind){
+    case 'browser-settings':return saveBrowser(command.value)
     case 'enable-focus':
       if(process.platform!=='win32'||timer.active?.kind!=='study'||timer.active.status!=='running'||timer.active.id!==command.sessionId)
         throw new Error('Start a Windows study interval first.')
+      if(command.browserApp&&!companion.apps.includes(command.browserApp))throw new Error('Connect the selected browser first.')
       db.state('focusLists',command.lists)
       clearGuard()
-      guard=new FocusSession(command.sessionId,command.lists)
+      guard=new FocusSession(command.sessionId,command.lists,command.browserApp)
       return publish()
     case 'exit-focus':clearGuard();return publish()
     case 'open-site':
@@ -277,14 +304,31 @@ async function handle(command:Command){
 }
 app.on('second-instance',()=>showMain())
 app.on('window-all-closed',()=>{})
-app.on('before-quit',event=>{if(!quit){event.preventDefault();void askQuit();return}globalShortcut.unregisterAll();clearGuard()})
-void app.whenReady().then(()=>{
+app.on('before-quit',event=>{if(!quit){event.preventDefault();void askQuit();return}globalShortcut.unregisterAll();companion.close();clearGuard()})
+void app.whenReady().then(async()=>{
   session.defaultSession.setPermissionRequestHandler((_webContents,_permission,callback)=>callback(false))
   session.defaultSession.setPermissionCheckHandler(()=>false)
   db=new Database(join(app.getPath('userData'),'studyline.sqlite'))
   timer=new Timer(db)
   data=db.data()
+  browser=browserSettings.catch(initialSettings).parse(db.readState('browserSettings'))
+  if(browser.enabled){
+    try{
+      const saved=db.readState('browserKey')
+      if(typeof saved!=='string')throw new Error('Missing browser key')
+      const decrypted=await safeStorage.decryptStringAsync(Buffer.from(saved,'base64'))
+      browserKey=pairingKey.parse(decrypted.result)
+      companion.start(browserKey)
+    }catch{
+      browser={...browser,enabled:false}
+      process.stderr.write('Browser pairing unavailable. Enable browser protection to pair again.\n')
+    }
+  }
   const trusted=(event:Electron.IpcMainInvokeEvent)=>event.senderFrame===event.sender.mainFrame&&event.senderFrame.url.split('?')[0]===pathToFileURL(home).href
+  ipcMain.handle('study:pairing-key',event=>{
+    if(!trusted(event)||event.sender!==main?.webContents||!browser.enabled)throw new Error('Pairing unavailable.')
+    return browserKey
+  })
   ipcMain.handle('study:read',event=>{if(!trusted(event))throw new Error('Untrusted window.');return snapshot()})
   let cloud:Cloud
   try{cloud=new Cloud(db,snapshot,state=>main?.webContents.send('study:cloud-state',state))}

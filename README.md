@@ -176,6 +176,7 @@ The Electron E2E suite uses an isolated temporary profile so your real study his
 
 Want shared study groups, live leaderboards, or optional cloud backup? Check [docs/CLOUD.md](docs/CLOUD.md) for Supabase setup — offline mode works completely without it.
 
+- [Pair the optional Chrome and Edge companion](docs/COMPANION.md) for offline session updates. The standalone build has no website blocking.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Database Reference](docs/DATABASE.md)
 - [Design System](docs/DESIGN_SYSTEM.md)

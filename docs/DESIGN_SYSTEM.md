@@ -118,6 +118,12 @@ Keep text labels alongside subject colors, provide keyboard alternatives to drag
 
 Rebuild with `node docs/prototypes/build.mjs`. Run `node docs/prototypes/inspect.mjs` using installed Chrome to exercise the local file offline and capture the fifteen views in `artifacts/prototypes`. The standalone file embeds the existing licensed typefaces, Lucide icons, original vector scenes and Studyline’s Mochi artwork.
 
+## Focus Guard 1 · Browser companion
+
+Use the existing Volt colors, Nunito and local studying Mochi artwork in the 352 px popup. Keep connection status beside the brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
+
+Show connection and protection separately. Use **Timer only · no blocking** when enforcement modules are absent. Replace stale session details with pairing instructions on disconnect. Keep the private key hidden by default in **Settings → Distractions**. The connected browser exception in app limits requires a choice for each interval. Warn that Windows covers all profiles.
+
 ## Earlier desktop concepts · Mochi selected for 0.1.2
 
 Open the [interactive comparison](designs/Studyline.html) offline. Each concept shows the same sample study day. The gallery shares temporary state across designs and resets when reloaded. The installed app still uses the release design.

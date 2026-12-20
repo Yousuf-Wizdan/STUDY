@@ -1,3 +1,4 @@
+import { browserSettings, type BrowserSettings } from '../../extension/core/contract'
 import type { CloudCommand, CloudState } from './cloud'
 import { z } from 'zod'
 
@@ -50,7 +51,8 @@ const put = z.discriminatedUnion('table',[
 export const commandSchema = z.discriminatedUnion('kind',[
   z.object({kind:z.literal('put'),entry:put}),z.object({kind:z.literal('remove'),table:collection,id}),z.object({kind:z.literal('settings'),value:settingsSchema}),
   z.object({kind:z.literal('start'),value:payload}),z.object({kind:z.literal('toggle')}),z.object({kind:z.literal('finish')}),z.object({kind:z.literal('annotate'),category:name,notes:note,topicId:id.nullable()}),z.object({kind:z.literal('recover'),action:z.enum(['resume','keep','finish','discard']),addMinutes:z.number().min(0).max(1440).optional()}),
-  z.object({kind:z.literal('enable-focus'),sessionId:id,lists:focusLists}),
+  z.object({kind:z.literal('browser-settings'),value:browserSettings}),
+  z.object({kind:z.literal('enable-focus'),sessionId:id,lists:focusLists,browserApp:z.enum(['chrome','msedge']).optional()}),
   z.object({kind:z.literal('exit-focus')}),z.object({kind:z.literal('open-site'),index:z.number().int().nonnegative()}),
   z.object({kind:z.literal('window'),action:z.enum(['mini','main','focus','close-mini','expand-mini','palette'])}),
   z.object({kind:z.literal('export-report'),start:day,end:day,subject:z.string().max(80),category:z.string().max(160)}),
@@ -68,8 +70,10 @@ export type Exam = z.infer<typeof exam>
 export type Topic = z.infer<typeof topic>
 export type Mode = Settings['config']['mode']
 export type Start = z.infer<typeof payload>
-export type Snapshot = {data:Data;settings:Settings;active:Active|null;elapsed:number;running:boolean;target:number;focus:boolean;focusLists:FocusLists;guard:'off'|'starting'|'active'|'failed';shortcutErrors:string[]}
+export type BrowserStatus={apps:string[];settings:BrowserSettings;status:'off'|'connected'|'disconnected'|'unavailable'}
+export type Snapshot = {browser:BrowserStatus;data:Data;settings:Settings;active:Active|null;elapsed:number;running:boolean;target:number;focus:boolean;focusLists:FocusLists;guard:'off'|'starting'|'active'|'failed';shortcutErrors:string[]}
 export interface Desktop {
+  pairingKey():Promise<string>
   read():Promise<Snapshot>
   command(command:Command):Promise<Snapshot>
   watch(listener:(snapshot:Snapshot)=>void):()=>void

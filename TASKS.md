@@ -16,6 +16,15 @@
 - Run `npm run build` then `node tests/focus.mjs` on an idle Windows desktop with the .NET Framework C# compiler and Git for Windows OpenSSL, or set `OPENSSL` to its executable. Windows sometimes withheld foreground focus during repeats. The native checks passed separately from the corrected break check. Use `--skip-foreground` to isolate site and lifecycle checks on a busy desktop.
 - Remaining limits include elevated or non-minimizable windows and unrestricted tabs in allowed external browsers. Built unsigned Windows x64 setup 0.1.3 in artifacts/Focus. Archive integrity passed. Verified the offline timer and focus dialog in the packaged app with a disposable profile. Installation and managed Windows environments remain untested.
 
+## Focus Guard 1 · Companion and desktop bridge
+
+- Implemented opt-in browser settings, local pairing, encrypted session updates, a Manifest V3 worker, the Volt popup and a temporary connected-browser exception for Windows app limits. See [setup, privacy and registration](docs/COMPANION.md).
+- Independently verified with disposable Electron and Chromium profiles. TypeScript, lint, 26 unit tests and the production build passed. Vite reported a large renderer chunk. The offline desktop workflow passed. The companion test covered invalid origins and proofs, malformed input, popup pairing, restoring the tray window, linked tasks, stopwatch and timed sessions, pause, resume, finish and a real Pomodoro break.
+- Browser and extension restarts, forced worker termination, desktop crash and automatic reconnection passed. Manual disable invalidated the old key. Forgetting the desktop removed the browser key and retry alarm. Unit tests verified expiry, revision ordering, app exceptions and policy dispatch with test callbacks.
+- A separate local socket check passed three listener restarts and rejection of an unsupported authenticated command. The standalone extension registers no page observers. The desktop clears its heartbeat when the last paired socket closes.
+- Windows sometimes withheld foreground focus, and the original guard test also hit its shutdown timeout. A disposable copy with activation retries and a longer shutdown timeout observed the listed probe remain active, the unlisted probe minimize, release on exit and finish, allowed-site isolation, crash recovery and the guard turning off at the automatic break. Windows withheld focus for the last post-break probe. That foreground observation remains inconclusive. The same disposable copy passed all lifecycle and site checks with `--skip-foreground`.
+- Integration remains pending for Features 2 through 6. The standalone extension has no site permissions and cannot block pages. Chrome and Edge store builds, managed profiles and end-to-end enforcement remain unverified.
+
 ## Patch with Volt · Windows build
 
 - Implemented Patch tabs, charcoal and lime Volt, revised Mochi art and Windows icon, goal and checklist panels, timer, focus, mini and shared styling. Light, OLED, System and the alternate scene options remain available. Existing accent preference keys map to the new non-blue swatches.
