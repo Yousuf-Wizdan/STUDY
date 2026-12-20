@@ -26,6 +26,12 @@ The selected design uses a charcoal workspace, electric lime actions, Nunito and
 
 Use 20 px panel radii, 2 px outlines, 3 px solid shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
 
+## Focus Guard feature 3 · YouTube Study Mode
+
+Keep YouTube's player, title, resource links, captions and keyboard controls. Center a single lecture column up to 1280 px wide when suggestions disappear. Keep YouTube's columns for course playlists, open transcripts, visible chat and companion ads. Leave theater and fullscreen sizing to YouTube.
+
+Place the Study Mode message inside the home feed. Use the page's light or dark background, Volt text colors and a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
+
 ## Scene readability
 
 Give each illustration its own text and control colors. Switching the surrounding app theme must leave the digits legible. Keep strong lines and changes in brightness away from the middle of the timer. In the campsite, the constellations sit to either side of the digits. In the nook, a single misty window pane sits behind the timer. Goal stars share one row and resize to the available space.
