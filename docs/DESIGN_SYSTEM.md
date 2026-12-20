@@ -159,3 +159,8 @@ Show the approval count beside the heading. Before study, explain that an empty 
 Embed one charcoal panel with the current protection level, a brief prompt and a lime **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
 
 [Gentle](../extension/unlock/screens/gentle.png) · [Strict countdown](../extension/unlock/screens/strict.png) · [Reason entry](../extension/unlock/screens/reason.png) · [Deep Focus](../extension/unlock/screens/deep.png)
+## Focus Guard · Feature 6 · Return to study
+
+On the dedicated browser page, center studying Mochi, a short explanation, the current task and one lime return button on Volt charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
+
+Let long titles wrap. Reduce the illustration and gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.
