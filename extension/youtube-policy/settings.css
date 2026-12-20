@@ -1,0 +1,18 @@
+.yt-courses, .yt-courses form, .yt-courses label, .yt-resource span {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.yt-courses h3, .yt-courses p { margin: 0; }
+.yt-courses small, .yt-courses p { color: var(--muted); }
+.yt-courses h3, .yt-courses form div, .yt-resource {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.yt-courses h3, .yt-resource { justify-content: space-between; }
+.yt-courses input { min-width: 0; width: 100%; box-sizing: border-box; }
+.yt-courses [role=alert] { color: var(--danger); }
+.yt-resource { border-top: 1px solid var(--hairline); padding: 8px 0; }
+.yt-resource span { flex: 1 1 160px; overflow-wrap: anywhere; gap: 2px; }

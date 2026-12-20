@@ -1,5 +1,23 @@
 # Studyline implementation status
 
+## Focus Guard · Phase 1 integration · Linux verification
+
+- Merged the six independent feature branches (#3–#8) into `integration/phase-1-focus-guard` from `origin/main`. Resolved only documentation insertion conflicts; each feature's own directory and independent fixtures stayed intact.
+- One authoritative `FocusState` now drives all six modules. `extension/core/runtime.ts` owns the domain guard, course membership, unlock controller, intervention routing and approved-resource tracking. The worker registers every module; the YouTube content script mounts cleanup and the document guard; the packaged intervention page mounts the return view.
+- Connected persisted settings: blocked domains, video and playlist approvals, protection level, Study Mode and six clean-view preferences are saved through the existing desktop command and projected to browsers without changing the shared `FocusState` shape. Deep Focus emergency exit is an authenticated, session-scoped desktop acknowledgement and cannot bypass a level check.
+- Prevented duplicate enforcement: Feature 2 owns domain redirects; Feature 4 owns YouTube decisions with trusted playlist evidence; overrides are checked before every block; a copied playlist parameter or Shorts/live/feed URL cannot bypass policy. Disconnect, pause, break, finish, session change, tab close and worker wake all release rules and state.
+- Verification on this Linux host: `npm run check`, `npm run lint`, `npm test` (116 tests, including 5 new runtime integration cases), `npm run build` and a real Chromium run of the built extension (`npm run test:integration`) passed. The browser run paired over the real WebSocket protocol and covered Study Mode, context switches, Kick, unapproved and forged-playlist YouTube URLs, Shorts, Strict countdown, pause and resume. Screenshots are in `artifacts/screens/focus-guard-*.png`.
+- Independent feature browser harnesses passed after integration: blocking (navigation, redirects, PDFs, temporary access, worker restart, cleanup), YouTube policy (playback, evidence, overrides, persistence), YouTube cleanup (50 paired mounts, 1,000 items), unlock (real 30-second wait) and intervention (states, keyboard, layouts, 100 remounts, real tab reuse).
+- Pending on a Windows desktop: the Electron workflow and native focus suite need an X display and `powershell.exe`, unavailable here. Branded Chrome and Edge installs, managed profiles, live signed-in lecture playback, Windows app-limit interaction, sustained idle/performance sampling and physical multi-tab window focus remain untested. These are listed in `docs/KNOWN_LIMITATIONS.md`.
+
+## Focus Guard feature 2 · Session-aware website blocking
+
+- Implemented [domain policy, settings and MV3 enforcement](extension/blocking/README.md) in isolation. The guard redirects top-level destinations, silences existing distracting tabs and keeps intervention destinations in browser session memory. Local settings preserve an empty list. YouTube is outside the defaults.
+- Independent checks passed on Windows. Project check, lint, build and 41 tests passed, including 21 domain and persistence tests. Feature TypeScript and ESLint passed separately. The build retained the renderer chunk size warning.
+- The disposable Chromium 160 extension used a local HTTPS server and a test intervention. Verified direct navigation, history, links, new tabs, redirects, audio, lookalikes, embedded content, PDFs, list edits, settings retry, pause, breaks, disable, resume, temporary access, worker restart and rule failure recovery. Cleanup removed the guard's listeners, alarm, contexts and rules while preserving an unrelated rule.
+- Disposable Electron desktop tests passed on rerun after missing a transient Mochi celebration. The focus suite passed with `--skip-foreground`, including allowed-site navigation, recovery and a real Pomodoro break. Native foreground minimization was outside this check.
+- Pending before merge: Feature 1 registration and desktop state delivery, Feature 5 approval and Feature 6 intervention. Verify the combined build in Chrome and Edge, including real address-bar navigation and policy precedence. See [integration instructions and test commands](extension/blocking/README.md).
+
 ## Quick study blocks · Windows
 
 - Today and Planner share the compact editor. The selected day and time slot carry through. Seven secondary fields sit under **More details**. Basic edits retain the saved details.
@@ -15,6 +33,23 @@
 - Baseline 19 unit tests passed. Afterward 20 passed, along with type checking, lint, build and the offline Electron workflow. Disposable Windows checks observed the same unlisted executable stay active before opt-in, minimize during study and stay active after exit, finish or main-process termination. The listed executable stayed active. Verified helper exit, interrupted recovery, pause, a real automatic Pomodoro break, allowed HTTPS navigation and denied off-origin links, redirects, popups and frames.
 - Run `npm run build` then `node tests/focus.mjs` on an idle Windows desktop with the .NET Framework C# compiler and Git for Windows OpenSSL, or set `OPENSSL` to its executable. Windows sometimes withheld foreground focus during repeats. The native checks passed separately from the corrected break check. Use `--skip-foreground` to isolate site and lifecycle checks on a busy desktop.
 - Remaining limits include elevated or non-minimizable windows and unrestricted tabs in allowed external browsers. Built unsigned Windows x64 setup 0.1.3 in artifacts/Focus. Archive integrity passed. Verified the offline timer and focus dialog in the packaged app with a disposable profile. Installation and managed Windows environments remain untested.
+
+## Focus Guard 1 · Companion and desktop bridge
+
+- Implemented opt-in browser settings, local pairing, encrypted session updates, a Manifest V3 worker, the Volt popup and a temporary connected-browser exception for Windows app limits. See [setup, privacy and registration](docs/COMPANION.md).
+- Independently verified with disposable Electron and Chromium profiles. TypeScript, lint, 26 unit tests and the production build passed. Vite reported a large renderer chunk. The offline desktop workflow passed. The companion test covered invalid origins and proofs, malformed input, popup pairing, restoring the tray window, linked tasks, stopwatch and timed sessions, pause, resume, finish and a real Pomodoro break.
+- Browser and extension restarts, forced worker termination, desktop crash and automatic reconnection passed. Manual disable invalidated the old key. Forgetting the desktop removed the browser key and retry alarm. Unit tests verified expiry, revision ordering, app exceptions and policy dispatch with test callbacks.
+- A separate local socket check passed three listener restarts and rejection of an unsupported authenticated command. The standalone extension registers no page observers. The desktop clears its heartbeat when the last paired socket closes.
+- Windows sometimes withheld foreground focus, and the original guard test also hit its shutdown timeout. A disposable copy with activation retries and a longer shutdown timeout observed the listed probe remain active, the unlisted probe minimize, release on exit and finish, allowed-site isolation, crash recovery and the guard turning off at the automatic break. Windows withheld focus for the last post-break probe. That foreground observation remains inconclusive. The same disposable copy passed all lifecycle and site checks with `--skip-foreground`.
+- Integration remains pending for Features 2 through 6. The standalone extension has no site permissions and cannot block pages. Chrome and Edge store builds, managed profiles and end-to-end enforcement remain unverified.
+
+## Focus Guard feature 3 · YouTube Study Mode
+
+- Implemented reversible desktop YouTube cleanup, six local preferences and an optional return-to-lecture action. [Feature 1 integration and test commands](extension/youtube-clean/README.md).
+- Independent checks passed in disposable Chrome and Edge profiles. Each browser hid and restored 1,000 inserted items across 50 pairs of mounts with no mutation observers, timers or net new window or document listeners. Fixtures covered isolated script execution, navigation, playback, fullscreen, settings, session transitions, callback failure and cleanup.
+- Incognito public YouTube checks covered playback, captions, transcript text, a playlist transition, theater mode, the homepage and restoration. [Before](extension/youtube-clean/screenshots/before.png) and [after](extension/youtube-clean/screenshots/after.png) show the same lecture frame. YouTube can change its selectors.
+- Type checking and lint passed for the app and separately for the module. All 20 unit tests, the app build, disposable Electron workflows and focus checks with `--skip-foreground` passed. Foreground minimization was outside this check.
+- Pending Feature 1 registration, local settings and return action wiring, then installed Chrome and Edge tests with the desktop bridge, policy and disconnect handling. Keep the PR in draft until integration passes.
 
 ## Patch with Volt · Windows build
 
@@ -79,3 +114,23 @@
 - Investigate the idle CPU variation if longer samples reproduce it.
 - Validate a live Supabase project and physical Windows sleep, Windows login startup, multi-monitor positioning, and global keystroke delivery.
 - See [known limitations](docs/KNOWN_LIMITATIONS.md) for features outside the release.
+
+## Focus Guard · Feature 4 · YouTube lecture and course allowlisting
+
+- Implemented the document policy, course row collector, session cache, playback guard, override and intervention hooks and local React settings in [youtube-policy](extension/youtube-policy/README.md). No registration, shared types, manifests or desktop changes.
+- Passed npm run check, npm run lint, npm test (58 tests), npm run build, separate feature TypeScript and ESLint checks, and the disposable Linux Electron desktop workflow. The Windows focus suite stopped at missing powershell.exe on Linux.
+- Offline Chromium fixtures passed actual canvas media playback for first, next and previous lectures, denial of a copied playlist parameter and a new tab, history changes, 1,000 rows, removal, live detection, overrides, pause, break, end, reactivation, disposal, local editing, persistence and write failure. [Settings screenshot](extension/youtube-policy/settings.png).
+- Live incognito checks with the feature bundle read 74 rows from MIT Linear Algebra and 12 from Essence of Calculus. MIT rows 3 and 4 and calculus rows 1 and 2 received allow decisions. YouTube required sign-in for those lectures, so live lecture playback remains unverified. An unrelated live-site video with MIT's list ID paused after mounting the guard. Ending protection allowed playback time to advance.
+- Pending Feature 1 wiring, Feature 5 and 6 integration, installed Chrome and Edge on Windows, live lecture playback and mobile layouts. Only loaded rows count. Membership changes require a refreshed snapshot and live or Short detection depends on available signals. Keep the PR in draft until integration passes.
+
+## Focus Guard · Feature 5 intentional unlock
+
+- Implemented Gentle, Strict by default and Deep Focus, an embeddable panel, session and tab scoped exceptions, video matching, deadline reconciliation and a confirmed emergency exit. [Integration guide](extension/unlock/README.md) covers Features 1, 2, 4 and 6.
+- Independent checks passed on Linux. Project check, lint, build and 37 tests passed, including 17 unlock cases. Feature-local TypeScript and ESLint passed. Disposable Electron workflows and persistence passed on a virtual display.
+- Offline Chromium passed the real 30-second wait across reload and remount, five-minute expiry, reason validation, emergency confirmation, cancellation, narrow layout and cleanup. A host callback paused local video at session expiry. Four screenshots are under extension/unlock/screens.
+- Pending integration with the MV3 worker, browser alarms, desktop acknowledgement, real blocking and intervention navigation in Chrome and Edge. The standalone harness substitutes storage and callbacks. Windows focus checks require powershell.exe, unavailable on this Linux host.
+## Focus Guard · Feature 6 · Return to study
+
+- Implemented the offline intervention, session-local saved links, approved-tab return adapter and Feature 5 dialog views. [Feature 1 integration and test instructions](extension/intervention/README.md) cover the local ports and asset handling.
+- Independent Linux checks passed for project check, lint, 29 tests, build, feature-specific TypeScript and ESLint, and the disposable Electron desktop workflow. Offline Chromium passed all five reasons, session and failure states, keyboard and reduced motion, high DPI, 100 remounts and a real two-tab playback preservation check. Inspected 1920×1080, 1366×768, 1024×768, 800×600 and 390×844 screenshots.
+- Pending integration with the MV3 bootstrap, live desktop state and focus action, blocking and approval policies, and unlock controller. Browser APIs and controller events used harness adapters. Windows foreground enforcement, installed Chrome and Edge, and actual desktop window focus remain unverified.

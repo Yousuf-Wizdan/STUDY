@@ -113,6 +113,17 @@ Planner opens on **Board**. Select **Up next** to bring a block with a subject i
 
 ---
 
+## Focus Guard · Chrome & Edge
+
+Studyline's companion extension follows your desktop timer and protects a study session across paired browser profiles. It redirects listed distractions such as Kick and Twitch to a calm intervention with one-click return, restricts YouTube to approved lectures and course playlists, hides feed recommendations and comments, and adds a deliberate unlock delay before temporary access. Gentle, Strict and Deep Focus levels share one session state from Studyline.
+
+![Return-to-study intervention](artifacts/screens/focus-guard-intervention.png)
+![Strict unlock countdown](artifacts/screens/focus-guard-strict.png)
+
+The extension is built locally into `dist/extension` and loaded unpacked. See [companion setup and privacy](docs/COMPANION.md) for Chrome and Edge installation, pairing and troubleshooting. Everything stays on the local machine: no account, API key, telemetry or cloud service is involved. Windows app limits and the isolated allowed-site window remain separate and unchanged.
+
+---
+
 ## Install on Windows
 
 Grab either artifact from [`release/`](release/) after building (or from your downloaded release):
@@ -176,6 +187,7 @@ The Electron E2E suite uses an isolated temporary profile so your real study his
 
 Want shared study groups, live leaderboards, or optional cloud backup? Check [docs/CLOUD.md](docs/CLOUD.md) for Supabase setup — offline mode works completely without it.
 
+- [Pair the optional Chrome and Edge companion](docs/COMPANION.md) for offline session updates. The standalone build has no website blocking.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Database Reference](docs/DATABASE.md)
 - [Design System](docs/DESIGN_SYSTEM.md)

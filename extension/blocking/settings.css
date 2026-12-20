@@ -1,0 +1,39 @@
+.blocked-sites {
+  background: var(--surface, #1d1e1a);
+  color: var(--ink, #fafaf4);
+  font: 600 15px/1.4 Nunito, "Segoe UI", sans-serif;
+  padding: 20px;
+  border: 2px solid var(--edge, #929680);
+  border-radius: 20px;
+  box-shadow: 3px 3px var(--shadow, #040504);
+}
+.blocked-sites :is(header, div, li) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blocked-sites :is(header, li) { justify-content: space-between; }
+.blocked-sites h2 { font-size: 21px; margin: 0; }
+.blocked-sites :is(h3, label) { display: block; font-size: 15px; font-weight: 800; margin: 0 0 4px; }
+.blocked-sites :is(p, li button) { color: var(--muted, #d2d3c6); }
+.blocked-sites [role="alert"] { color: var(--danger, #ff998c); }
+.blocked-sites [role="status"] { color: var(--accent, #d2fc42); }
+.blocked-sites :is(ul, fieldset) { border: 0; padding: 0; min-width: 0; margin: 0; }
+.blocked-sites li { padding: 6px 0; border-bottom: 1px solid var(--hairline, #47483f); overflow-wrap: anywhere; }
+.blocked-sites :is(ul, h3, fieldset > button) { margin-top: 16px; }
+.blocked-sites :is(button, input) {
+  font: inherit;
+  color: inherit;
+  border: 2px solid var(--edge, #929680);
+  border-radius: 10px;
+  background: var(--canvas, #111210);
+  padding: 6px 12px;
+  min-height: 36px;
+}
+.blocked-sites input { flex: 1; min-width: 6em; width: 100%; }
+.blocked-sites button { cursor: pointer; font-weight: 800; }
+.blocked-sites li button { background: transparent; border-color: transparent; }
+.blocked-sites button:hover { background: var(--hover, #383f24); }
+.blocked-sites button[type="submit"] { background: var(--accent, #d2fc42); color: var(--on-accent, #202501); }
+.blocked-sites :focus-visible { outline: 2px solid var(--accent, #d2fc42); outline-offset: 2px; }

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Settings, Snapshot, Subject } from '../shared/model'
+import { BrowserProtection } from './browser-protection'
 import { FocusLimits } from './focus-limits'
 import { settingsSchema } from '../shared/model'
 import { Heading, Panel, SubjectEditor, SubjectRows, Submit, num, str, val } from './ui'
@@ -27,6 +28,7 @@ export function SettingsPage({state}:{state:Snapshot}){
   </form></Panel>}
   {section==='Desktop'&&<><Panel title="Windows and floating timer"><div className="settings-grid">{([['tray','Close to tray'],['startup','Launch at Windows startup'],['top','Keep floating timer on top'],['wake','Keep display awake in focus mode'],['clock','Show system clock in focus mode']] as const).map(([key,label])=><label key={key} className="check-label"><input type="checkbox" checked={s[key]} onChange={()=>setting({[key]:!s[key]})}/>{label}</label>)}<label>Mini timer opacity<select value={s.opacity} onChange={e=>setting({opacity:Number(e.target.value)})}>{[1,.9,.8,.7,.6,.5].map(n=><option key={n} value={n}>{n*100}%</option>)}</select></label></div></Panel>
   <Panel title="Global shortcuts"><form onSubmit={e=>save(e,f=>({...s,shortcuts:{timer:str(f,'timer'),mini:str(f,'mini'),main:str(f,'main'),focus:str(f,'focus')}}))}><div className="settings-grid">{([['timer','Start, pause or resume'],['mini','Toggle floating timer'],['main','Show or hide Studyline'],['focus','Toggle focus mode']] as const).map(([key,label])=><label key={key}>{label}<input name={key} defaultValue={s.shortcuts[key]} placeholder="Disabled"/></label>)}</div><p className="muted">Leave a field empty to disable the shortcut. Ctrl+K opens search while Studyline is focused.</p>{state.shortcutErrors.length>0&&<p className="notice">Unavailable shortcuts · {state.shortcutErrors.join(', ')}</p>}<footer className="actions"><Submit/></footer></form></Panel></>}
+  {section==='Distractions'&&<BrowserProtection browser={state.browser}/>}
   {section==='Distractions'&&state.guard==='off'&&<Panel title="Focus Mode · app limits">
     {state.running&&state.active?.kind==='study'?<FocusLimits state={state}/>:<p>Start a study interval to choose allowed apps and websites here or in Focus Mode.</p>}
   </Panel>}

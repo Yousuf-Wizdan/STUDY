@@ -1,6 +1,18 @@
 # Studyline design system
 
+## Focus Guard · integrated browser experience
+
+The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Volt charcoal, centered Mochi, the current subject and task, and one lime return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
+
+Show the real countdown for timed sessions and a stopwatch for untimed ones. Keep per-second changes silent and motion off. The unlock dialog keeps a safe return option focused, leaves any reason unsaved and separates a Deep Focus emergency exit from ordinary temporary access. Approved lectures are reused in existing tabs before a new tab is opened, so returning never replays a lecture. A missing or disconnected session falls back to opening Studyline.
+
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
+
+## Focus Guard feature 2 · Blocked sites
+
+Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use the Patch surface, Nunito, a lime **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
+
+Give each domain a named **Remove** action and a thin divider. Offer removed defaults as suggestions. Keep **Restore defaults** available when the list is empty. Show validation beside the input. If saving fails, retain the saved list and offer **Retry**. Never display a blocked URL's query or fragment in the intervention.
 
 ## Study block editor
 
@@ -19,6 +31,12 @@ Keep **Exit app limits** at full contrast even when the timer fades its controls
 The selected design uses a charcoal workspace, electric lime actions, Nunito and the original Mochi illustration. Keep blue out of application colors, focus rings, scene treatments and icon artwork. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
 
 Use 20 px panel radii, 2 px outlines, 3 px solid shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
+
+## Focus Guard feature 3 · YouTube Study Mode
+
+Keep YouTube's player, title, resource links, captions and keyboard controls. Center a single lecture column up to 1280 px wide when suggestions disappear. Keep YouTube's columns for course playlists, open transcripts, visible chat and companion ads. Leave theater and fullscreen sizing to YouTube.
+
+Place the Study Mode message inside the home feed. Use the page's light or dark background, Volt text colors and a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
 
 ## Scene readability
 
@@ -118,6 +136,12 @@ Keep text labels alongside subject colors, provide keyboard alternatives to drag
 
 Rebuild with `node docs/prototypes/build.mjs`. Run `node docs/prototypes/inspect.mjs` using installed Chrome to exercise the local file offline and capture the fifteen views in `artifacts/prototypes`. The standalone file embeds the existing licensed typefaces, Lucide icons, original vector scenes and Studyline’s Mochi artwork.
 
+## Focus Guard 1 · Browser companion
+
+Use the existing Volt colors, Nunito and local studying Mochi artwork in the 352 px popup. Keep connection status beside the brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
+
+Show connection and protection separately. Use **Timer only · no blocking** when enforcement modules are absent. Replace stale session details with pairing instructions on disconnect. Keep the private key hidden by default in **Settings → Distractions**. The connected browser exception in app limits requires a choice for each interval. Warn that Windows covers all profiles.
+
 ## Earlier desktop concepts · Mochi selected for 0.1.2
 
 Open the [interactive comparison](designs/Studyline.html) offline. Each concept shows the same sample study day. The gallery shares temporary state across designs and resets when reloaded. The installed app still uses the release design.
@@ -131,3 +155,18 @@ Open the [interactive comparison](designs/Studyline.html) offline. Each concept 
 | [Summit](designs/Summit.png) | Compare each subject with its daily goal | Monochrome [mountain photograph](https://images.unsplash.com/photo-1454496522488-7a8e488e8606), cobalt marks, white ledger |
 
 Rebuild with `node docs/designs/build.mjs`. Run `node docs/designs/inspect.mjs` with Chrome installed to exercise each concept and refresh the screenshots. The HTML embeds artwork, fonts, Lucide icons and license notices.
+
+## Focus Guard · Feature 4 · YouTube study resources
+
+Show the approval count beside the heading. Before study, explain that an empty list blocks every YouTube page. Keep the URL and optional course name above the list. A watch link with a playlist ID approves only the video. Show that scope while pasting. Use the Patch primary button for adding or saving. Keep Open, Rename and Remove beside each resource, with the type and ID readable beneath named entries. Explain how to load later lectures or approve one separately. Keep failed edits visible.
+
+## Focus Guard · Feature 5 intentional unlock
+
+Embed one charcoal panel with the current protection level, a brief prompt and a lime **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
+
+[Gentle](../extension/unlock/screens/gentle.png) · [Strict countdown](../extension/unlock/screens/strict.png) · [Reason entry](../extension/unlock/screens/reason.png) · [Deep Focus](../extension/unlock/screens/deep.png)
+## Focus Guard · Feature 6 · Return to study
+
+On the dedicated browser page, center studying Mochi, a short explanation, the current task and one lime return button on Volt charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
+
+Let long titles wrap. Reduce the illustration and gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.

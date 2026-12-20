@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "130",
+  "name": "Studyline Companion",
+  "description": "Follow your local Studyline timer in Chrome or Edge.",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQySI4oBrRSv/3eDRDi1zYYMBMv0PVdYpSGAWmKivxQwGFELNKhwFs2SdU+RwEcx6LYZlnumWoIPnJekftJEvbsGg0TQUhIQQ61I314J8/BQ/OyUNVJnIVPm4Co3tKf4xE6zSXtCHiyp73mM8lnsnCY6I4Q439LdEcW+ts+on+dhEbZhiv7olGERxSPBlewXo7TK6Q38rfckY/rUQCwwisj/BptJNcbxnNo1GHEmLnGGzTdpYMRJSzcjl6rYhiufYAQrSHhRQyesBFLKXr1t81W0UKAN0FaIiIzhwkiGHJXNlEfkCENNb6stATJ6OW48vdyHoVbaczWffUHtiuaMwQIDAQAB",
+  "permissions": ["alarms", "storage", "declarativeNetRequestWithHostAccess", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "incognito": "not_allowed",
+  "icons": {"128": "icon.png"},
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "popup.html", "default_title": "Studyline"},
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["intervention.html", "intervention.js", "intervention.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:49723; img-src 'self' data:"
+  }
+}
