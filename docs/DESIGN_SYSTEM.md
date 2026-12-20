@@ -131,3 +131,9 @@ Open the [interactive comparison](designs/Studyline.html) offline. Each concept 
 | [Summit](designs/Summit.png) | Compare each subject with its daily goal | Monochrome [mountain photograph](https://images.unsplash.com/photo-1454496522488-7a8e488e8606), cobalt marks, white ledger |
 
 Rebuild with `node docs/designs/build.mjs`. Run `node docs/designs/inspect.mjs` with Chrome installed to exercise each concept and refresh the screenshots. The HTML embeds artwork, fonts, Lucide icons and license notices.
+
+## Focus Guard · Feature 6 · Return to study
+
+On the dedicated browser page, center studying Mochi, a short explanation, the current task and one lime return button on Volt charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
+
+Let long titles wrap. Reduce the illustration and gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.

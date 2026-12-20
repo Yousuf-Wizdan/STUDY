@@ -79,3 +79,9 @@
 - Investigate the idle CPU variation if longer samples reproduce it.
 - Validate a live Supabase project and physical Windows sleep, Windows login startup, multi-monitor positioning, and global keystroke delivery.
 - See [known limitations](docs/KNOWN_LIMITATIONS.md) for features outside the release.
+
+## Focus Guard · Feature 6 · Return to study
+
+- Implemented the offline intervention, session-local saved links, approved-tab return adapter and Feature 5 dialog views. [Feature 1 integration and test instructions](extension/intervention/README.md) cover the local ports and asset handling.
+- Independent Linux checks passed for project check, lint, 29 tests, build, feature-specific TypeScript and ESLint, and the disposable Electron desktop workflow. Offline Chromium passed all five reasons, session and failure states, keyboard and reduced motion, high DPI, 100 remounts and a real two-tab playback preservation check. Inspected 1920×1080, 1366×768, 1024×768, 800×600 and 390×844 screenshots.
+- Pending integration with the MV3 bootstrap, live desktop state and focus action, blocking and approval policies, and unlock controller. Browser APIs and controller events used harness adapters. Windows foreground enforcement, installed Chrome and Edge, and actual desktop window focus remain unverified.
