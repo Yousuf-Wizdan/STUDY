@@ -79,3 +79,10 @@
 - Investigate the idle CPU variation if longer samples reproduce it.
 - Validate a live Supabase project and physical Windows sleep, Windows login startup, multi-monitor positioning, and global keystroke delivery.
 - See [known limitations](docs/KNOWN_LIMITATIONS.md) for features outside the release.
+
+## Focus Guard · Feature 5 intentional unlock
+
+- Implemented Gentle, Strict by default and Deep Focus, an embeddable panel, session and tab scoped exceptions, video matching, deadline reconciliation and a confirmed emergency exit. [Integration guide](extension/unlock/README.md) covers Features 1, 2, 4 and 6.
+- Independent checks passed on Linux. Project check, lint, build and 37 tests passed, including 17 unlock cases. Feature-local TypeScript and ESLint passed. Disposable Electron workflows and persistence passed on a virtual display.
+- Offline Chromium passed the real 30-second wait across reload and remount, five-minute expiry, reason validation, emergency confirmation, cancellation, narrow layout and cleanup. A host callback paused local video at session expiry. Four screenshots are under extension/unlock/screens.
+- Pending integration with the MV3 worker, browser alarms, desktop acknowledgement, real blocking and intervention navigation in Chrome and Edge. The standalone harness substitutes storage and callbacks. Windows focus checks require powershell.exe, unavailable on this Linux host.
