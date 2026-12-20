@@ -11,12 +11,14 @@ export class FocusSession {
   private origins:Set<string>
   private browser?:Electron.Session
   ready=false
-  constructor(readonly id:string,private lists:FocusLists){
+  constructor(readonly id:string,private lists:FocusLists,private browserApp?:string){
     this.apps=new Set(lists.apps.map(executable))
     this.origins=new Set(lists.sites.map(site=>new URL(site).origin))
   }
-  allowsApp(name:string,pid:number){
-    return !name||pid===process.pid||systemApps.has(name.toLowerCase())||this.apps.has(name.toLowerCase())
+  allowsApp(name:string,pid:number,connected:string[]){
+    const app=name.toLowerCase()
+    return !name||pid===process.pid||systemApps.has(app)||this.apps.has(app)||
+      (this.browserApp===app&&connected.includes(app))
   }
   private allowsSite(address:string){
     const url=URL.parse(address)
