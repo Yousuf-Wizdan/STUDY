@@ -153,3 +153,9 @@ Rebuild with `node docs/designs/build.mjs`. Run `node docs/designs/inspect.mjs` 
 ## Focus Guard · Feature 4 · YouTube study resources
 
 Show the approval count beside the heading. Before study, explain that an empty list blocks every YouTube page. Keep the URL and optional course name above the list. A watch link with a playlist ID approves only the video. Show that scope while pasting. Use the Patch primary button for adding or saving. Keep Open, Rename and Remove beside each resource, with the type and ID readable beneath named entries. Explain how to load later lectures or approve one separately. Keep failed edits visible.
+
+## Focus Guard · Feature 5 intentional unlock
+
+Embed one charcoal panel with the current protection level, a brief prompt and a lime **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
+
+[Gentle](../extension/unlock/screens/gentle.png) · [Strict countdown](../extension/unlock/screens/strict.png) · [Reason entry](../extension/unlock/screens/reason.png) · [Deep Focus](../extension/unlock/screens/deep.png)
