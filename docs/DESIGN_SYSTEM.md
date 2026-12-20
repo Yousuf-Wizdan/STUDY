@@ -1,5 +1,11 @@
 # Studyline design system
 
+## Focus Guard · integrated browser experience
+
+The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Volt charcoal, centered Mochi, the current subject and task, and one lime return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
+
+Show the real countdown for timed sessions and a stopwatch for untimed ones. Keep per-second changes silent and motion off. The unlock dialog keeps a safe return option focused, leaves any reason unsaved and separates a Deep Focus emergency exit from ordinary temporary access. Approved lectures are reused in existing tabs before a new tab is opened, so returning never replays a lecture. A missing or disconnected session falls back to opening Studyline.
+
 Studyline helps GATE CSE students decide what to study next and see where their day went. Every personal workflow works offline without an account. The desktop keeps the clock visible beside the work.
 
 ## Focus Guard feature 2 · Blocked sites

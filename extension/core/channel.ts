@@ -15,15 +15,22 @@ export function connect(key:string,receive:(message:Update)=>void,closed:()=>voi
   let revision=-1
   let stopped=false
   let deadline=setTimeout(close,6000)
+  let exitWaiter:{resolve:(ok:boolean)=>void;timer:ReturnType<typeof setTimeout>}|undefined
   function close(){
     if(stopped)return
     stopped=true
     clearTimeout(deadline)
+    if(exitWaiter){clearTimeout(exitWaiter.timer);exitWaiter.resolve(false);exitWaiter=undefined}
     socket.close()
     closed()
   }
   async function read(text:string){
     if(stopped)return
+    if(text==='exit:ok'||text==='exit:denied'){
+      const waiter=exitWaiter
+      if(waiter){clearTimeout(waiter.timer);exitWaiter=undefined;waiter.resolve(text==='exit:ok')}
+      return
+    }
     if(!binding){
       const challenge=pairingKey.parse(text)
       binding=encoder.encode(challenge+nonce)
@@ -49,5 +56,21 @@ export function connect(key:string,receive:(message:Update)=>void,closed:()=>voi
     queue=queue.then(()=>read(data)).catch(close)
   }
   socket.onclose=socket.onerror=close
-  return {close,open:()=>{if(!stopped&&revision>=0&&socket.readyState===WebSocket.OPEN)socket.send('open')}}
+  return {
+    close,
+    open:()=>{if(!stopped&&revision>=0&&socket.readyState===WebSocket.OPEN)socket.send('open')},
+    // A deliberate, session-scoped Deep Focus exit. No web page can send this:
+    // the socket is authenticated and the desktop validates its own session.
+    requestExit(sessionId:string){
+      if(stopped||!binding||socket.readyState!==WebSocket.OPEN)return Promise.resolve(false)
+      if(exitWaiter)return Promise.resolve(false)
+      return new Promise<boolean>(resolve=>{
+        const timer=setTimeout(()=>{
+          if(exitWaiter?.timer===timer){exitWaiter=undefined;resolve(false)}
+        },5000)
+        exitWaiter={resolve,timer}
+        socket.send(JSON.stringify({command:'exit',sessionId}))
+      })
+    }
+  }
 }

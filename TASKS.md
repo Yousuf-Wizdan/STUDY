@@ -1,5 +1,15 @@
 # Studyline implementation status
 
+## Focus Guard · Phase 1 integration · Linux verification
+
+- Merged the six independent feature branches (#3–#8) into `integration/phase-1-focus-guard` from `origin/main`. Resolved only documentation insertion conflicts; each feature's own directory and independent fixtures stayed intact.
+- One authoritative `FocusState` now drives all six modules. `extension/core/runtime.ts` owns the domain guard, course membership, unlock controller, intervention routing and approved-resource tracking. The worker registers every module; the YouTube content script mounts cleanup and the document guard; the packaged intervention page mounts the return view.
+- Connected persisted settings: blocked domains, video and playlist approvals, protection level, Study Mode and six clean-view preferences are saved through the existing desktop command and projected to browsers without changing the shared `FocusState` shape. Deep Focus emergency exit is an authenticated, session-scoped desktop acknowledgement and cannot bypass a level check.
+- Prevented duplicate enforcement: Feature 2 owns domain redirects; Feature 4 owns YouTube decisions with trusted playlist evidence; overrides are checked before every block; a copied playlist parameter or Shorts/live/feed URL cannot bypass policy. Disconnect, pause, break, finish, session change, tab close and worker wake all release rules and state.
+- Verification on this Linux host: `npm run check`, `npm run lint`, `npm test` (116 tests, including 5 new runtime integration cases), `npm run build` and a real Chromium run of the built extension (`npm run test:integration`) passed. The browser run paired over the real WebSocket protocol and covered Study Mode, context switches, Kick, unapproved and forged-playlist YouTube URLs, Shorts, Strict countdown, pause and resume. Screenshots are in `artifacts/screens/focus-guard-*.png`.
+- Independent feature browser harnesses passed after integration: blocking (navigation, redirects, PDFs, temporary access, worker restart, cleanup), YouTube policy (playback, evidence, overrides, persistence), YouTube cleanup (50 paired mounts, 1,000 items), unlock (real 30-second wait) and intervention (states, keyboard, layouts, 100 remounts, real tab reuse).
+- Pending on a Windows desktop: the Electron workflow and native focus suite need an X display and `powershell.exe`, unavailable here. Branded Chrome and Edge installs, managed profiles, live signed-in lecture playback, Windows app-limit interaction, sustained idle/performance sampling and physical multi-tab window focus remain untested. These are listed in `docs/KNOWN_LIMITATIONS.md`.
+
 ## Focus Guard feature 2 · Session-aware website blocking
 
 - Implemented [domain policy, settings and MV3 enforcement](extension/blocking/README.md) in isolation. The guard redirects top-level destinations, silences existing distracting tabs and keeps intervention destinations in browser session memory. Local settings preserve an empty list. YouTube is outside the defaults.

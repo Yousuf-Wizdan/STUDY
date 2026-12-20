@@ -86,7 +86,7 @@ try{
   await status('Operating Systems')
   await status('Lecture 04 · Process scheduling')
   await status('Strict')
-  await status('Timer only · no blocking')
+  await status('On')
   await popup.locator('time').waitFor()
   await popup.locator('body').screenshot({path:join(shots,'study.png')})
   await command({kind:'toggle'})

@@ -1,6 +1,6 @@
 # Studyline Companion for Windows
 
-The standalone extension shows your local timer in Chrome and Microsoft Edge. The popup says **Timer only · no blocking** until the policy modules are integrated. A connected browser can still open any website in this build.
+The extension follows your local timer in Chrome and Microsoft Edge and enforces Focus Guard: blocked sites, YouTube study policy, Study Mode cleanup, intentional unlock delays and the return-to-study page. The popup shows **On** or **Off** for browser protection alongside the protection level. All decisions stay inside the browser; the desktop only supplies the authoritative session state.
 
 ## Build and pair
 
@@ -38,19 +38,19 @@ The desktop opens a WebSocket listener only after opt-in, bound to `127.0.0.1:49
 - The worker keeps just the latest update in memory. Electron pushes changes through the existing timer publisher and refreshes connected clients every 20 seconds, within Chrome's [worker activity window](https://developer.chrome.com/docs/extensions/how-to/web-platform/websockets). Disconnect clears restrictions immediately. A silent link expires after 45 seconds. Timed sessions stop applying at the deadline even before the next message. No timer polls websites.
 - Browser startup, worker wake, popup access and a one-minute alarm restore a paired connection. A suspended worker starts empty. The standalone manifest requests no page or tab permissions. It injects no scripts and makes no external requests.
 
-## Register the other Focus Guard modules
+## Module registration
 
-Keep imports static. The Feature 1 integrator owns the manifest, build entries and `extension/core/registry.ts`. Import the shared types from `extension/core/contract.ts`. Empty registration is supported. Add permissions only when enabling the relevant module.
+`extension/core/worker.ts` registers every module from `extension/core/registry.ts`. `extension/core/runtime.ts` owns one runtime per service worker: it hydrates state from the bridge, updates Feature 2's declarative rules, holds Feature 4's course membership, consults Feature 5 before any block decision, and routes Feature 6's actions. The bundled `content.js` mounts Features 3 and 4 in YouTube documents; `intervention.html` mounts Feature 6.
 
-| Feature | Integration |
+| Feature | Live integration |
 | --- | --- |
-| 2 | Import `evaluateDomain` from `../blocking` into `modules`. Register a browser-local `onBlock(context, state)` handler with it. Grant the minimum URL visibility required for the selected domains. The worker evaluates existing tabs on study activation and observes URL changes. |
-| 3 | Register `mountYouTubeClean` from `../youtube-clean`. Add the built `content.js` to the manifest for the required YouTube HTTPS hosts only. The content bootstrap owns cleanup on pause, expiry or disconnect. |
-| 4 | Register `evaluateYouTube` from `../youtube-policy`. Supply verified `YouTubeEvidence` to `dispatchNavigation` in the browser. A domain block takes precedence. YouTube evaluation requires YouTube Study Mode. |
-| 5 | Register `createUnlockController` from `../unlock`. Supply its dependency and controller types to `Modules`. Instantiate it in the worker and connect the intervention's unlock action to it. |
-| 6 | Register `mountIntervention` from `../intervention`. Wire the block handler to an extension-owned view. Supply the current context, state and `InterventionActions`. Dispose the view on release. Keep URLs and tab context inside the browser. |
+| 2 | `evaluateDomain` plus `createDomainGuard` install session rules 20001/20002. The guard stores an exact, trusted context and grants one temporary origin exception with rule priority 2. |
+| 3 | `mountYouTubeClean` receives the clean-view preferences from the bridge and is disposed on pause, expiry or disconnect. Return-to-lecture uses the worker's approved-resource tracker. |
+| 4 | `evaluateYouTube` runs on document navigations and in the page guard. Course evidence comes only from trusted playlist content scripts; a copied `list` parameter cannot grant access. |
+| 5 | `createUnlockController` serializes requests, arms the expiry alarm, reconciles on wake and checks exceptions before every block. Deep Focus emergency exit is acknowledged by the desktop for the current session only. |
+| 6 | `mountIntervention` runs on the packaged page. Return reuses an approved tab or opens the tracked resource; save-for-later is session-local; unlock dialogs come from the controller. |
 
-Add each desktop settings component to `featurePanels` in `src/renderer/browser-protection.tsx`. Components receive `settings` and `change(patch)`. The existing local command validates and saves the bounded domain and approval lists, protection level and YouTube preference. Update the capability copy when enabling modules. Test navigation, tab changes, evidence, teardown and reconnect with the actual modules before releasing. The current callbacks provide integration points only.
+Desktop settings in **Settings → Distractions → Browser protection** own the blocklist, approvals, protection level and clean-view preferences. Lists are saved through the existing validated local command; the extension never writes them itself. The manifest grants `alarms`, `storage`, `declarativeNetRequestWithHostAccess`, `webRequest` and all HTTP/HTTPS host access so the worker can redirect top-level navigations and read open tab URLs. `intervention.html` is a web-accessible resource. Incognito stays excluded.
 
 ## Verify locally
 

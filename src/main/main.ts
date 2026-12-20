@@ -50,6 +50,7 @@ async function saveBrowser(next:typeof browser){
     })
     browserKey=key
     browser=next
+    companion.reset()
     if(!key)companion.close()
     else if(companion.status==='off'||companion.status==='unavailable')companion.start(key)
     return publish()

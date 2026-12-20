@@ -12,6 +12,7 @@
     "build": "vite build && node scripts/build-desktop.mjs && npm run build:extension",
     "build:extension": "node scripts/build-extension.mjs",
     "test:companion": "npm run build && node tests/companion.mjs",
+    "test:integration": "npm run build && node tests/integration-browser.mjs",
     "check": "tsc --noEmit",
     "lint": "eslint src tests scripts extension",
     "test": "vitest run",

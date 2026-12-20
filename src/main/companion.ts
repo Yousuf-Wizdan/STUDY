@@ -1,20 +1,27 @@
 import { createCipheriv, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
+import { z } from 'zod'
 import { WebSocket, WebSocketServer } from 'ws'
 import { endpoint, extensionOrigin, heartbeat, lifetime, proof, type BrowserSettings, type FocusState } from '../../extension/core/contract'
 import type { Snapshot } from '../shared/model'
 
-export function project(snapshot:Pick<Snapshot,'active'|'target'|'elapsed'|'data'>,settings:BrowserSettings,revision:number,now:number):FocusState{
+export function project(snapshot:Pick<Snapshot,'active'|'target'|'elapsed'|'data'>,settings:BrowserSettings,revision:number,now:number,suspended?:string|null):FocusState{
   const {active:a,target,elapsed,data}=snapshot
-  const {enabled,...policy}=settings
+  const policy={
+    protection:settings.protection,youtubeStudyMode:settings.youtubeStudyMode,
+    blockedDomains:settings.blockedDomains,approvedVideoIds:settings.approvedVideoIds,
+    approvedPlaylistIds:settings.approvedPlaylistIds
+  }
   const phase=!a?'idle':a.status!=='running'?'paused':a.kind
   return {
-    ...policy,version:1,revision,phase,active:enabled&&phase==='study',sessionId:a?.id??null,
+    ...policy,version:1,revision,phase,active:settings.enabled&&phase==='study'&&a?.id!==suspended,sessionId:a?.id??null,
     subject:data.subjects.find(s=>s.id===a?.subjectId)?.name??'',
     task:data.tasks.find(t=>t.id===a?.taskId)?.name??'',
     endsAt:a?.status==='running'&&target?now+Math.max(0,target-elapsed):null
   }
 }
+
+export const exitCommand=z.strictObject({command:z.literal('exit'),sessionId:z.string().min(1).max(80)})
 
 export class Companion {
   private server?:WebSocketServer
@@ -22,6 +29,7 @@ export class Companion {
   private beat?:NodeJS.Timeout
   private failed=false
   private revision=0
+  private suspended:string|null=null
   constructor(private snapshot:()=>Snapshot,private changed:()=>void,private open:()=>void){}
   get apps(){
     return [...new Set(Array.from(this.peers.values(),peer=>peer.app).filter(Boolean))]
@@ -60,8 +68,15 @@ export class Companion {
         if(binary||server!==this.server)return socket.terminate()
         const text=bytes.toString()
         if(this.peers.has(socket)){
-          if(text!=='open')return socket.terminate()
-          this.open()
+          if(text==='open'){
+            this.open()
+            return
+          }
+          let command:unknown
+          try{command=JSON.parse(text)}catch{return socket.terminate()}
+          const parsed=exitCommand.safeParse(command)
+          if(!parsed.success)return socket.terminate()
+          socket.send(this.endProtection(parsed.data.sessionId)?'exit:ok':'exit:denied')
           return
         }
         let input:unknown
@@ -82,12 +97,26 @@ export class Companion {
     this.key=Buffer.from(key,'hex')
   }
   private key=Buffer.alloc(0)
+  /** Deliberate Deep Focus exit: lift browser protection for this session only. */
+  endProtection(sessionId:string){
+    const current=this.snapshot()
+    if(!current.browser.settings.enabled||current.active?.id!==sessionId||
+      current.active.status!=='running'||current.active.kind!=='study'||this.suspended===sessionId)return false
+    this.suspended=sessionId
+    this.publish(current)
+    this.changed()
+    return true
+  }
+  /** Settings changes are a fresh decision and clear a session suspension. */
+  reset(){
+    this.suspended=null
+  }
   publish(stateSnapshot?:Snapshot){
     if(!this.peers.size)return
     const now=Date.now()
     const snapshot=stateSnapshot??this.snapshot()
-    const state=project(snapshot,snapshot.browser.settings,++this.revision,now)
-    const data=JSON.stringify({state,expires:now+lifetime})
+    const state=project(snapshot,snapshot.browser.settings,++this.revision,now,this.suspended)
+    const data=JSON.stringify({state,expires:now+lifetime,clean:snapshot.browser.settings.clean})
     for(const [socket,{binding}] of this.peers){
       if(socket.readyState!==WebSocket.OPEN||socket.bufferedAmount>1_000_000){socket.terminate();continue}
       const iv=randomBytes(12)
