@@ -21,6 +21,7 @@ app.setAppUserModelId('app.studyline.desktop')
 if(!app.requestSingleInstanceLock())app.exit(0)
 const home=join(__dirname,'../ui/index.html')
 const icon=join(__dirname,'icon.png')
+const taskbarIcon=app.isPackaged?join(process.resourcesPath,'icon.ico'):join(__dirname,'icon.ico')
 const bounds=z.object({x:z.number().int(),y:z.number().int(),width:z.number().int(),height:z.number().int()})
 let main:BrowserWindow|null=null
 let mini:BrowserWindow|null=null
@@ -158,9 +159,10 @@ function createWindow(kind:'main'|'mini'){
     ...(floating?{width:304,height:92,minWidth:280,minHeight:88,frame:false,skipTaskbar:true,alwaysOnTop:db.settings.top,opacity:db.settings.opacity}:{
       width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#171815',symbolColor:'#fff7dd',height:39}
     }),
-    title:'Studyline',icon: join(__dirname, 'icon.png'), show:false, backgroundColor:'#111210',
+    title:'Studyline',icon:process.platform==='win32'?taskbarIcon:icon,show:false,backgroundColor:'#111210',
     webPreferences:{preload:join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}
   })
+  if(process.platform==='win32')w.setAppDetails({appId:'app.studyline.desktop',appIconPath:taskbarIcon})
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
   w.webContents.on('will-navigate',event=>event.preventDefault())
   const saved=bounds.safeParse(db.readState(kind+'Bounds'))

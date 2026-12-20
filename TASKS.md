@@ -134,3 +134,12 @@
 - Implemented the offline intervention, session-local saved links, approved-tab return adapter and Feature 5 dialog views. [Feature 1 integration and test instructions](extension/intervention/README.md) cover the local ports and asset handling.
 - Independent Linux checks passed for project check, lint, 29 tests, build, feature-specific TypeScript and ESLint, and the disposable Electron desktop workflow. Offline Chromium passed all five reasons, session and failure states, keyboard and reduced motion, high DPI, 100 remounts and a real two-tab playback preservation check. Inspected 1920×1080, 1366×768, 1024×768, 800×600 and 390×844 screenshots.
 - Pending integration with the MV3 bootstrap, live desktop state and focus action, blocking and approval policies, and unlock controller. Browser APIs and controller events used harness adapters. Windows foreground enforcement, installed Chrome and Edge, and actual desktop window focus remain unverified.
+
+## Windows taskbar icon
+
+- Replaced the previous equivalent PNG-path edit with an explicit Windows taskbar AppUserModelID and ICO path through `BrowserWindow.setAppDetails`. Windows windows use the existing multi-resolution ICO. The tray and other platforms retain the PNG.
+- Desktop builds copy the ICO. Packaged builds include a separate `resources/icon.ico` so Windows can read it outside `app.asar`.
+- Added `node tests/taskbar-icon.mjs`, a Windows native property-store check using a disposable profile. Set `STUDYLINE_E2E_EXE` to test an unpacked executable after `npx electron-builder --win --x64 --dir`.
+- Regression evidence: the previous committed main process failed with `Unexpected taskbar AppUserModelID:`. The corrected source and packaged executable both reported `PASS Windows taskbar AppUserModelID and readable ICO`.
+- Passed build, TypeScript, ESLint, all 116 unit tests, Windows unpacked packaging, and the packaged Electron desktop workflow and persistence checks.
+- Existing pinned shortcuts and Explorer icon caches were not exercised. Installer upgrade behavior remains unverified.
