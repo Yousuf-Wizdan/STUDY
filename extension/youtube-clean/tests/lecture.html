@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Studyline YouTube fixture</title>
+<style>
+  body { margin: 0; font: 16px/1.5 "Segoe UI"; }
+  [hidden] { display: none !important; }
+  ytd-watch-flexy, ytd-browse, ytd-rich-item-renderer, ytd-reel-shelf-renderer,
+  ytd-comments, ytd-live-chat-frame, yt-lockup-view-model, ytd-playlist-panel-renderer { display: block; }
+  #columns { display: flex; gap: 20px; }
+  #primary { min-width: 0; flex: 1; }
+  #secondary { width: 320px; }
+  video { width: 100%; aspect-ratio: 16 / 9; }
+  #cinematics { position: relative; }
+  #cinematics canvas { position: absolute; width: 100%; transform: scale(1.4); pointer-events: none; }
+  @media(max-width: 800px) { #columns { flex-direction: column; } }
+</style>
+<body>
+<ytd-app>
+  <nav>
+    <ytd-guide-entry-renderer><a href="/shorts">Shorts</a></ytd-guide-entry-renderer>
+    <ytd-guide-entry-renderer><a title="Shorts">Shorts</a></ytd-guide-entry-renderer>
+    <ytd-guide-section-renderer>
+      Explore
+      <a href="/feed/storefront?movies">Movies</a>
+      <a href="/channel/UC4R8DWoMoI7CAwX8_LjQHig">Live</a>
+    </ytd-guide-section-renderer>
+    <ytd-mini-guide-entry-renderer><a href="/feed/trending">Trending</a></ytd-mini-guide-entry-renderer>
+    <ytd-guide-entry-renderer><a href="/feed/explore">Explore</a></ytd-guide-entry-renderer>
+    <ytd-notification-topbar-button-renderer>Notifications</ytd-notification-topbar-button-renderer>
+    <button>Sign in</button>
+  </nav>
+  <ytd-page-manager>
+    <ytd-browse page-subtype="home" hidden>
+      <ytd-rich-grid-renderer>
+        <ytd-rich-item-renderer id="feed">Home recommendation</ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><ytd-ad-slot-renderer>Sponsored</ytd-ad-slot-renderer></ytd-rich-item-renderer>
+      </ytd-rich-grid-renderer>
+    </ytd-browse>
+    <ytd-watch-flexy>
+      <div id="columns">
+        <div id="primary">
+          <div id="cinematics"><canvas></canvas></div>
+          <div id="movie_player" class="html5-video-player">
+            <video controls muted playsinline></video>
+            <button class="ytp-subtitles-button">Captions</button>
+            <button class="ytp-settings-button">Speed</button>
+            <button class="ytp-size-button">Theater</button>
+            <button class="ytp-fullscreen-button">Fullscreen</button>
+            <div class="ytp-caption-segment">Lecture caption</div>
+            <div class="ytp-ce-video">Suggested card</div>
+            <div class="ytp-videowall-still">End screen</div>
+            <div class="ytp-autonav-endscreen-upnext-container">Up next</div>
+            <div class="video-ads">Ad controls</div>
+          </div>
+          <div id="below">
+            <h1>Linear algebra</h1>
+            <details id="description">
+              <summary>Description</summary>
+              <a href="/notes">Course notes</a>
+              <button>Chapters</button>
+              <button>Transcript</button>
+            </details>
+            <ytd-comments id="comments"><textarea>Unsent note</textarea></ytd-comments>
+            <ytd-shelf-renderer>More videos</ytd-shelf-renderer>
+          </div>
+        </div>
+        <div id="secondary">
+          <div id="secondary-inner">
+            <div id="panels"></div>
+            <div id="chat-container"><ytd-live-chat-frame>Chat</ytd-live-chat-frame></div>
+            <ytd-playlist-panel-renderer id="playlist" hidden>
+              <a href="/watch?v=next&list=course">Next lesson</a>
+            </ytd-playlist-panel-renderer>
+            <div id="related">
+              <div id="player-ads"></div>
+              <ytd-watch-next-secondary-results-renderer>
+                <yt-lockup-view-model>Related video</yt-lockup-view-model>
+                <ytd-compact-video-renderer>Legacy video</ytd-compact-video-renderer>
+                <ytd-reel-shelf-renderer>Shorts carousel</ytd-reel-shelf-renderer>
+              </ytd-watch-next-secondary-results-renderer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ytd-watch-flexy>
+  </ytd-page-manager>
+</ytd-app>
+</body>
+</html>

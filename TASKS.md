@@ -16,6 +16,14 @@
 - Run `npm run build` then `node tests/focus.mjs` on an idle Windows desktop with the .NET Framework C# compiler and Git for Windows OpenSSL, or set `OPENSSL` to its executable. Windows sometimes withheld foreground focus during repeats. The native checks passed separately from the corrected break check. Use `--skip-foreground` to isolate site and lifecycle checks on a busy desktop.
 - Remaining limits include elevated or non-minimizable windows and unrestricted tabs in allowed external browsers. Built unsigned Windows x64 setup 0.1.3 in artifacts/Focus. Archive integrity passed. Verified the offline timer and focus dialog in the packaged app with a disposable profile. Installation and managed Windows environments remain untested.
 
+## Focus Guard feature 3 · YouTube Study Mode
+
+- Implemented reversible desktop YouTube cleanup, six local preferences and an optional return-to-lecture action. [Feature 1 integration and test commands](extension/youtube-clean/README.md).
+- Independent checks passed in disposable Chrome and Edge profiles. Each browser hid and restored 1,000 inserted items across 50 pairs of mounts with no mutation observers, timers or net new window or document listeners. Fixtures covered isolated script execution, navigation, playback, fullscreen, settings, session transitions, callback failure and cleanup.
+- Incognito public YouTube checks covered playback, captions, transcript text, a playlist transition, theater mode, the homepage and restoration. [Before](extension/youtube-clean/screenshots/before.png) and [after](extension/youtube-clean/screenshots/after.png) show the same lecture frame. YouTube can change its selectors.
+- Type checking and lint passed for the app and separately for the module. All 20 unit tests, the app build, disposable Electron workflows and focus checks with `--skip-foreground` passed. Foreground minimization was outside this check.
+- Pending Feature 1 registration, local settings and return action wiring, then installed Chrome and Edge tests with the desktop bridge, policy and disconnect handling. Keep the PR in draft until integration passes.
+
 ## Patch with Volt · Windows build
 
 - Implemented Patch tabs, charcoal and lime Volt, revised Mochi art and Windows icon, goal and checklist panels, timer, focus, mini and shared styling. Light, OLED, System and the alternate scene options remain available. Existing accent preference keys map to the new non-blue swatches.
