@@ -131,3 +131,7 @@ Open the [interactive comparison](designs/Studyline.html) offline. Each concept 
 | [Summit](designs/Summit.png) | Compare each subject with its daily goal | Monochrome [mountain photograph](https://images.unsplash.com/photo-1454496522488-7a8e488e8606), cobalt marks, white ledger |
 
 Rebuild with `node docs/designs/build.mjs`. Run `node docs/designs/inspect.mjs` with Chrome installed to exercise each concept and refresh the screenshots. The HTML embeds artwork, fonts, Lucide icons and license notices.
+
+## Focus Guard · Feature 4 · YouTube study resources
+
+Show the approval count beside the heading. Before study, explain that an empty list blocks every YouTube page. Keep the URL and optional course name above the list. A watch link with a playlist ID approves only the video. Show that scope while pasting. Use the Patch primary button for adding or saving. Keep Open, Rename and Remove beside each resource, with the type and ID readable beneath named entries. Explain how to load later lectures or approve one separately. Keep failed edits visible.

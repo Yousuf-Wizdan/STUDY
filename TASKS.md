@@ -79,3 +79,11 @@
 - Investigate the idle CPU variation if longer samples reproduce it.
 - Validate a live Supabase project and physical Windows sleep, Windows login startup, multi-monitor positioning, and global keystroke delivery.
 - See [known limitations](docs/KNOWN_LIMITATIONS.md) for features outside the release.
+
+## Focus Guard · Feature 4 · YouTube lecture and course allowlisting
+
+- Implemented the document policy, course row collector, session cache, playback guard, override and intervention hooks and local React settings in [youtube-policy](extension/youtube-policy/README.md). No registration, shared types, manifests or desktop changes.
+- Passed npm run check, npm run lint, npm test (58 tests), npm run build, separate feature TypeScript and ESLint checks, and the disposable Linux Electron desktop workflow. The Windows focus suite stopped at missing powershell.exe on Linux.
+- Offline Chromium fixtures passed actual canvas media playback for first, next and previous lectures, denial of a copied playlist parameter and a new tab, history changes, 1,000 rows, removal, live detection, overrides, pause, break, end, reactivation, disposal, local editing, persistence and write failure. [Settings screenshot](extension/youtube-policy/settings.png).
+- Live incognito checks with the feature bundle read 74 rows from MIT Linear Algebra and 12 from Essence of Calculus. MIT rows 3 and 4 and calculus rows 1 and 2 received allow decisions. YouTube required sign-in for those lectures, so live lecture playback remains unverified. An unrelated live-site video with MIT's list ID paused after mounting the guard. Ending protection allowed playback time to advance.
+- Pending Feature 1 wiring, Feature 5 and 6 integration, installed Chrome and Edge on Windows, live lecture playback and mobile layouts. Only loaded rows count. Membership changes require a refreshed snapshot and live or Short detection depends on available signals. Keep the PR in draft until integration passes.
