@@ -1,5 +1,13 @@
 # Studyline implementation status
 
+## Focus Guard feature 2 · Session-aware website blocking
+
+- Implemented [domain policy, settings and MV3 enforcement](extension/blocking/README.md) in isolation. The guard redirects top-level destinations, silences existing distracting tabs and keeps intervention destinations in browser session memory. Local settings preserve an empty list. YouTube is outside the defaults.
+- Independent checks passed on Windows. Project check, lint, build and 41 tests passed, including 21 domain and persistence tests. Feature TypeScript and ESLint passed separately. The build retained the renderer chunk size warning.
+- The disposable Chromium 160 extension used a local HTTPS server and a test intervention. Verified direct navigation, history, links, new tabs, redirects, audio, lookalikes, embedded content, PDFs, list edits, settings retry, pause, breaks, disable, resume, temporary access, worker restart and rule failure recovery. Cleanup removed the guard's listeners, alarm, contexts and rules while preserving an unrelated rule.
+- Disposable Electron desktop tests passed on rerun after missing a transient Mochi celebration. The focus suite passed with `--skip-foreground`, including allowed-site navigation, recovery and a real Pomodoro break. Native foreground minimization was outside this check.
+- Pending before merge: Feature 1 registration and desktop state delivery, Feature 5 approval and Feature 6 intervention. Verify the combined build in Chrome and Edge, including real address-bar navigation and policy precedence. See [integration instructions and test commands](extension/blocking/README.md).
+
 ## Quick study blocks · Windows
 
 - Today and Planner share the compact editor. The selected day and time slot carry through. Seven secondary fields sit under **More details**. Basic edits retain the saved details.
