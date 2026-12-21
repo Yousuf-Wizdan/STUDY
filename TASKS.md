@@ -1,5 +1,19 @@
 # Studyline implementation status
 
+## Windows UI and timer themes
+
+- Updated shared typography, controls, keyboard focus, empty states and compact layouts. Reorganized Settings, added a study-day time picker and save feedback, and separated destructive actions.
+- Added five local timer themes and [five interactive layout prototypes](docs/prototypes/Timer.html). Preserved existing scene values and timer logic. The extension uses a fixed Peter Parker illustration.
+- Passed build, type checking, lint, 116 unit tests, Electron workflows including restore and restart, and the Windows taskbar icon check.
+- Captured all offline pages and Settings sections at 1280 × 850 and 760 × 680. Checked all five timer states per theme at both sizes, including reduced motion and an automatic Pomodoro break. Checked Light mode and Large text at 720 × 550. Fixed keyboard focus return and light-mode timer contrast.
+- Pending before public distribution: confirm artwork rights. Signed-in cloud pages and the full paired-browser flow were outside this offline verification.
+
+## Spider-Man palette selection
+
+- Added five color-only directions in [Spider-Man-Colors.html](docs/prototypes/Spider-Man-Colors.html); preview marks do not alter app settings.
+- Selected **Brooklyn Noir**. Applied near-black, charcoal and signal-red tokens to the app, timer, extension surfaces and app icons. Kept stored accent keys compatible and retained other saved accent choices.
+- Passed TypeScript, lint, all 116 unit tests and the Electron workflow/persistence run. Verified the preview's selection state and 390/728 px layouts, and the offline layout/color prototype inspectors. Refreshed the companion and Settings screenshots.
+
 ## YouTube playlist evidence refresh · Windows verification
 
 - Fixed the production content script retaining the first worker message in guard callbacks. Playlist membership and temporary overrides now use the latest worker snapshot.

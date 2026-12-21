@@ -1,6 +1,6 @@
 @import "tailwindcss";
 :root{font:14px/1.45 "Segoe UI Variable Text","Segoe UI",sans-serif;background:var(--canvas);color:var(--ink);accent-color:var(--accent)}
-[data-font="Large"]{font-size:16px}
+:root[data-font="Large"]{font-size:17px}
 body,#root{width:100%;height:100vh;margin:0;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:6px 12px;border:1px solid var(--divider);background:var(--surface);border-radius:6px;cursor:pointer;white-space:nowrap}
@@ -21,7 +21,7 @@ h1,h2,h3,p{margin:0}h1{font:600 28px/36px "Segoe UI Variable Display","Segoe UI"
 kbd{font:11px/1.4 inherit;border:1px solid var(--divider);border-radius:4px;padding:1px 4px;color:var(--muted)}
 .nav{width:100%;justify-content:flex-start;background:transparent;border-color:transparent;color:var(--muted);padding-left:12px;text-align:left;min-height:40px}.nav svg{width:17px;height:17px}.nav.active,.segmented .active{color:var(--accent);background:var(--hover);border-color:var(--divider)}
 .session-bar{grid-area:2/1/3/2;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--divider);padding:0 24px;background:var(--surface)}
-.session-identity{padding-left:0;color:var(--ink);text-align:left;min-width:0;justify-content:flex-start}.session-identity span{overflow:hidden;text-overflow:ellipsis}.session-identity small{display:block;text-transform:capitalize}.session-controls{display:flex;align-items:center;gap:8px;flex:none}.session-controls select{max-width:140px}.bar-clock,.digital,.hero-time,.focus-clock,.mini-clock,.right-number{font-variant-numeric:tabular-nums}.bar-clock{font-size:18px;min-width:82px;text-align:center}
+.session-identity{padding-left:0;color:var(--ink);text-align:left;min-width:0;justify-content:flex-start}.session-identity span{overflow:hidden;text-overflow:ellipsis}.session-identity small{display:block;text-overflow:ellipsis;overflow:hidden}.session-controls{display:flex;align-items:center;gap:8px;flex:none}.session-controls select{max-width:140px}.bar-clock,.digital,.hero-time,.focus-clock,.mini-clock,.right-number{font-variant-numeric:tabular-nums}.bar-clock{font-size:18px;min-width:82px;text-align:center}
 main{grid-area:3/1/4/2;overflow:auto;min-width:0}.content{max-width:1440px;margin:auto;padding:30px 32px 44px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.065em;display:flex;align-items:center;gap:8px;margin-bottom:4px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.center{justify-content:center}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}.segmented{display:flex;gap:2px;flex-wrap:wrap}.segmented button{min-height:34px}.panel{padding:18px 20px;background:var(--surface);border:1px solid var(--divider);border-radius:10px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.content>.panel+.panel{margin-top:16px}
 .today-grid,.study-grid,.analytics-grid,.planner-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-bottom:20px}.span-all{grid-column:1/-1}
 .hero{padding:22px 24px}.hero-time,.digital{font:400 64px/1.15 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-2px;margin:4px 0 14px}.overview{display:grid;align-content:center;padding:10px 22px}.overview>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}.overview>div+div{border-top:1px solid var(--divider)}.overview span{color:var(--muted)}.overview strong{font-size:20px;font-variant-numeric:tabular-nums}
@@ -55,21 +55,19 @@ form{display:grid;gap:12px}form footer{justify-content:flex-end;margin-top:5px}l
 button:disabled{cursor:wait;opacity:.6}
 .timer-page main{grid-row:2/4}.subject-indicator{width:36px;flex:none;display:grid;place-items:center}
 .combined-goal{height:6px;background:var(--hover);position:relative;margin:7px 0 2px}.combined-goal i{height:100%;background:var(--accent);display:block}.combined-goal b{position:absolute;top:-3px;height:12px;border-left:2px solid var(--ink)}
-/* Mochi desktop identity */
+/* Desktop typography */
 @font-face{font-family:Nunito;src:url('./art/nunito.woff2') format('woff2');font-style:normal;font-weight:200 900;font-display:swap}
 :root{font-family:Nunito,"Segoe UI",sans-serif;font-size:15px;font-weight:600}
 h1,h2,h3{font-family:Nunito,"Segoe UI",sans-serif;font-weight:900;letter-spacing:-.035em}
 button{border-radius:12px;font-weight:800}input:not([type=checkbox]),select,textarea{border-radius:10px}.panel,dialog{border-radius:18px}.nav.active{color:var(--ink);background:var(--hover);border-color:transparent}.nav{border-radius:12px}
 .titlebar{background:var(--canvas);border-color:transparent}.wordmark{font-size:19px;font-weight:900;letter-spacing:-.04em}.mark{width:27px;height:27px;object-fit:contain}.theme-toggle{margin-left:auto;-webkit-app-region:no-drag;width:34px;height:34px;min-height:34px;padding:0;background:transparent;border:0}.theme-toggle svg{width:20px;height:20px}.search-button{background:var(--surface);border-color:var(--divider)}
 .content{padding-top:24px}.page-heading{margin-bottom:18px}.page-heading h1{font-size:30px}.page-heading .eyebrow{text-transform:none;letter-spacing:0;font-weight:700}
-.mochi-dashboard{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(310px,.95fr);gap:28px;margin-bottom:22px;align-items:stretch}.mochi-scene{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;min-height:550px;background:var(--sky);border:2px solid var(--scene-ink);border-radius:28px;box-shadow:0 5px 0 var(--scene-ink);color:var(--scene-ink)}
-.mochi-field{position:absolute;bottom:0;left:0;width:100%;height:54%;object-fit:fill;z-index:-1}.mochi-cat{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:min(78%,445px);height:auto;max-height:39%;object-fit:contain;pointer-events:none}.mochi-scene-content{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;width:100%;padding:36px 20px 0}.mochi-subject{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900}.mochi-subject svg{width:18px;height:18px}.mochi-subject select{font-size:18px;font-weight:900;border:0;background:transparent;color:var(--scene-ink);text-align:center;max-width:min(300px,55vw);padding:3px 20px 3px 4px}.mochi-subject option{color:#263b3d;background:#fff9e9}.mochi-clock{font-size:clamp(48px,13cqw,100px);font-weight:780;letter-spacing:.01em;line-height:1.05;font-variant-numeric:tabular-nums;margin:10px 0 2px;white-space:nowrap}.mochi-task{font-size:19px;font-weight:900;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mochi-controls{display:flex;align-items:center;gap:12px;margin-top:21px}.mochi-controls .primary{background:#ffda70;border:2px solid #263b3d;color:#263b3d;box-shadow:0 4px 0 #263b3d;font-size:18px;padding:8px 22px;min-height:48px;border-radius:28px}.mochi-controls .primary:hover{background:#ffe79b}.mochi-controls>button:not(.primary){background:#fff9e9;border:2px solid #263b3d;color:#263b3d;border-radius:28px;min-height:44px;padding:8px 18px}.mochi-controls>button:not(.primary).mochi-round{border-radius:50%;width:44px;min-width:44px;height:44px;padding:0}.mochi-extra{display:flex;align-items:center;gap:8px;margin-top:14px}.mochi-extra button{font-size:12px;color:var(--scene-ink)}
+.mochi-dashboard{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(310px,.95fr);gap:28px;margin-bottom:22px;align-items:stretch}
 .mochi-day{min-width:0;padding:4px 4px 0}.mochi-day-heading,.mochi-goal-heading,.mochi-task-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.mochi-day-heading h2{font-size:26px;line-height:1.15}.mochi-day-heading span,.mochi-task-head span{color:var(--muted);font-weight:800}.mochi-goal{background:#e4efcf;color:#263b3d;border-radius:19px;padding:17px 18px;margin:24px 0 26px}.mochi-goal-heading{font-size:17px}.mochi-goal-heading span{font-size:15px}.mochi-stars{display:flex;gap:1.4%;margin-top:14px}.mochi-stars span{display:grid;place-items:center;flex:0 1 37px;min-width:0;aspect-ratio:1;border:1.5px dashed #58755b;border-radius:50%;color:#58755b}.mochi-stars span.earned{background:#ffdb78;border:2px solid #544937;color:#4b402e}.mochi-stars svg{width:min(75%,19px);height:auto}.mochi-task-head h3{font-size:22px;margin:0}.mochi-task-list{display:grid;gap:5px;margin-top:10px}.mochi-task-row{display:flex;align-items:center;gap:12px;min-height:67px;padding:8px 12px;border-radius:16px}.mochi-task-row:hover{background:var(--hover)}.mochi-task-row input{width:22px;height:22px;accent-color:#e9a64d}.mochi-task-name{min-width:0;flex:1;display:grid;justify-content:start;text-align:left;gap:1px;background:transparent;border:0;padding:0;min-height:40px;white-space:normal;color:inherit}.mochi-task-name strong{font-size:17px}.mochi-task-name small{font-size:13px;color:inherit;opacity:.76}.mochi-task-name .done{text-decoration:line-through;opacity:.65}.mochi-empty{padding:20px 4px;color:var(--muted)}.mochi-empty button{margin-top:10px}.mochi-day-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mochi-day-actions button{background:transparent}.mochi-streak{display:flex;align-items:center;gap:8px;margin-top:22px;color:var(--muted);font-size:13px}.mochi-streak svg{color:#e38b55;width:18px}.mochi-streak span{margin-left:auto}.mochi-progress .combined-goal{margin-top:12px;height:8px;border-radius:8px}.mochi-progress .combined-goal i{border-radius:8px}
-.study-grid>.panel{align-self:start}.study-grid .mochi-scene{min-height:535px}.preset-row{justify-content:center}.preset-row select{max-width:150px}.timer-page .content{padding-top:20px}.timer-page .today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-grid>.panel{align-self:start}.preset-row{justify-content:center}.preset-row select{max-width:150px}.timer-page .content{padding-top:20px}.timer-page .today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .focus-clock{font-weight:900}.focus-content{font-weight:800}.mini{border-radius:0}.mini-clock{font-weight:900}.planner-panel,.calendar{box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
-@media(max-width:1100px){.mochi-dashboard{grid-template-columns:minmax(0,1fr);gap:20px}.mochi-day{padding:0}.mochi-scene{min-height:510px}.timer-page .today-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.study-grid{grid-template-columns:minmax(0,1fr)}.mochi-scene{min-height:500px}.mochi-cat{max-height:36%}.mochi-scene-content{padding-top:26px}.mochi-streak{flex-wrap:wrap}.mochi-streak span{margin-left:0}.search-button{width:45px}.search-button span,.search-button kbd{display:none}}
-.mochi-extra{position:absolute;top:10px;right:12px;margin:0}.mochi-extra button{background:color-mix(in srgb,var(--sky) 70%,transparent);border-color:transparent}.mochi-extra button:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+@media(max-width:1100px){.mochi-dashboard{grid-template-columns:minmax(0,1fr);gap:20px}.mochi-day{padding:0}.timer-page .today-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.study-grid{grid-template-columns:minmax(0,1fr)}.mochi-streak{flex-wrap:wrap}.mochi-streak span{margin-left:0}.search-button{width:45px}.search-button span,.search-button kbd{display:none}}
 .planner-weekstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:-2px 0 16px}.planner-weekstrip button{display:grid;justify-items:center;gap:2px;min-width:0;min-height:74px;background:var(--surface);border:1px solid var(--divider);border-radius:14px;padding:8px 2px}.planner-weekstrip button.selected{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.planner-weekstrip small{font-size:11px}.planner-weekstrip strong{font-size:20px;line-height:1}.planner-weekstrip i{height:5px;width:5px;border-radius:50%;background:currentColor;font-size:0}.planner-weekstrip i:empty{opacity:0}.daily-note{padding:16px 18px;background:var(--hover);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;font-size:15px;line-height:1.7}
 .planner-grid{background:repeating-linear-gradient(to bottom,transparent 0 14px,var(--divider) 14px 15px)}
 .planner-scroll{height:clamp(340px,calc(100vh - 320px),670px)}
@@ -77,37 +75,10 @@ button{border-radius:12px;font-weight:800}input:not([type=checkbox]),select,text
 .paused-focus .focus-clock{opacity:.68}.quiet-focus .focus-content .actions,.quiet-focus .focus-exit{opacity:.16}.quiet-focus .focus-content .actions:focus-within,.quiet-focus .focus-exit:focus-visible{opacity:1}
 .mini{padding:5px 8px}.mini-body{padding:2px 3px}.mini-title button:hover{background:var(--hover)}
 .task-check{padding-left:26px}.task-row{border-top:1px solid var(--divider)}.task-row:first-child{border-top:0}
-.mochi-scene .mochi-cat{max-height:34%}
-.mochi-scene.scene-meadow{--sky:#bfe5f7;--scene-ink:#263b3d}
-.mochi-scene.scene-moonlit{--sky:#1b3058;--scene-ink:#fff8df}
-.mochi-scene.scene-nook{--sky:#fff1d4;--scene-ink:#3b3433}
-.mochi-scene.scene-moonlit .mochi-field,.mochi-scene.scene-nook .mochi-field{inset:0;width:100%;height:100%;object-fit:cover}
-.mochi-scene.scene-nook .mochi-field{object-position:center}
-.mochi-scene-top{position:absolute;top:14px;left:16px;z-index:5}
-.mochi-scene-switch{min-height:32px;border:1px solid currentColor;border-radius:18px;background:color-mix(in srgb,var(--sky) 82%,transparent);color:inherit;font-size:12px;padding:4px 11px}
-.mochi-scene-switch:hover{background:var(--sky)}
-.mochi-scene-switch svg{width:14px;height:14px}
-.mochi-scene-picker{position:absolute;top:40px;left:0;width:min(310px,80vw);padding:8px;border-radius:16px;background:var(--surface);color:var(--ink);border:1px solid var(--divider);box-shadow:0 12px 30px #1118;display:grid;gap:6px}
-.mochi-scene-picker button{min-width:0;justify-content:flex-start;gap:10px;border:2px solid transparent;background:transparent;padding:5px;border-radius:10px}
-.mochi-scene-picker button.selected{border-color:var(--accent);background:var(--hover)}
-.mochi-scene-picker img{width:64px;height:39px;object-fit:cover;border-radius:7px}
-.mochi-scene-content{padding-top:52px}
-.mochi-scene.scene-moonlit .mochi-scene-content{text-shadow:0 2px 8px #101f49}
-.mochi-scene-content .mochi-subject{max-width:85%}
-.mochi-scene-content .mochi-subject select{min-width:0;text-overflow:ellipsis}
-.mochi-controls{max-width:100%}
-.mochi-controls .primary{min-width:0}
-.mochi-controls .primary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mochi-scene .mochi-extra button:hover{background:var(--sky);border-color:currentColor}
-.mochi-scene-content :focus-visible,.mochi-scene-switch:focus-visible{outline-color:var(--scene-ink)}
-
 .mochi-day .mochi-task-name:hover{background:transparent;text-decoration:underline}
 .mochi-day .mochi-task-row input{width:24px;height:24px}
 .mochi-progress .panel-head{min-height:36px}
 .mochi-dashboard{align-items:start}
-@container (max-width:460px){.mochi-scene-switch span{display:none}.mochi-scene-switch{padding:6px}}
-.mochi-expression{position:absolute;left:calc(50% + 116px);bottom:29%;z-index:1;color:#ffecab;font-size:22px;font-weight:900;text-shadow:0 2px 3px #263b3d;pointer-events:none}
-.mood-happy .mochi-expression{font-size:19px;background:#fff5d2;color:#614f37;border:2px solid #614f37;border-radius:22px;padding:3px 10px;text-shadow:none}
 .mochi-goal-track{height:7px;background:#b6cba8;border-radius:8px;margin:14px 0 5px;overflow:hidden}
 .mochi-goal-track i{display:block;height:100%;background:#346352}
 .mochi-goal small{color:#4e684f}
@@ -117,13 +88,9 @@ button{border-radius:12px;font-weight:800}input:not([type=checkbox]),select,text
 .planner-weekstrip button:has(i:not(:empty)){border-bottom:4px solid var(--accent)}
 .block.planned{border-left:5px solid var(--block-color,var(--accent));background:color-mix(in srgb,var(--block-color,var(--accent)) 15%,var(--surface))}
 .task-row{border-left:4px solid var(--subject-color,var(--accent));padding-left:8px}
-@media(max-width:900px){.mochi-scene-content{padding-top:48px}.mochi-scene-switch span{display:none}.mochi-scene-switch{width:34px;padding:0}.mochi-expression{left:calc(50% + 80px)}}
-@media(prefers-reduced-motion:reduce){.mochi-scene *{animation:none!important;transition:none!important}}
 .nav.active{background:var(--hover);color:var(--accent)}
 .accent-swatches{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
 .accent-swatches button{padding:5px 12px;min-height:34px}
 .accent-swatches button.selected{border-color:var(--accent);background:var(--hover)}
 .accent-chip{width:17px;height:17px;border-radius:50%;border:1px solid #777;display:inline-block}
 .planner-weekstrip button.selected small{color:var(--on-accent)}
-.mochi-controls .primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.mochi-controls .primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--canvas))}

@@ -4,10 +4,10 @@ const details=[
  ['Follow the day in order. The route connects planned stops to a running session.','Best all-round fit. A long unscheduled backlog needs another list.','Calendar uses route lanes. Analytics compares planned and actual journeys. Syllabus maps prerequisites. Mini keeps the next stop and clock.'],
  ['Scan the day like a printed timetable. Pick a weekday to open its agenda.','Best for planning. The large date takes space away from live status.','Calendar expands the week into a month. Analytics uses ruled tables. Syllabus becomes a contents page. Mini keeps the red time rule.'],
  ['Set a focus interval and read its progress around the clock.','Best for long sessions. The dial leaves less room for rescheduling.','Calendar keeps the dark agenda. Analytics pairs orbit totals with tables. Syllabus groups related topics. Mini shows digits and a thin arc.'],
- ['Check off tasks with Mochi. Every half hour fills another star.','Closest to the current release. Bold shapes limit information density.','Calendar uses tabbed weeks. Analytics pairs stars with exact totals. Syllabus becomes a checklist. Mini keeps Mochi’s session expression.'],
+ ['Check off tasks with Peter Parker. Every half hour fills another star.','Closest to the current release. Bold shapes limit information density.','Calendar uses tabbed weeks. Analytics pairs stars with exact totals. Syllabus becomes a checklist. Mini keeps the study companion visible.'],
  ['Pick a subject to see its next task and time logged.','Best for balancing courses. Time order is less obvious across subjects.','Calendar filters by subject. Analytics compares subject totals. Syllabus branches into topic lists. Mini shows the subject icon and time.']
 ]
-const pages=['Today','Study timer','Planner'], logos=['TrainFront','LibraryBig','Orbit','Cat','Sprout']
+const pages=['Today','Study timer','Planner'], logos=['TrainFront','LibraryBig','Orbit','BookOpen','Sprout']
 const subjects=['Algorithms','Databases','Operating systems','Discrete math'], icons=['Network','Database','Cpu','Binary']
 const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
 const tasks=['SQL joins','Graph traversal','Virtual memory','Counting principles'].map((name,id)=>({id,name,subject:[1,0,2,3][id],day:3,start:[540,630,720,840][id],minutes:[60,50,40,30][id],done:id===0}))
@@ -68,7 +68,7 @@ function today(){
  case 1:return `<div class="pressHead"><h1>Thursday<span>.</span></h1><div>December 17, 2026<br>Week 51 &nbsp; / &nbsp; Today</div>${library()}</div>
  <div class="spread"><aside><div class="kicker">On the desk</div>${session()}${goal()}</aside>${agenda(3,'The daily agenda')}</div>`
  case 2:return `<div class="skygrid"><section class="sky"><div class="kicker">Thursday &nbsp; / &nbsp; 17 December</div>${dial()}<h1>${esc(current().name)}</h1>${subject(current())}<div class="actions">${begin()}${focusButton()}</div></section><aside>${goal()}${agenda(3,'Session queue')}</aside></div>`
- case 3:return `<div class="split heading"><h1>My day</h1><b>Thursday, Dec 17</b></div><div class="patchgrid"><div><section class="patchhero"><div class="kicker">Study with Mochi</div>${cat}${session()}</section></div><aside>${goal()}${agenda(3,'My checklist')}</aside></div>`
+ case 3:return `<div class="split heading"><h1>My day</h1><b>Thursday, Dec 17</b></div><div class="patchgrid"><div><section class="patchhero"><div class="kicker">Study with Peter Parker</div>${spider}${session()}</section></div><aside>${goal()}${agenda(3,'My checklist')}</aside></div>`
  case 4:return `<div class="gardenGrid"><section class="plant"><div class="kicker">Thursday, 17 December</div><h1>Today</h1>${garden()}${goal()}</section><div class="shelf">${courses()}<section class="selected"><div class="split"><h2>Selected task</h2>${B('page2','Planner '+I.ArrowUpRight)}</div>${session()}</section></div></div>`
  }
 }
@@ -83,7 +83,7 @@ function controls(){
 function study(){
  const t=current()
  const face=`<section class="face">${modes()}<div class="center">
- ${v===3?cat:''}${v===4?garden():''}${subject(t)}<h1>${esc(t.name)}</h1>
+ ${v===3?spider:''}${v===4?garden():''}${subject(t)}<h1>${esc(t.name)}</h1>
  ${v===2?dial():timer()}${v===0?route():v===1?'<progress class="rule" aria-label="Session progress" max="100"></progress>':''}
  ${controls()}</div><div class="tools">${B('notes',I.NotebookPen+' Session notes')}${B('mini',I.PanelTop+' Mini timer')}</div></section>`
  return `<div class="study">${face}<aside>${v===1?historyList()+courses():courses()+historyList()}</aside></div>`
@@ -97,7 +97,7 @@ function planner(){
  ${plans.map(t=>`<div class="entry s${t.subject}">${row(t)}<div class="compare"><span>Planned · ${duration(t.minutes)}</span><span>Actual · ${duration(Math.floor(records.filter(r=>r.id===t.id).reduce((s,r)=>s+r.seconds,0)/60))}</span></div></div>`).join('')||'<p>This day is open.</p>'+add()}</section>`
  const strip=`<div class="running">${B('page1',I.Timer+esc(current().name)+' '+timer())}${begin()}</div>`
  const top=`<div class="split heading"><h1>${['Route planner','The week','Planner','My planner','Weekly planner'][v]}</h1>${add()}</div>`
- const right=`<aside>${v===4?'<section class="courses"><h2>Filter by subject</h2>'+['All subjects',...subjects].map((s,i)=>B('filter'+i,(i?I[icons[i-1]]:I.ListChecks)+s,filter===i-1?'picked':'')).join('')+'</section>':v===3?'<div class="sticker">'+cat+'</div>':v===2?dial():v===1?library():train()}${strip}</aside>`
+ const right=`<aside>${v===4?'<section class="courses"><h2>Filter by subject</h2>'+['All subjects',...subjects].map((s,i)=>B('filter'+i,(i?I[icons[i-1]]:I.ListChecks)+s,filter===i-1?'picked':'')).join('')+'</section>':v===3?'<div class="sticker">'+spider+'</div>':v===2?dial():v===1?library():train()}${strip}</aside>`
  const note=B('journal',I.NotebookPen+' Daily notes')
  const footer='<div class="bottom">'+note+strip+'</div>'
  if(v===0){

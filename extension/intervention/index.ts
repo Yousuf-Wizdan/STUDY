@@ -1,4 +1,4 @@
-import mochi from '../../src/renderer/art/cat-studying.svg'
+import portrait from '../core/peter.svg'
 import './style.css'
 import type { Context, InterventionActions, Session, UnlockView } from './types'
 export { createLaterList, createReturnAdapter } from './adapters'
@@ -44,9 +44,9 @@ export function mountIntervention(root: HTMLElement, context: Context, state: Se
   const brand = element('div', 'Studyline', 'brand')
   brand.prepend(icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'))
   const content = element('section')
-  const cat = element('img')
-  cat.src = mochi
-  cat.alt = ''
+  const hero = element('img')
+  hero.src = portrait
+  hero.alt = ''
   const heading = element('h1')
   const detail = element('p')
   const work = element('div', '', 'work')
@@ -110,7 +110,7 @@ export function mountIntervention(root: HTMLElement, context: Context, state: Se
     'quiet', () => actions.requestUnlock(), 'Access options are unavailable. Try again.')
   const secondary = element('div', '', 'secondary')
   secondary.append(save, request)
-  content.append(cat, heading, detail, work, primary, secondary, status)
+  content.append(hero, heading, detail, work, primary, secondary, status)
   page.append(brand, content, dialog)
   root.replaceChildren(page)
 
