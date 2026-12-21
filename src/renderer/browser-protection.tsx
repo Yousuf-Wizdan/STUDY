@@ -67,7 +67,7 @@ export function BrowserProtection({ browser: { settings, status } }: { browser: 
       }}><option value="gentle">Gentle</option><option value="strict">Strict</option><option value="deep">Deep</option></select></label>
       <label className="check-label"><input type="checkbox" checked={settings.youtubeStudyMode} onChange={() => void change({ youtubeStudyMode: !settings.youtubeStudyMode })}/>YouTube Study Mode</label>
     </div>
-    <p>During a protected study session, paired Chrome and Edge profiles redirect blocked sites, restrict YouTube to approved lectures and hide feed distractions. Access returns on pause, break and finish. Only your local device stores these lists.</p>
+    <p>Connect Chrome or Edge to block sites while you study. Access returns when you pause, take a break or finish. Your lists stay on this device.</p>
     {Object.entries(featurePanels).map(([id, Feature]) => <Feature key={id} settings={settings} change={change}/>)}
     <details open={status === 'disconnected' || status === 'unavailable'}>
       <summary>Connect Chrome or Edge</summary>
@@ -80,6 +80,6 @@ export function BrowserProtection({ browser: { settings, status } }: { browser: 
         {key && <input style={{ flex: 1, minWidth: 0 }} aria-label="Pairing key" readOnly value={key} onFocus={e => e.target.select()}/>}</div>}
       <p className="muted">Keep Studyline running. If pairing fails, reload the extension and retry. Close other Studyline instances using port 49723. Turning protection off revokes all keys.</p>
     </details>
-    <p className="muted">Using Windows app limits? Choose your connected browser in Set app limits for each interval. This allows all its profiles while connected. Check foreground monitoring separately.</p>
+    <p className="muted">If you use app limits, allow your browser for each study session. This allows all profiles in that browser.</p>
   </Panel>
 }

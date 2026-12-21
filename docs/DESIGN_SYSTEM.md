@@ -2,7 +2,7 @@
 
 ## Focus Guard · integrated browser experience
 
-The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Volt charcoal, centered Mochi, the current subject and task, and one lime return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
+The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Brooklyn Noir charcoal, a centered Peter Parker illustration, the current subject and task, and one red return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
 
 Show the real countdown for timed sessions and a stopwatch for untimed ones. Keep per-second changes silent and motion off. The unlock dialog keeps a safe return option focused, leaves any reason unsaved and separates a Deep Focus emergency exit from ordinary temporary access. Approved lectures are reused in existing tabs before a new tab is opened, so returning never replays a lecture. A missing or disconnected session falls back to opening Studyline.
 
@@ -10,7 +10,7 @@ Studyline helps GATE CSE students decide what to study next and see where their 
 
 ## Focus Guard feature 2 · Blocked sites
 
-Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use the Patch surface, Nunito, a lime **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
+Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use the Brooklyn Noir surface, Nunito, a red **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
 
 Give each domain a named **Remove** action and a thin divider. Offer removed defaults as suggestions. Keep **Restore defaults** available when the list is empty. Show validation beside the input. If saving fails, retain the saved list and offer **Retry**. Never display a blocked URL's query or fragment in the intervention.
 
@@ -26,21 +26,33 @@ Keep full screen separate from app limits. Offer **Set app limits** during runni
 
 Keep **Exit app limits** at full contrast even when the timer fades its controls. In full screen, place it opposite **Exit full screen**. Elsewhere, keep it in a dedicated footer next to the site picker. Include the same exit in the Windows tray and study window menu. Show startup and failure in words. Describe minimization, warnings and pauses by their actual effects.
 
-## Patch with Volt
+## Brooklyn Noir with Spider-Man companions
 
-The selected design uses a charcoal workspace, electric lime actions, Nunito and the original Mochi illustration. Keep blue out of application colors, focus rings, scene treatments and icon artwork. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
+The selected design uses a near-black and charcoal workspace, signal-red actions, Nunito and a red open-book mark. Keep character colors inside the illustrated banner. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
 
-Use 20 px panel radii, 2 px outlines, 3 px solid shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
+Use 20 px panel radii, thin outlines, soft shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
 
 ## Focus Guard feature 3 · YouTube Study Mode
 
 Keep YouTube's player, title, resource links, captions and keyboard controls. Center a single lecture column up to 1280 px wide when suggestions disappear. Keep YouTube's columns for course playlists, open transcripts, visible chat and companion ads. Leave theater and fullscreen sizing to YouTube.
 
-Place the Study Mode message inside the home feed. Use the page's light or dark background, Volt text colors and a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
+Place the Study Mode message inside the home feed. Use the page's light or dark background, Brooklyn Noir text colors and a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
 
 ## Scene readability
 
-Give each illustration its own text and control colors. Switching the surrounding app theme must leave the digits legible. Keep strong lines and changes in brightness away from the middle of the timer. In the campsite, the constellations sit to either side of the digits. In the nook, a single misty window pane sits behind the timer. Goal stars share one row and resize to the available space.
+Keep the illustrated skyline above the controls. Use a dark timer surface in every color mode, white tabular digits and the bright version of the selected accent for the primary action. Let the timer height shrink before the controls. Keep focus mode free of artwork. Keep goal stars on one row.
+
+Use the same [illustrations and theme names](../src/renderer/companions.tsx) in Settings and the timer dialog. Distinguish still states with a book, muted color, cup or celebration stars and a visible status label. Disable transitions for reduced motion. Browser reminders use Peter Parker locally and do not need a new pairing permission.
+
+| Saved scene | Companion | Setting |
+| --- | --- | --- |
+| Default or null | Peter Parker | Queens at sunset |
+| meadow | Miles Morales | Brooklyn after dark |
+| moonlit | Symbiote Spider-Man | Midnight skyline |
+| nook | Spider-Man 2099 | Nueva York |
+| gwen | Ghost-Spider | Dawn |
+
+[Compare five layouts](prototypes/Timer.html). Panorama keeps timer actions together at both window sizes. Split view saves height, Portrait reduces the art, Clock first puts the digits on top, and Daylight uses a light card.
 
 ## Interface references
 
@@ -51,28 +63,26 @@ Give each illustration its own text and control colors. Switching the surroundin
 - [Windows motion](https://learn.microsoft.com/en-us/windows/apps/design/motion/): keep reactions brief and triggered by input; respect reduced motion.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): target 4.5:1 for normal text, 3:1 for large text and essential nontext cues, visible keyboard focus, and at least 24×24 CSS px targets or sufficient spacing. Representative theme checks are part of release QA; this is not a certification claim.
 
-Volt is the default scene. Keep Mochi above the selected task and controls. The clock takes more space in Study Timer. Focus removes the illustration. The other three local scenes remain available with warm monochrome artwork and their own foregrounds. The existing null scene value selects Volt. Explicit saved scenes still open.
-
 Show real daily progress and a single row of up to 12 stars. The daily target determines the time each star represents. Task completion is independent of finishing a session. The Board groups the selected date into To study, Up next and Done. Up next uses the first unfinished task unless the user selects one. Keep that choice per date in renderer memory. It does not change the scheduled time or a running session. While idle, Today, Study Timer and the session strip can start today’s next block if its subject is available.
 
 ## Theme tokens
 
-[Patch tokens](../src/renderer/patch.css) apply to every window. Dark opens by default. System follows Windows. OLED uses a black canvas and a darker surface. Keep the stored accent keys compatible with existing backups. Display Mochi as Volt, Teal as Honey, Blue as Coral and Violet as Rose.
+[Brooklyn Noir tokens](../src/renderer/patch.css) apply to every window. Dark opens by default. System follows Windows. OLED uses a black canvas and a darker surface. Keep stored accent keys compatible with existing backups. Display the existing Mochi key as Brooklyn Noir, Teal as Honey, Blue as Coral and Violet as Rose.
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Canvas | #111210 | #F6F7ED |
-| Surface | #1D1E1A | #FFFEF9 |
-| Ink | #FAFAF4 | #202218 |
-| Secondary text | #D2D3C6 | #505640 |
-| Action | #D2FC42 | #465C00 |
-| On action | #202501 | #FFFFFF |
-| Timer | #282B20 | #EFF3D9 |
-| Daily goal | #363E1D | #E6F2B4 |
+| Canvas | #111315 | #F6F4F4 |
+| Surface | #1B1E20 | #FFFEFE |
+| Ink | #F5F5F3 | #241D1E |
+| Secondary text | #ADB2B5 | #625558 |
+| Action | #EE4148 | #B51F2E |
+| On action | #191A1C | #FFFFFF |
+| Timer | #191B1D | #191B1D |
+| Daily goal | #2C1D20 | #F7E9EA |
 
 ## Type and layout
 
-Use bundled Nunito with Segoe UI fallback. Set the body at 15 px with medium weight; reserve heavy weight for headings, navigation, and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
+Use bundled Nunito with Segoe UI fallback. Set the body at 15 px or 17 px for Large. Use medium weight and reserve heavy weight for headings, navigation, and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
 
 Use a 64 px header with room for Windows caption buttons. Keep the session strip below it on secondary pages. Cap the content width at 1250 px. Stack the dashboard and timer columns at 930 px. At 760 px and below use named icon tabs and stack the board. Keep both lanes of the day grid accessible.
 
@@ -82,7 +92,7 @@ The session bar, subject rows, tray, and mini timer show the same session. Keep 
 
 | State | Display and action |
 | --- | --- |
-| First use | Offer **Choose GATE subjects** and **Add subject**. Leave history empty. |
+| First use | Offer **Add GATE subjects** and **Add subject**. Leave history empty. |
 | Idle | Show the next linked block or the last available subject and **Start**. Open the subject picker if none exists. |
 | Running | Show subject, task, elapsed time, **Pause**, **Switch**, and **Finish**. |
 | Paused | Freeze elapsed time. Show **Paused**, **Resume**, and **Finish**. Exclude the gap. |
@@ -100,7 +110,7 @@ Each 48 px subject row has a play button, code, name, and daily total. Play on a
 - **Analytics** starts with date range and subject filters. Follow with planned and actual totals, daily bars, subject breakdown, and source intervals. Sum elapsed seconds before rounding. Split intervals at local day boundaries. Exclude breaks and duplicate time. Label manual corrections. Show an absent goal as **No goal**. Let actual time exceed the goal.
 - **Syllabus** groups topics by subject. Show completed counts, revision dates, and filters for unfinished or due topics. A topic opens its tasks, study history, and **Start**. Only explicit completion changes coverage.
 - **Groups** and **Rankings** stay hidden until enabled. Show membership and sharing choices before joining. Rank consenting members within the selected group and period. Label the last update offline. Keep personal records independent of group availability.
-- **Settings** opens from More. Group appearance, goals, subjects, shortcuts, idle recovery, tray behavior, privacy, and local backup controls. Preview theme changes immediately.
+- **Settings** opens from More. Group appearance, goals, subjects, shortcuts, idle recovery, tray behavior, privacy, and local backup controls. Use a left column for sections and move it above the content at 1100 px. Apply display and theme changes immediately. Show confirmation after a successful form save. Keep restore and deletion separate from exports.
 
 ## Focus and keyboard
 
@@ -120,7 +130,7 @@ The final review set the planner scale to 90 pixels per hour, added a current-ti
 
 ## Desktop prototypes for review · December 2026
 
-**Patch and Volt selected.** Keep Nunito, Mochi, outlined controls, the tabbed layout and the three-column planner. The original and first five alternatives were declined. Exclude blue and blue-tinted neutrals throughout Patch, including the headphones, notebook, keyboard focus and selection. [Compare the five alternatives](prototypes/Patch.html) with keys 1–5. T, S and P switch screens. [Palette tokens](prototypes/patch.css) define Carbon (paper white, black and orange), Poppy (red and cream), Honey (sunflower and ink), Merlot (burgundy and blush) and Volt (charcoal and lime). Run `node docs/prototypes/inspect-patch.mjs` after rebuilding to check the previews offline.
+**Earlier Patch experiments.** [Compare the five alternatives](prototypes/Patch.html) with keys 1–5. T, S and P switch screens. [Palette tokens](prototypes/patch.css) define Carbon (paper white, black and orange), Poppy (red and cream), Honey (sunflower and ink), Merlot (burgundy and blush) and Volt (charcoal and lime). Run `node docs/prototypes/inspect-patch.mjs` after rebuilding to check the previews offline.
 
 Open the [offline prototype gallery](prototypes/Studyline.html) directly. These preserve the alternatives considered before implementing Patch. All five share a sample week, selected task, elapsed time, notes and edits in memory. Reload to reset. Use 1–5 to compare the same view, T for Today, S for Study timer, P for Planner, R to start or pause, F for focus, Esc to exit focus and Ctrl+K to search. Compare explains each direction.
 
@@ -138,7 +148,7 @@ Rebuild with `node docs/prototypes/build.mjs`. Run `node docs/prototypes/inspect
 
 ## Focus Guard 1 · Browser companion
 
-Use the existing Volt colors, Nunito and local studying Mochi artwork in the 352 px popup. Keep connection status beside the brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
+Use the existing Brooklyn Noir colors, Nunito and local Peter Parker illustration in the 352 px popup. Keep connection status beside the brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
 
 Show connection and protection separately. Use **Timer only · no blocking** when enforcement modules are absent. Replace stale session details with pairing instructions on disconnect. Keep the private key hidden by default in **Settings → Distractions**. The connected browser exception in app limits requires a choice for each interval. Warn that Windows covers all profiles.
 
@@ -162,11 +172,11 @@ Show the approval count beside the heading. Before study, explain that an empty 
 
 ## Focus Guard · Feature 5 intentional unlock
 
-Embed one charcoal panel with the current protection level, a brief prompt and a lime **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
+Embed one charcoal panel with the current protection level, a brief prompt and a red **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
 
 [Gentle](../extension/unlock/screens/gentle.png) · [Strict countdown](../extension/unlock/screens/strict.png) · [Reason entry](../extension/unlock/screens/reason.png) · [Deep Focus](../extension/unlock/screens/deep.png)
 ## Focus Guard · Feature 6 · Return to study
 
-On the dedicated browser page, center studying Mochi, a short explanation, the current task and one lime return button on Volt charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
+On the dedicated browser page, center the Peter Parker illustration, a short explanation, the current task and one red return button on Brooklyn Noir charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
 
 Let long titles wrap. Reduce the illustration and gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.

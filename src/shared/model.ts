@@ -34,7 +34,7 @@ export const focusLists=z.object({
 })
 export type FocusLists=z.infer<typeof focusLists>
 export const settingsSchema = z.object({
-  theme:z.enum(['Dark','Light','OLED','System']),scene:z.enum(['meadow','moonlit','nook']).nullable().default(null),accent:z.enum(['Mochi','Teal','Blue','Violet']),font:z.enum(['Default','Large']),zone:z.string().max(80).refine(zone=>{try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}),
+  theme:z.enum(['Dark','Light','OLED','System']),scene:z.enum(['meadow','moonlit','nook','gwen']).nullable().default(null),accent:z.enum(['Mochi','Teal','Blue','Violet']),font:z.enum(['Default','Large']),zone:z.string().max(80).refine(zone=>{try{new Intl.DateTimeFormat('en',{timeZone:zone});return true}catch{return false}}),
   rollover:z.number().int().min(0).max(1439),daily:minute,weekly:z.number().int().min(0).max(10080),idle:minute,notify:z.boolean(),sound:z.boolean(),tray:z.boolean(),startup:z.boolean(),top:z.boolean(),opacity:z.number().min(.5).max(1),wake:z.boolean(),clock:z.boolean(),backup:z.boolean(),collapsed:z.boolean(),sections:z.array(z.enum(['subjects','tasks','week','exams','history'])).max(5),
   shortcuts:z.object({timer:shortcut,mini:shortcut,main:shortcut,focus:shortcut}),policy:z.enum(['Off','Monitor','Warning','Strict']),appList:z.string().max(5000),listMode:z.enum(['Blacklist','Whitelist']),config
 })

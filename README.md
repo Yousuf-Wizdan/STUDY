@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="resources/icon.png" alt="Studyline Mochi Icon" width="128" />
+<img src="resources/icon.png" alt="Studyline open book icon" width="128" />
 
 # Studyline
 
-### *Meet Mochi — the cozy Windows study desk that keeps your clock ticking and your distractions out.*
+### Plan your study day, time sessions and track exam preparation offline on Windows.
 
 ![Platform](https://img.shields.io/badge/Windows-x64-1b3058?style=flat-square&logo=windows&logoColor=white)
 ![Version](https://img.shields.io/badge/Release-0.1.3-ffb27e?style=flat-square&labelColor=211e22)
@@ -13,47 +13,19 @@
 
 <br />
 
-<img src="docs/screenshots/volt.png" alt="Studyline Today with the Volt theme" width="900" />
+<img src="docs/screenshots/companions.png" alt="Today with Miles Morales and the study timer" width="900" />
 
 </div>
 
 ---
 
-Most study timers feel like either a spreadsheet or a nagging alarm clock. **Studyline** gives you a calm study buddy instead: an offline-first Windows planner, focus timer, and exam tracker starring **Mochi** — a headphone-wearing orange cat who studies beside you, naps when you pause, takes breaks when you do, and pops a little **`✦ Yay!`** when you cross something off your list.
+## Choose your study companion
 
-No account required. No browser tabs stealing your attention. Just open it, pick a subject, and hit **Start**.
+Open **Settings → Appearance** or choose the palette button on the timer. Pick Peter Parker, Miles Morales, Symbiote Spider-Man, Spider-Man 2099 or Ghost-Spider. The timer and Today share your selection. Each illustration has a ready, studying, paused, break and task completion state. All artwork stays on your device.
 
----
+![Display preferences and five timer themes](docs/screenshots/timer-themes.png)
 
-## Pick Your Study Vibe
-
-Volt opens with a charcoal background and lime controls. Use the palette button on the timer to switch between Volt and three illustrated scenes. Studyline remembers your selection locally.
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <strong>🌙 Moonlit Campsite</strong><br />
-      <sub>Starry lake nights &amp; warm charcoal</sub><br /><br />
-      <img src="docs/screenshots/hero-moonlit.png" alt="Moonlit campsite scene" />
-    </td>
-    <td width="33%" align="center">
-      <strong>🌿 Sunny Meadow</strong><br />
-      <sub>Crisp daylight &amp; vanilla paper</sub><br /><br />
-      <img src="docs/screenshots/scene-meadow.png" alt="Sunny meadow scene" />
-    </td>
-    <td width="33%" align="center">
-      <strong>🌧️ Rainy Study Nook</strong><br />
-      <sub>Warm desk lamp &amp; city rain</sub><br /><br />
-      <img src="docs/screenshots/scene-nook.png" alt="Rainy study nook scene" />
-    </td>
-  </tr>
-</table>
-
-> **Mood-synced Mochi:** Mochi reacts to your real timer state — settled in while you focus, waiting patiently when paused, taking a breather on Pomodoro breaks, and cheering you on when you finish a task:
-
-<div align="center">
-  <img src="docs/screenshots/mochi-yay.png" alt="Mochi celebrating task completion" width="760" />
-</div>
+[Compare five timer layout prototypes](docs/prototypes/Timer.html) offline. Use keys 1 to 5 to switch layouts. The preview uses sample time and leaves your preferences and history alone.
 
 ---
 

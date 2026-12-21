@@ -1,37 +1,37 @@
-/* Patch / Volt. Light and System share the same semantic colors. */
+/* Brooklyn Noir. Light and System share the same semantic colors. */
 :root {
   color-scheme:dark;
-  --canvas:light-dark(#f6f7ed,#111210);
-  --surface:light-dark(#fffef9,#1d1e1a);
-  --banner:light-dark(#f6f7ed,#171815);
-  --hover:light-dark(#ebefd6,#383f24);
-  --divider:light-dark(#989e83,#707361);
-  --edge:light-dark(#424832,#929680);
-  --shadow:light-dark(#424832,#040504);
-  --ink:light-dark(#202218,#fafaf4);
-  --muted:light-dark(#505640,#d2d3c6);
-  --accent:light-dark(#465c00,#d2fc42);
-  --on-accent:light-dark(white,#202501);
+  --canvas:light-dark(#f6f4f4,#111315);
+  --surface:light-dark(#fffefe,#1b1e20);
+  --banner:light-dark(#f6f4f4,#141719);
+  --hover:light-dark(#f3e4e5,#292124);
+  --divider:light-dark(#b9a6a9,#62585b);
+  --edge:light-dark(#49383a,#898185);
+  --shadow:light-dark(#4a3539,#070809);
+  --ink:light-dark(#241d1e,#f5f5f3);
+  --muted:light-dark(#625558,#adb2b5);
+  --bright-accent:#ee4148;--accent:light-dark(#b51f2e,var(--bright-accent));
+  --on-accent:light-dark(white,#191a1c);
   --warning:light-dark(#7e4800,#ffce72);
-  --danger:light-dark(#aa2930,#ff998c);
-  --hero:light-dark(#eff3d9,#282b20);
-  --reward:light-dark(#e6f2b4,#363e1d);
+  --danger:light-dark(#a91f2d,#ff999d);
+  --hero:light-dark(#f3e4e5,#292124);
+  --reward:light-dark(#f7e9ea,#2c1d20);
   --hairline:color-mix(in srgb,var(--ink) 18%,transparent);
 }
 [data-theme=Light]{color-scheme:light}
 [data-theme=System]{color-scheme:light dark}
-[data-theme=OLED]{--canvas:black;--surface:#10110d;--banner:black}
-[data-accent=Teal]{--accent:light-dark(#785000,#ffcc50)}
-[data-accent=Blue]{--accent:light-dark(#962408,#ff9e78)}
-[data-accent=Violet]{--accent:light-dark(#971936,#ffa3b4)}
-.accent-mochi{background:#d2fc42}.accent-teal{background:#ffcc50}.accent-blue{background:#ff9e78}.accent-violet{background:#ffa3b4}
+[data-theme=OLED]{--canvas:black;--surface:#101214;--banner:black}
+[data-accent=Teal]{--bright-accent:#ffcc50;--accent:light-dark(#785000,var(--bright-accent))}
+[data-accent=Blue]{--bright-accent:#ff9e78;--accent:light-dark(#962408,var(--bright-accent))}
+[data-accent=Violet]{--bright-accent:#ffa3b4;--accent:light-dark(#971936,var(--bright-accent))}
+.accent-mochi{background:#ee4148}.accent-teal{background:#ffcc50}.accent-blue{background:#ff9e78}.accent-violet{background:#ffa3b4}
 ::selection{background:var(--accent);color:var(--on-accent)}
-.titlebar{background:var(--banner);gap:18px;border-bottom:2px solid var(--edge);padding-right:154px}
-.wordmark{font-size:23px;gap:10px;padding-left:clamp(18px,4vw,72px)}
+.titlebar{background:var(--banner);gap:18px;border-bottom:1px solid var(--hairline);padding-right:154px}
+.wordmark{font-size:21px;gap:10px;padding-left:clamp(18px,4vw,72px)}
 .tabs{display:flex;align-items:flex-end;align-self:stretch;gap:5px;margin:0 auto}
 .tabs,.theme-toggle,.search-button{-webkit-app-region:no-drag}
-.tabs>.nav{flex:none;width:auto;padding:12px 20px;min-height:47px;color:var(--ink);border:2px solid transparent;border-bottom:0;border-radius:16px 16px 0 0;font-weight:850}
-.tabs>.active{position:relative;bottom:-2px;background:var(--canvas);border-color:var(--edge);color:var(--accent)}
+.tabs>.nav{flex:none;width:auto;padding:12px 20px;min-height:47px;color:var(--ink);border:1px solid transparent;border-bottom:0;border-radius:16px 16px 0 0;font-weight:800}
+.tabs>.active{position:relative;bottom:-1px;background:var(--canvas);border-color:var(--hairline);color:var(--accent)}
 .tabs>.nav:hover{background:var(--hover)}
 .tabs>.nav:focus-visible{outline-offset:-5px}
 .collapsed .tabs>.nav span{display:none}
@@ -42,29 +42,29 @@
 .search-button{width:auto;min-height:34px;margin:0}
 .search-button span{display:none}
 .theme-toggle{margin:0}
-.content{max-width:1250px;padding:28px 36px 48px}
-.page-heading h1{font-size:36px;line-height:1.25;font-weight:1000}
+.content{max-width:1250px;padding:24px 36px 48px}
+.page-heading h1{font-size:32px;line-height:1.2;font-weight:850}
 .page-heading .eyebrow{font-size:14px}
-h2,.panel-head h2,.mochi-task-head h3{font-size:21px;font-weight:900}
+h2,.panel-head h2,.mochi-task-head h3{font-size:1.28rem;font-weight:800}
 strong{font-weight:850}
 .panel,dialog,.checklist,.mochi-goal,.task-board article,.mochi-scene{
-  border:2px solid var(--edge);border-radius:20px;box-shadow:3px 3px var(--shadow);
+  border:1px solid var(--hairline);border-radius:20px;box-shadow:0 3px 10px #0000000a;
 }
 .panel,dialog,.checklist,.task-board article{background:var(--surface)}
-button{border-radius:14px}
-.primary,.mochi-controls .primary{font-weight:900;border-radius:18px}
+button{border-radius:10px}
+.primary,.mochi-controls .primary{font-weight:800;border-radius:12px}
 .primary:not(.slot),.mochi-task-row .icon,.mochi-task-head button,.planner-weekstrip button{
-  box-shadow:2px 2px var(--shadow);border:2px solid var(--edge)
+  border:1px solid var(--hairline)
 }
 .primary:not(.slot){border-color:var(--accent)}
 button:active:not(:disabled){box-shadow:none}
 .session-bar{padding:0 clamp(18px,4vw,70px);border-color:var(--hairline)}
 .session-identity strong{display:block;text-overflow:ellipsis;overflow:hidden}
 .session-controls .primary,.mini .primary{box-shadow:none}
-.mochi-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px}
+.mochi-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
 .mochi-day{display:grid;gap:20px;padding:0}
 .mochi-goal{background:var(--reward);color:var(--ink);margin:0;padding:18px 24px}
-.mochi-goal-heading strong{font-size:21px}
+.mochi-goal-heading strong{font-size:1.28rem}
 .mochi-goal-heading span{font-size:16px;color:var(--accent)}
 .mochi-goal small,.mochi-streak,.mochi-task-name small{color:var(--muted);opacity:1}
 .goal-summary{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:8px 0}
@@ -72,7 +72,7 @@ button:active:not(:disabled){box-shadow:none}
 .goal-summary small{font-size:16px;letter-spacing:0}
 .mochi-stars{margin:0;gap:4px;flex:1 1 220px;justify-content:flex-end}
 .mochi-task-row time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
-.mochi-stars span,.mochi-stars span.earned{border:none;background:none;color:var(--ink);flex-basis:26px}
+.mochi-stars span,.mochi-stars span.earned{border:none;background:none;color:var(--muted);flex-basis:26px}
 .mochi-stars span.earned{color:var(--accent)}
 .mochi-stars svg{width:100%}
 .mochi-goal-track{height:5px;background:var(--hairline)}
@@ -89,30 +89,7 @@ button:active:not(:disabled){box-shadow:none}
 .mochi-task-name .done{opacity:1;color:var(--muted)}
 .mochi-streak{margin:0 4px}
 .mochi-streak svg{color:var(--accent)}
-.mochi-scene.scene-volt{--sky:var(--hero);--scene-ink:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:65px 18px 28px;min-height:500px}
-.scene-volt .mochi-cat{position:static;order:-1;transform:none;width:min(75%,340px);max-height:none}
-.scene-volt .companion{order:-2;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:900;color:var(--muted)}
-.scene-volt .mochi-scene-content{position:static;padding:0}
-.scene-volt .mochi-expression{top:16%;bottom:auto}
-.scene-volt .mochi-extra{top:12px}
-.scene-volt .mochi-subject select{color:var(--ink);font-size:16px}
-.mochi-subject option{color:var(--ink);background:var(--surface)}
-.scene-volt .mochi-task{font-size:clamp(20px,6cqw,34px);line-height:1.22;margin-top:6px;letter-spacing:-.035em}
-.scene-volt .mochi-clock{order:1;font-size:clamp(28px,8cqw,44px);font-weight:900;letter-spacing:-.035em}
-.scene-volt .mochi-controls{order:2;margin-top:18px}
-.scene-volt .mochi-controls>button:not(.primary){background:var(--surface);color:var(--ink);border-color:var(--edge)}
-.scene-volt .mochi-controls>button:not(.primary):hover{background:var(--hover)}
-.mochi-scene .mochi-controls .primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:2px 2px var(--shadow)}
-.mochi-scene .mochi-controls .primary:hover{background:color-mix(in srgb,var(--accent) 87%,var(--canvas))}
-.mochi-scene-switch,.mochi-scene .mochi-extra button{font-size:13px}
-.mochi-field,.mochi-scene-picker button:not(:first-child) img{filter:grayscale(1) sepia(.4)}
-.mochi-scene.scene-moonlit{--sky:#272a1f}
-.mochi-scene.scene-meadow{--sky:#edf2d9}
-.mochi-scene.scene-moonlit .mochi-scene-content{text-shadow:0 2px 8px #111}
 .study-grid{grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr)}
-.study-grid .scene-volt .mochi-cat{width:min(45%,218px)}
-.study-grid .scene-volt .mochi-clock{font-size:clamp(44px,14cqw,98px)}
-.study-grid .scene-volt .mochi-task{font-size:25px}
 .preset-row{margin:0 auto 16px}.preset-row [aria-pressed=true]{color:var(--accent);background:var(--hover);border-color:var(--accent)}
 .task-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .task-board section{background:var(--hero);padding:20px;border-radius:20px}
@@ -140,7 +117,6 @@ button:active:not(:disabled){box-shadow:none}
  .collapsed .tabs>.nav svg{display:block}.wordmark{width:46px;overflow:hidden;gap:24px}
  .search-button{width:34px;padding:0;justify-content:center}
  .mochi-dashboard,.study-grid,.timer-page .today-grid{grid-template-columns:1fr}
- .mochi-dashboard .scene-volt{min-height:420px}.mochi-dashboard .scene-volt .mochi-cat{width:245px}
  .task-board section,.task-board article{padding:12px}.task-board h2{font-size:18px}
 }
 @media(max-width:760px){
@@ -159,3 +135,110 @@ button:active:not(:disabled){box-shadow:none}
 .limit-bar select{min-width:0;max-width:280px}
 .shell:has(.limit-footer){grid-template-rows:64px 56px minmax(0,1fr) auto}
 .limit-footer{justify-content:center;padding:8px;background:var(--banner);border-top:2px solid var(--edge)}
+
+/* The timer keeps the same contrast in every window mode. */
+.mochi-scene{container-type:inline-size;overflow:hidden;background:#191b1d;color:#f5f5f3;position:relative}
+.scene-banner{height:clamp(138px,32cqw,198px);background:#141719}
+.companion-art{display:block;width:100%;height:100%}
+.scene-tools,.mochi-extra,.mochi-subject,.mochi-controls,.session-mood{display:flex;align-items:center;gap:10px}
+.scene-tools{justify-content:space-between;padding:10px 14px 0;flex-wrap:wrap;gap:4px}
+.scene-tools button{font-size:.9rem;color:#e6e6f2;min-height:32px;padding:4px 9px;border:1px solid transparent;background:transparent}
+.scene-tools button:hover,.scene-tools .mochi-scene-switch{background:#292426;border-color:#51484b}
+.scene-tools .mochi-scene-switch:hover{background:#363033}
+.mochi-scene-content{display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);padding:4px 18px 24px;text-align:center}
+.mochi-subject{max-width:100%;height:36px}
+.session-mood{color:#d5d8e5;font-size:.94rem;gap:6px;white-space:nowrap}
+.session-mood svg{width:15px;height:15px}
+.mochi-subject select{color-scheme:dark;background:transparent;color:white;border:0;max-width:48cqw;text-overflow:ellipsis;font-weight:800;padding:4px}
+.mochi-subject option{background:#191b1d}
+.mochi-clock{font-size:clamp(42px,13cqw,84px);font-weight:800;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mochi-task{color:#d5d8e5;margin:4px 0 19px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mochi-controls{max-width:100%}
+.mochi-controls button{min-height:44px;padding:8px 18px}
+.mochi-controls .primary{min-width:0;font-size:1.07rem}
+.mochi-controls .primary span{overflow:hidden;text-overflow:ellipsis}
+.mochi-controls button:not(.primary){color:white;background:#292729;border-color:#666165}
+.mochi-controls button:not(.primary):hover{background:#414143}
+.mochi-controls .mochi-round{width:44px;padding:0;flex:none}
+.mochi-scene :is(.scene-tools,.mochi-scene-content){color-scheme:dark;--accent:var(--bright-accent);--on-accent:#191a1c;--canvas:#191b1d}
+.mochi-scene dialog{color:var(--ink)}
+[data-mood=paused] .scene-banner{filter:saturate(.5)}
+[data-mood=happy] .session-mood{color:#ffdf88}
+.scene-choices{display:grid;gap:10px}
+.scene-choices button{position:relative;justify-content:flex-start;gap:14px;text-align:left;white-space:normal;padding:6px;line-height:1.25}
+.scene-choices button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--hover)}
+.scene-choices button>svg:last-child{position:absolute;top:9px;right:9px;border-radius:50%;background:var(--accent);color:var(--on-accent);width:22px;height:22px;padding:3px;stroke-width:3px}
+.scene-choices button>.companion-art{width:108px;height:58px;flex:none;border-radius:6px}
+.scene-choices small{display:block;font-weight:600;margin-top:4px}
+.settings-page .scene-choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+.settings-page .scene-choices button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:5px;font-size:.96rem}
+.settings-page .scene-choices button>.companion-art{width:100%;height:82px}
+.settings-page .scene-choices span{display:block;padding:9px 6px 6px}
+.settings-layout{display:grid;grid-template-columns:185px minmax(0,1fr);gap:24px;align-items:start}
+.settings-layout nav,.settings-body{display:grid;gap:6px;min-width:0}
+.settings-layout nav{position:sticky;top:12px}
+.settings-layout [aria-current]{background:var(--hover);color:var(--accent)}
+.settings-body{gap:16px}
+.settings-body>.panel{padding:20px 24px}
+.settings-body h3{margin:16px 0 8px}
+.settings-body .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-items:end;margin-bottom:0}
+.settings-grid>.check-label{align-self:center}
+.settings-body .accent-swatches{margin:0}
+.settings-body .panel>p{margin:10px 0 14px}
+.settings-body .panel>.actions{gap:10px 20px}
+.settings-body footer{border-top:1px solid var(--hairline);padding-top:16px}
+.settings-body footer span{color:var(--accent)}
+.settings-body details,.settings-body fieldset{margin:16px 0}
+.settings-body ol{list-style:decimal;padding-left:22px}
+.settings-body summary{color:var(--ink);font-weight:800}
+.settings-body legend{margin-bottom:10px;font-weight:800}
+.settings-body .danger{border-color:currentColor}
+label,.empty,.mochi-streak,.goal-label,.pair-label{font-size:.94rem}
+label{font-weight:700;gap:6px;min-width:0}
+input:not([type=checkbox]),select,textarea{font-weight:600;color:var(--ink);font-size:1rem}
+input[type=color]{width:100%;padding:3px;cursor:pointer}
+.check-label{cursor:pointer;gap:9px;color:var(--ink)}
+.check-label input{width:17px;height:17px}
+.empty,.mochi-empty{padding:16px 0;line-height:1.55}
+.report-empty{color:var(--muted);margin:0 0 14px}
+dialog{padding:22px 24px;box-shadow:0 22px 80px #0006}
+dialog .panel-head{margin-bottom:18px}
+dialog footer{gap:10px}
+dialog footer .primary{margin-left:auto;min-width:88px}
+dialog .panel-head .icon{border-color:transparent}
+.session-identity small::first-letter{text-transform:uppercase}
+.planner-grid{background:repeating-linear-gradient(to bottom,transparent 0 14px,var(--hairline) 14px 15px)}
+.hour-lines div{border-color:var(--divider)}
+@media(max-width:1100px){
+ .settings-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .settings-layout nav{position:static;display:flex;flex-wrap:wrap}
+ .settings-layout .nav{width:auto;padding:6px 10px}
+ .settings-body>.panel{padding:18px}
+}
+@media(max-width:900px){
+ .settings-layout .nav svg{display:none}
+ .settings-layout .nav{padding:6px 9px}
+ .settings-page .scene-choices{gap:6px}
+ .settings-page .scene-choices span{padding:8px 3px 3px}
+ .settings-page .scene-choices button{font-size:.9rem}
+ .scene-banner{height:clamp(150px,20cqw,180px)}
+ .page-heading{align-items:center}
+}
+@media(max-width:680px){
+ .settings-page .scene-choices{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+ .settings-body .settings-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:630px){
+ .timer-page .content{padding-top:10px}
+ .timer-page .page-heading{margin-bottom:10px}
+ .timer-page .page-heading h1{font-size:26px}
+ .timer-page .scene-banner{height:110px}
+ .scene-banner .companion-art{max-width:585px;margin:auto;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent)}
+ .mochi-scene-content{padding:0 16px 14px}
+ .mochi-clock{font-size:54px}
+ .mochi-task{margin:0 0 10px}
+ .preset-row{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

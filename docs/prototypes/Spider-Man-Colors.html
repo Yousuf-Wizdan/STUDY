@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studyline Spider-Man color directions</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--foreground,#242624);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+    main{max-width:1060px;margin:0 auto;padding:24px 12px 32px}
+    h1{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.03em}
+    .intro{max-width:58ch;margin:7px 0 18px;color:color-mix(in srgb,var(--foreground,#242624) 68%,transparent)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .option{min-width:0;overflow:hidden;border:1px solid #d5d9de;border-radius:16px;background:#fff}
+    .option-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 13px 10px;color:#202327}
+    .option h2{margin:0;font-size:15px;line-height:1.2}
+    .option-head p{margin:4px 0 0;color:#6b7076;font-size:12px}
+    .number{flex:none;color:#858b91;font-size:11px;font-variant-numeric:tabular-nums}
+    .app{--page:#101c30;--surface:#182a44;--raised:#213653;--text:#f4f7fb;--muted:#a9bad0;--accent:#c62836;--accent-ink:#fff;--edge:#354a66;--soft:#233954;--signal:#56a8e8;
+      padding:10px;background:var(--page);color:var(--text);min-height:180px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 9px;border-bottom:1px solid var(--edge);font-size:11px;font-weight:800}
+    .brand{display:flex;align-items:center;gap:6px;min-width:0}
+    .mark{display:grid;width:19px;height:19px;place-items:center;border-radius:6px;background:var(--accent);color:var(--accent-ink);font-size:11px}
+    .weekday{color:var(--muted);font-size:10px;font-weight:600}
+    .layout{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;padding-top:9px}
+    .rail{display:grid;align-content:start;gap:5px}
+    .rail span{padding:5px 4px;border-radius:6px;color:var(--muted);font-size:9px;text-align:center}
+    .rail span:first-child{background:var(--soft);color:var(--text)}
+    .work{min-width:0}
+    .subject{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 8px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:9px}
+    .subject small{color:var(--muted);font-size:8px}
+    .timer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:8px;border:1px solid var(--edge);border-radius:9px;background:var(--surface)}
+    .timer-copy{min-width:0}
+    .timer-copy b{display:block;font-size:9px}
+    .timer-copy small{color:var(--muted);font-size:8px}
+    .clock{flex:none;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+    .action{display:block;width:100%;margin-top:7px;padding:7px 9px;border:0;border-radius:7px;background:var(--accent);color:var(--accent-ink);font:700 10px "Segoe UI",system-ui,sans-serif;text-align:center}
+    .palette{display:flex;gap:5px;margin-top:8px}
+    .swatch{width:18px;height:8px;border:1px solid #ffffff36;border-radius:5px;background:var(--page)}
+    .swatch:nth-child(2){background:var(--surface)}
+    .swatch:nth-child(3){background:var(--accent)}
+    .swatch:nth-child(4){background:var(--signal)}
+    .pick{display:flex;width:calc(100% - 24px);justify-content:center;align-items:center;min-height:34px;margin:0 12px 12px;border:1px solid #cbd0d5;border-radius:8px;background:#fff;color:#25282b;font:700 12px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+    .pick:hover{background:#f1f3f5}
+    .pick:focus-visible{outline:3px solid #2378d3;outline-offset:2px}
+    .option[data-selected=true]{border-color:#25282b;box-shadow:0 0 0 2px #25282b}
+    .option[data-selected=true] .pick{border-color:transparent;background:#24272a;color:#fff}
+    .option[data-selected=true] .pick::after{content:"Selected";margin-left:6px}
+    #selection{min-height:20px;margin:11px 1px 0;color:var(--foreground,#242624);font-weight:700}
+    .miles .app{--page:#111315;--surface:#1b1e20;--raised:#25292b;--text:#f5f5f3;--muted:#adb2b5;--accent:#ee4148;--accent-ink:#191a1c;--edge:#3b4043;--soft:#292d2f;--signal:#338fd0}
+    .symbiote .app{--page:#111315;--surface:#1b1e20;--raised:#282b2d;--text:#f4f5f5;--muted:#b6b9bb;--accent:#e7e9e9;--accent-ink:#1d2022;--edge:#414547;--soft:#2c3032;--signal:#aab0b3}
+    .future-2099 .app{--page:#0a1929;--surface:#11273a;--raised:#1c3548;--text:#f2f7fa;--muted:#adc0cd;--accent:#50d0c9;--accent-ink:#09202a;--edge:#2e4e61;--soft:#183447;--signal:#e74758}
+    .gwen .app{--page:#211923;--surface:#302430;--raised:#3f3040;--text:#faf2f8;--muted:#d0bfce;--accent:#ee8bbb;--accent-ink:#291a27;--edge:#604a5e;--soft:#423044;--signal:#f6f1f5}
+    @media(max-width:600px){
+      main{padding:19px 10px 24px}
+      .grid{grid-template-columns:1fr;gap:10px}
+      .app{min-height:174px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spider-Man color directions</h1>
+    <p class="intro">Five color treatments for Studyline’s timer and workspace. Brooklyn Noir is applied. Mark another direction to compare it; the preview does not change app settings.</p>
+    <section class="grid" aria-label="Five color prototypes">
+      <article class="option peter">
+        <header class="option-head"><div><h2>1. Amazing Red</h2><p>Peter Parker · midnight navy and classic red</p></div><span class="number">01</span></header>
+        <div class="app">
+          <div class="topbar"><span class="brand"><span class="mark">S</span>Studyline</span><span class="weekday">SAMPLE DAY</span></div>
+          <div class="layout"><nav class="rail" aria-label="Preview navigation"><span>Today</span><span>Timer</span><span>Plan</span></nav><div class="work"><div class="subject"><b>Algorithms</b><small>Today's focus</small></div><div class="timer"><span class="timer-copy"><b>Study session</b><small>Review graph theory</small></span><strong class="clock">25:00</strong></div><button class="action" type="button" tabindex="-1">Start focus</button><div class="palette" aria-label="Navy, blue, red and accent swatches"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div></div></div>
+        </div>
+        <button class="pick" type="button" aria-pressed="false">Mark this direction</button>
+      </article>
+      <article class="option miles" data-selected="true">
+        <header class="option-head"><div><h2>2. Brooklyn Noir</h2><p>Miles Morales · near-black and signal red</p></div><span class="number">02</span></header>
+        <div class="app">
+          <div class="topbar"><span class="brand"><span class="mark">S</span>Studyline</span><span class="weekday">SAMPLE DAY</span></div>
+          <div class="layout"><nav class="rail" aria-label="Preview navigation"><span>Today</span><span>Timer</span><span>Plan</span></nav><div class="work"><div class="subject"><b>Algorithms</b><small>Today's focus</small></div><div class="timer"><span class="timer-copy"><b>Study session</b><small>Review graph theory</small></span><strong class="clock">25:00</strong></div><button class="action" type="button" tabindex="-1">Start focus</button><div class="palette" aria-label="Black, charcoal, red and blue swatches"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div></div></div>
+        </div>
+        <button class="pick" type="button" aria-pressed="true">Mark this direction</button>
+      </article>
+      <article class="option symbiote">
+        <header class="option-head"><div><h2>3. Symbiote</h2><p>Symbiote Spider-Man · graphite and silver</p></div><span class="number">03</span></header>
+        <div class="app">
+          <div class="topbar"><span class="brand"><span class="mark">S</span>Studyline</span><span class="weekday">SAMPLE DAY</span></div>
+          <div class="layout"><nav class="rail" aria-label="Preview navigation"><span>Today</span><span>Timer</span><span>Plan</span></nav><div class="work"><div class="subject"><b>Algorithms</b><small>Today's focus</small></div><div class="timer"><span class="timer-copy"><b>Study session</b><small>Review graph theory</small></span><strong class="clock">25:00</strong></div><button class="action" type="button" tabindex="-1">Start focus</button><div class="palette" aria-label="Black, graphite, silver and grey swatches"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div></div></div>
+        </div>
+        <button class="pick" type="button" aria-pressed="false">Mark this direction</button>
+      </article>
+      <article class="option future-2099">
+        <header class="option-head"><div><h2>4. Nueva York</h2><p>Spider-Man 2099 · deep blue and electric cyan</p></div><span class="number">04</span></header>
+        <div class="app">
+          <div class="topbar"><span class="brand"><span class="mark">S</span>Studyline</span><span class="weekday">SAMPLE DAY</span></div>
+          <div class="layout"><nav class="rail" aria-label="Preview navigation"><span>Today</span><span>Timer</span><span>Plan</span></nav><div class="work"><div class="subject"><b>Algorithms</b><small>Today's focus</small></div><div class="timer"><span class="timer-copy"><b>Study session</b><small>Review graph theory</small></span><strong class="clock">25:00</strong></div><button class="action" type="button" tabindex="-1">Start focus</button><div class="palette" aria-label="Deep blue, blue, cyan and crimson swatches"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div></div></div>
+        </div>
+        <button class="pick" type="button" aria-pressed="false">Mark this direction</button>
+      </article>
+      <article class="option gwen">
+        <header class="option-head"><div><h2>5. Ghost-Spider</h2><p>Ghost-Spider · ink, soft white and rose</p></div><span class="number">05</span></header>
+        <div class="app">
+          <div class="topbar"><span class="brand"><span class="mark">S</span>Studyline</span><span class="weekday">SAMPLE DAY</span></div>
+          <div class="layout"><nav class="rail" aria-label="Preview navigation"><span>Today</span><span>Timer</span><span>Plan</span></nav><div class="work"><div class="subject"><b>Algorithms</b><small>Today's focus</small></div><div class="timer"><span class="timer-copy"><b>Study session</b><small>Review graph theory</small></span><strong class="clock">25:00</strong></div><button class="action" type="button" tabindex="-1">Start focus</button><div class="palette" aria-label="Plum, rose, pink and white swatches"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div></div></div>
+        </div>
+        <button class="pick" type="button" aria-pressed="false">Mark this direction</button>
+      </article>
+    </section>
+    <p id="selection" role="status" aria-live="polite">Applied palette: Brooklyn Noir. Other directions are comparison-only.</p>
+  </main>
+  <script>
+    const options = [...document.querySelectorAll(".option")];
+    const status = document.querySelector("#selection");
+    for (const option of options) {
+      const button = option.querySelector(".pick");
+      button.addEventListener("click", () => {
+        for (const item of options) {
+          const selected = item === option;
+          item.dataset.selected = String(selected);
+          item.querySelector(".pick").setAttribute("aria-pressed", String(selected));
+        }
+        status.textContent = `Preview marked: ${option.querySelector("h2").textContent}. Tell me if you want to apply it instead.`;
+      });
+    }
+  </script>
+</body>
+</html>

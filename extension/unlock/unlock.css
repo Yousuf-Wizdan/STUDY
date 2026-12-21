@@ -2,24 +2,24 @@
   box-sizing: border-box;
   max-width: 460px;
   padding: clamp(18px, 5vw, 32px);
-  background: #1d1e1a;
-  color: #fafaf4;
-  border: 2px solid #414338;
+  background: #1b1e20;
+  color: #f5f5f3;
+  border: 2px solid #414547;
   border-radius: 20px;
-  box-shadow: 0 3px #070806;
+  box-shadow: 0 3px #070809;
   font: 500 15px/1.5 Nunito, "Segoe UI", sans-serif;
   overflow-wrap: anywhere;
 }
 .studyline-unlock strong {
   display: inline-block;
   padding: 4px 12px;
-  background: #363e1d;
-  color: #d2fc42;
+  background: #2c1d20;
+  color: #ee4148;
   font-weight: 850;
   border-radius: 20px;
 }
 .studyline-unlock h2 { margin: 18px 0 8px; font: 900 26px/1.2 Nunito, "Segoe UI", sans-serif; }
-.studyline-unlock p { color: #d2d3c6; margin: 0 0 22px; }
+.studyline-unlock p { color: #adb2b5; margin: 0 0 22px; }
 .studyline-unlock [role=alert] { margin: 12px 0 0; }
 .studyline-unlock [role=alert]:empty { display: none; }
 .studyline-unlock [role=timer] {
@@ -27,7 +27,7 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
-  background: #282b20;
+  background: #292124;
   text-align: center;
   border-radius: 14px;
   margin-bottom: 22px;
@@ -38,14 +38,14 @@
   width: 100%;
   padding: 10px 14px;
   font: inherit;
-  background: #111210;
+  background: #111315;
   color: inherit;
   border: 2px solid #858879;
   border-radius: 12px;
 }
 .studyline-unlock input { margin-bottom: 20px; }
 .studyline-unlock button { font-weight: 850; margin-top: 10px; cursor: pointer; background: transparent; }
-.studyline-unlock button.primary { background: #d2fc42; color: #202501; border-color: #d2fc42; }
+.studyline-unlock button.primary { background: #ee4148; color: #191a1c; border-color: #ee4148; }
 .studyline-unlock button:disabled { opacity: .6; cursor: default; }
-.studyline-unlock button:enabled:hover { border-color: #fafaf4; }
-.studyline-unlock :focus-visible { outline: 2px solid #d2fc42; outline-offset: 2px; }
+.studyline-unlock button:enabled:hover { border-color: #f5f5f3; }
+.studyline-unlock :focus-visible { outline: 2px solid #ee4148; outline-offset: 2px; }

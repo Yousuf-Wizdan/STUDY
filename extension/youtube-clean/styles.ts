@@ -6,7 +6,7 @@ const home = `
     box-sizing: border-box;
     width: 100%;
     padding: clamp(40px, 9vh, 96px) 24px;
-    color: #202218;
+    color: #241d1e;
     text-align: center;
     font: 500 16px/1.5 Nunito, "Segoe UI", sans-serif;
   }
@@ -20,17 +20,17 @@ const home = `
     font-weight: 700;
     margin-top: 24px;
     padding: 10px 20px;
-    border: 2px solid #202218;
+    border: 2px solid #241d1e;
     border-radius: 20px;
-    box-shadow: 0 3px #202218;
-    background: #465c00;
+    box-shadow: 0 3px #241d1e;
+    background: #b51f2e;
     color: white;
     cursor: pointer;
   }
-  #studyline-youtube-home button:focus-visible { outline: 2px solid #465c00; outline-offset: 4px; }
-  html[dark] #studyline-youtube-home { color: #fafaf4; }
-  html[dark] #studyline-youtube-home button { background: #d2fc42; color: #202501; border-color: black; }
-  html[dark] #studyline-youtube-home button:focus-visible { outline-color: #d2fc42; }
+  #studyline-youtube-home button:focus-visible { outline: 2px solid #b51f2e; outline-offset: 4px; }
+  html[dark] #studyline-youtube-home { color: #f5f5f3; }
+  html[dark] #studyline-youtube-home button { background: #ee4148; color: #191a1c; border-color: #191a1c; }
+  html[dark] #studyline-youtube-home button:focus-visible { outline-color: #ee4148; }
 `
 
 function layout(hideLiveChat: boolean) {

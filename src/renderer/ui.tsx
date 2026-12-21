@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type FormEvent } from 'react'
 import { X, Play, Pause, Square, ChevronRight, TimerReset } from 'lucide-react'
 import type { Session, Snapshot, Subject } from '../shared/model'
 import { categories } from '../shared/model'
@@ -32,7 +32,7 @@ export function Panel({title,children,action,classes=''}:{title:string;children:
 export function Empty({children}:{children:ReactNode}){return <div className="empty">{children}</div>}
 export function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){
   const ref=useRef<HTMLDialogElement>(null)
-  useEffect(()=>{const dialog=ref.current;dialog?.showModal();return()=>dialog?.close()},[])
+  useLayoutEffect(()=>{const dialog=ref.current;dialog?.showModal();return()=>dialog?.close()},[])
   return <dialog ref={ref} onCancel={event=>{event.preventDefault();onClose()}} aria-label={title}><header className="panel-head"><h2>{title}</h2><button className="icon" aria-label="Close" onClick={onClose}><X/></button></header>{children}</dialog>
 }
 export function Submit({children='Save'}:{children?:ReactNode}){return <button className="primary" type="submit">{children}</button>}
@@ -50,7 +50,9 @@ export function Pair({planned,actual,max}:{planned:number;actual:number;max?:num
 export function TimerActions({state,compact=false}:{state:Snapshot;compact?:boolean}){
   const route=useUI(s=>s.route)
   if(state.active?.status==='interrupted')return <button onClick={()=>{route('Study Timer');if(compact)void run({kind:'window',action:'main'})}}><TimerReset/> Recovery</button>
-  return <><button className="primary" aria-label={state.running?'Pause':state.active?'Resume':'Start'} onClick={()=>{if(!state.active&&!state.data.subjects.some(s=>!s.archived)){route('Study Timer');if(compact)void run({kind:'window',action:'main'});return}void run({kind:'toggle'})}}>{state.running?<Pause/>:<Play/>}{!compact&&(state.running?'Pause':state.active?'Resume':'Start')}</button>
+  const needsSubject=!state.active&&!state.data.subjects.some(s=>!s.archived)
+  const startLabel=needsSubject?'Open study timer':'Start'
+  return <><button className="primary" aria-label={state.running?'Pause':state.active?'Resume':startLabel} onClick={()=>{if(needsSubject){route('Study Timer');if(compact)void run({kind:'window',action:'main'});return}void run({kind:'toggle'})}}>{state.running?<Pause/>:<Play/>}{!compact&&(state.running?'Pause':state.active?'Resume':startLabel)}</button>
   {state.active&&<button aria-label="Finish" onClick={()=>void run({kind:'finish'})}><Square/>{!compact&&'Finish'}</button>}</>
 }
 export function SubjectPicker({state,allowIdle=true}:{state:Snapshot;allowIdle?:boolean}){
@@ -68,7 +70,7 @@ export function SubjectRows({state,onEdit}:{state:Snapshot;onEdit?:(subject:Subj
     const ms=slices.filter(s=>s.session.subjectId===subject.id).reduce((sum,s)=>sum+s.ms,0)+(state.active?.subjectId===subject.id&&state.active.kind==='study'?elapsed:0)
     const selected=state.active?.subjectId===subject.id
     return <div className={'subject-row '+(selected?'selected':'')} key={subject.id}>
-            {selected?<span className="subject-indicator" title={state.running?'Running':state.active?.status} aria-label={state.running?'Running':state.active?.status}><i className="dot" style={{background:subject.color}}/></span>:<button className="icon subject-play" aria-label={'Start '+subject.name} style={{color:subject.color}} onClick={()=>void begin(subject)}><Play/></button>}
+            {selected?<span className="subject-indicator" title={state.running?'Running':state.active?.status} aria-label={state.running?'Running':state.active?.status}><i className="dot" style={{background:subject.color}}/></span>:<button className="icon subject-play" aria-label={'Start '+subject.name} style={{borderLeft:"4px solid "+subject.color}} onClick={()=>void begin(subject)}><Play/></button>}
       <div className="subject-label"><strong>{subject.name}</strong><small>{subject.code||'Study subject'}</small></div>
       <div className="right-number">{duration(ms)}<small>{subject.target?'of '+duration(subject.target*60000):'No target'}</small>{subject.target>0&&<div className='subject-progress' title={Math.round(ms/(subject.target*60000)*100)+'% of target'}><i style={{width:Math.min(100,ms/(subject.target*60000)*100)+'%',background:subject.color}}/></div>}</div>
       {onEdit&&<button className="icon quiet" aria-label={'Edit '+subject.name} onClick={()=>onEdit(subject)}><ChevronRight/></button>}
@@ -113,7 +115,7 @@ export function SessionEditor({value,state,date,close}:{value:Session|null;state
   </form></Modal>
 }
 export function SessionRows({state,sessions,onEdit}:{state:Snapshot;sessions:Session[];onEdit:(session:Session)=>void}){
-  if(!sessions.length)return <Empty>No recorded sessions for this view.</Empty>
+  if(!sessions.length)return <Empty>No sessions to show. Finish a session or log one in Study Timer.</Empty>
   return <div>{sessions.map(s=><button className="row-button" key={s.id} onClick={()=>onEdit(s)}>
     <i className="dot" style={{background:state.data.subjects.find(x=>x.id===s.subjectId)?.color}}/>
     <span><strong>{s.kind==='break'?'Break':state.data.subjects.find(x=>x.id===s.subjectId)?.name??'Deleted subject'}</strong><small>{s.category} · {s.source==='manual'?'Manual':localTime(s.segments[0].start,state.settings.zone)}</small></span>

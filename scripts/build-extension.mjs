@@ -27,6 +27,6 @@ await build({
 })
 for (const source of ['extension/manifest.json', 'extension/core/popup.html', 'extension/core/popup.css',
   'extension/intervention/intervention.html', 'resources/icon.png', 'src/renderer/art/nunito.woff2',
-  'src/renderer/art/cat-studying.svg', 'docs/designs/assets/nunito-OFL.txt']) {
+  'extension/core/peter.svg', 'docs/designs/assets/nunito-OFL.txt']) {
   await copyFile(source, resolve(outdir, source.split('/').at(-1)))
 }

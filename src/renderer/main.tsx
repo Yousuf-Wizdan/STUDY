@@ -15,10 +15,10 @@ import { FocusLimits } from './focus-limits'
 import { SettingsPage } from './settings'
 import './style.css'
 import './patch.css'
-import mochiLogo from '../../resources/mochi.svg'
+import brandIcon from '../../resources/icon.svg'
 const miniWindow=new URLSearchParams(location.search).get('view')==='mini'
 const icons={Today:LayoutDashboard,'Study Timer':Timer,Planner:CalendarRange,Calendar:CalendarDays,Analytics:BarChart3,Syllabus:GraduationCap,'Focus Mode':Crosshair,Settings:Settings2,"Study Groups":Users,Leaderboard:Trophy}
-function Mark(){return <img className="mark" src={mochiLogo} alt=""/>}
+function Mark(){return <img className="mark" src={brandIcon} alt=""/>}
 function Palette({state}:{state:Snapshot}){
   const [query,setQuery]=useState('')
   const [index,setIndex]=useState(0)
@@ -37,7 +37,7 @@ function Palette({state}:{state:Snapshot}){
     if(e.key==='ArrowUp'){e.preventDefault();setIndex(i=>Math.max(0,i-1))}
     if(e.key==='Enter'&&e.target instanceof HTMLInputElement){e.preventDefault();choose(index)}
   }}><input autoFocus aria-label="Search pages, actions, subjects, and tasks" placeholder="Search pages, actions, subjects and tasks…" value={query} onChange={e=>{setQuery(e.target.value);setIndex(0)}}/>
-  <div className="palette-results">{items.map((item,i)=><button key={item.label+item.subtitle+i} className={'palette-option '+(i===index?'selected':'')} onClick={()=>choose(i)}><span>{item.label}</span><small>{item.subtitle}</small></button>)}{!items.length&&<p className="muted">No matching results.</p>}</div></div></Modal>
+  <div className="palette-results">{items.map((item,i)=><button key={item.label+item.subtitle+i} className={'palette-option '+(i===index?'selected':'')} onClick={()=>choose(i)}><span>{item.label}</span><small>{item.subtitle}</small></button>)}{!items.length&&<p className="muted">No matches. Try a page, subject or task name.</p>}</div></div></Modal>
 }
 function Mini({state}:{state:Snapshot}){
   const elapsed=useElapsed()
@@ -57,7 +57,7 @@ function SessionBar({state}:{state:Snapshot}){
   const previous=state.data.sessions.filter(s=>s.kind==='study').at(-1)?.subjectId
   const subject=next?.subject??state.data.subjects.find(s=>s.id===state.active?.subjectId)??state.data.subjects.find(s=>s.id===previous&&!s.archived)??state.data.subjects.filter(s=>!s.archived).sort((a,b)=>a.order-b.order)[0]
   const task=next?.task??state.data.tasks.find(t=>t.id===state.active?.taskId)
-  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No subject yet'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??'Ready to study')}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span>{next?<button className="primary" onClick={()=>void begin(next.subject,next.task)}><Play/> Start</button>:<TimerActions state={state}/>}{state.active&&<SubjectPicker state={state}/>}<button className="icon" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
+  return <div className="session-bar"><button className="quiet session-identity" onClick={()=>route('Study Timer')}><i className={'dot '+(state.running?'running':'')} style={{background:subject?.color}}/><span><strong>{subject?.name??'No subject selected'}</strong><small role="status">{task?.name??(state.active?.kind==='break'?'Break':state.active?.status??(subject?'Ready to study':'Add a subject in Study Timer'))}</small></span></button><div className="session-controls"><span className="bar-clock">{display(state.target?Math.max(0,state.target-ms):ms)}</span>{next?<button className="primary" onClick={()=>void begin(next.subject,next.task)}><Play/> Start</button>:<TimerActions state={state}/>}{state.active&&<SubjectPicker state={state}/>}<button className="icon" title="Toggle mini timer" aria-label="Toggle mini timer" onClick={()=>void run({kind:'window',action:'mini'})}><PanelTop/></button></div></div>
 }
 function ClockPump(){useClockPump(useUI(s=>s.state));return null}
 function App(){
