@@ -26,6 +26,7 @@ const bundle = await build({
 })
 const js = bundle.outputFiles.find(f => f.path.endsWith('.js')).text
 const css = bundle.outputFiles.find(f => f.path.endsWith('.css')).text
+const content = await build({ entryPoints: ['extension/core/content.ts'], bundle: true, write: false })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 try {
   const context = await browser.newContext({ viewport: { width: 560, height: 650 } })
@@ -37,6 +38,35 @@ try {
     await tab.goto(url)
     await tab.addScriptTag({ content: js })
   }
+  await page.goto('https://www.youtube.com/playlist?list=PLcourse')
+  await page.evaluate(() => {
+    window.sent = []
+    window.chrome = { runtime: { connect: () => ({
+      onDisconnect: { addListener() {} },
+      onMessage: { addListener(listener) { window.receive = listener } },
+      postMessage(message) { window.sent.push(message) }
+    }) } }
+  })
+  await page.addScriptTag({ content: content.outputFiles[0].text })
+  const message = {
+    update: { state: { active: true, phase: 'study', sessionId: 'course-test', endsAt: null,
+      youtubeStudyMode: true, approvedVideoIds: [], approvedPlaylistIds: ['PLcourse'] },
+      expires: Date.now() + 60_000 },
+    evidence: {}, overrides: [], clean: {}
+  }
+  await page.evaluate(message => window.receive(message), message)
+  await page.evaluate(message => window.receive(message), {
+    ...message, evidence: { verifiedPlaylistVideoIds: { PLcourse: ['J7DzL2_Na80'] } }
+  })
+  await page.evaluate(() => {
+    history.pushState({}, '', '/watch?v=J7DzL2_Na80&list=PLcourse')
+    window.dispatchEvent(new Event('yt-navigate-finish'))
+  })
+  assert.deepEqual(await page.evaluate(() => window.sent.filter(item => item.kind === 'decision')), [],
+    'Fresh playlist membership must allow its lecture in the existing document')
+  await page.evaluate(message => window.receive(message), message)
+  assert.equal(await page.evaluate(() => window.sent.at(-1).reason), 'youtube-unapproved')
+  console.log('Production content script: playlist evidence updates and revocation passed')
   const course = 'https://www.youtube.com/playlist?list=PLcourse'
   const first = '/watch?v=J7DzL2_Na80'
   const next = '/watch?v=My5w4MXWBew'
