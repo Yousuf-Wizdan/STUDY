@@ -98,14 +98,15 @@ The extension is built locally into `dist/extension` and loaded unpacked. See [c
 
 ## Install on Windows
 
-Grab either artifact from [`release/`](release/) after building (or from your downloaded release):
+Download the ready-to-run files from the [latest GitHub release](https://github.com/Yousuf-Wizdan/STUDY/releases/latest):
 
-| Option | File | Best for |
+| Option | Download | Best for |
 | --- | --- | --- |
-| **Installer** | `Studyline-Setup-0.1.3.exe` | Standard Windows install with Start Menu &amp; Desktop shortcuts |
-| **Portable** | `Studyline-Portable-0.1.3.exe` | Zero-install single `.exe` you can run from anywhere |
+| **Installer** | [Studyline-Setup-0.1.3.exe](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Setup-0.1.3.exe) | Standard Windows install with Start Menu &amp; Desktop shortcuts |
+| **Portable** | [Studyline-Portable-0.1.3.exe](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Portable-0.1.3.exe) | Zero-install single `.exe` you can run from anywhere |
+| **Browser extension** | [Studyline-Extension-1.0.0.zip](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Extension-1.0.0.zip) | Companion that follows the local timer in Chrome/Edge |
 
-Both store your study database under your Windows roaming `AppData` folder. Because the release is self-signed/unsigned, Windows SmartScreen may ask once — choose **More info → Run anyway**.
+Both Windows builds store your study database under your Windows roaming `AppData` folder. Because the release is self-signed/unsigned, Windows SmartScreen may ask once — choose **More info → Run anyway**. Verify downloads against [SHA256SUMS.txt](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/SHA256SUMS.txt). For the extension, extract the ZIP into a permanent folder, enable Developer mode in `chrome://extensions` / `edge://extensions`, choose **Load unpacked**, and select that folder.
 
 ---
 
