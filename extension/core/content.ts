@@ -7,6 +7,7 @@ let cleanCleanup: (() => void) | undefined
 let policy: ReturnType<typeof mountYouTubeGuard> | undefined
 let session: string | null = null
 let deadline: number | undefined
+let latest: PageMessage | undefined
 
 function release() {
   clearTimeout(deadline)
@@ -19,6 +20,7 @@ function release() {
 }
 port.onDisconnect.addListener(release)
 port.onMessage.addListener((value: PageMessage) => {
+  latest = value
   clearTimeout(deadline)
   const state = value.update?.state
   if (!state || !protecting(state) || value.update!.expires <= Date.now()) return release()
@@ -31,13 +33,13 @@ port.onMessage.addListener((value: PageMessage) => {
   }
   if (!policy) {
     policy = mountYouTubeGuard(document, state, {
-      evidence: () => ({ ...value.evidence }),
+      evidence: () => ({ ...latest?.evidence }),
       replaceCourse: (playlist, ids) => port.postMessage({ kind: 'course', playlist, ids }),
       onDecision: (url, decision) => {
         if (decision.action === 'block') port.postMessage({ kind: 'decision', url, reason: decision.reason })
       },
-      hasOverride: (url, reason) => value.overrides.some(item =>
-        item.url === url && item.reason === reason)
+      hasOverride: (url, reason) => latest?.overrides.some(item =>
+        item.url === url && item.reason === reason) ?? false
     })
   } else policy.update(state)
   cleanCleanup ??= mountYouTubeClean(document, state, {

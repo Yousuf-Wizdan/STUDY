@@ -1,5 +1,13 @@
 # Studyline implementation status
 
+## YouTube playlist evidence refresh · Windows verification
+
+- Fixed the production content script retaining the first worker message in guard callbacks. Playlist membership and temporary overrides now use the latest worker snapshot.
+- Added a disposable Chromium regression using the production content bundle. Fresh playlist evidence allows a lecture after same-document navigation; removing the evidence blocks it again. The regression failed before the fix and passed afterward.
+- Passed `npm run check`, `npm run lint`, `npm test` (116 tests), `npm run build`, and `node extension/youtube-policy/browser.mjs` with local Chromium on Windows.
+- Existing limitation remains: open the approved playlist to collect its loaded rows. Live YouTube markup and signed-in playback were not verified in this fix.
+- Broader `tests/integration-browser.mjs` run could not start because `127.0.0.1:49723` was already occupied (`EADDRINUSE`). The production content-script regression passed independently.
+
 ## Focus Guard · Phase 1 integration · Linux verification
 
 - Merged the six independent feature branches (#3–#8) into `integration/phase-1-focus-guard` from `origin/main`. Resolved only documentation insertion conflicts; each feature's own directory and independent fixtures stayed intact.
