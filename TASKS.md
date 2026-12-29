@@ -1,5 +1,9 @@
 # Studyline implementation status
 
+## Agent instructions cleanup
+
+- Simplified `AGENTS.md` into concise repository-specific guidance. Removed the instruction to delegate agent work.
+
 ## Windows UI and timer themes
 
 - Updated shared typography, controls, keyboard focus, empty states and compact layouts. Reorganized Settings, added a study-day time picker and save feedback, and separated destructive actions.
