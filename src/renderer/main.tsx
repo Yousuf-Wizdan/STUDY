@@ -12,15 +12,13 @@ import { StudyGroups, useCloud } from './cloud'
 
 import { FocusLimits } from './focus-limits'
 import { SettingsPage } from './settings'
+import studylineIcon from '../../resources/icon.svg'
 import './style.css'
 import './ultra.css'
 const miniWindow=new URLSearchParams(location.search).get('view')==='mini'
 const primary=['Today','Planner','Progress'] as const
 const icons={Today:Sun,Planner:CalendarRange,Progress:BarChart3}
-function Mark(){return <svg className="mark" viewBox="0 0 96 96" aria-hidden="true">
-  <path fill="currentColor" d="M10 24q18-4 34 7v46Q28 67 10 70zm76 0q-18-4-34 7v46q16-10 34-7z"/>
-  <path fill="none" stroke="var(--canvas)" strokeWidth="5" strokeLinecap="round" d="M20 37l14 4m-14 9 14 4m28-13 14-4m-14 17 14-4"/>
-</svg>}
+function Mark(){return <img className="mark" src={studylineIcon} alt=""/>}
 function Palette({state}:{state:Snapshot}){
   const [query,setQuery]=useState('')
   const [index,setIndex]=useState(0)

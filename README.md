@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="resources/icon.png" alt="Studyline open book icon" width="128" />
+<img src="resources/icon.png" alt="Studyline S on an orange tile" width="128" />
 
 # Studyline
 

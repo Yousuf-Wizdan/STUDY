@@ -1,5 +1,13 @@
 # Studyline implementation status
 
+## Study S branding · December 2026
+
+- Selected **B · Study S** from four designs. Applied the [Study S icon](docs/DESIGN_SYSTEM.md#app-icon--study-s) to the desktop, Mini Timer, Focus Mode window, Windows tray and taskbar, companion extension and README.
+- Replaced the obsolete PowerShell artwork generator with `npm run icons`. A regression test compares the PNG and all ten 16–256 px ICO frames with the SVG.
+- Passed TypeScript, lint, 117 unit tests, the production build, the disposable Electron desktop and companion workflows, and Chromium intervention checks. Inspected the desktop, Mini Timer, popup and intervention screenshots.
+- Verified all ten icon frames byte-for-byte in the Windows x64 app, setup, uninstaller and portable executables, plus the external taskbar ICO. Local Wine failed to start during `npm run package:win`. Completed packaging from the unpacked app using Electron Builder’s `UninstallerReader` and store compression for this check. The repository packaging settings are unchanged.
+- **Pending** — verify the installed tray, taskbar and existing pinned shortcuts in Windows Explorer. This Linux host cannot run the native Windows shell check.
+
 ## Minimal desktop exploration · Phase 1 · December 2026
 
 - Built [three interactive directions and a comparison gallery](docs/prototypes/phase-1/Studyline.html) entirely under `docs/prototypes/phase-1/`. The standalone HTML embeds fonts, icons, existing companion artwork, styles and sample data. No production or database changes.
@@ -177,9 +185,9 @@
 - Independent Linux checks passed for project check, lint, 29 tests, build, feature-specific TypeScript and ESLint, and the disposable Electron desktop workflow. Offline Chromium passed all five reasons, session and failure states, keyboard and reduced motion, high DPI, 100 remounts and a real two-tab playback preservation check. Inspected 1920×1080, 1366×768, 1024×768, 800×600 and 390×844 screenshots.
 - Pending integration with the MV3 bootstrap, live desktop state and focus action, blocking and approval policies, and unlock controller. Browser APIs and controller events used harness adapters. Windows foreground enforcement, installed Chrome and Edge, and actual desktop window focus remain unverified.
 
-## Windows taskbar icon
+## Windows taskbar icon · initial integration
 
-- Replaced the previous equivalent PNG-path edit with an explicit Windows taskbar AppUserModelID and ICO path through `BrowserWindow.setAppDetails`. Windows windows use the existing multi-resolution ICO. The tray and other platforms retain the PNG.
+- Set the Windows taskbar AppUserModelID and ICO path through `BrowserWindow.setAppDetails`. The original integration used a PNG for the tray until the Study S update.
 - Desktop builds copy the ICO. Packaged builds include a separate `resources/icon.ico` so Windows can read it outside `app.asar`.
 - Added `node tests/taskbar-icon.mjs`, a Windows native property-store check using a disposable profile. Set `STUDYLINE_E2E_EXE` to test an unpacked executable after `npx electron-builder --win --x64 --dir`.
 - Regression evidence: the previous committed main process failed with `Unexpected taskbar AppUserModelID:`. The corrected source and packaged executable both reported `PASS Windows taskbar AppUserModelID and readable ICO`.
