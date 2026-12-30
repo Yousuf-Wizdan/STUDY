@@ -29,9 +29,9 @@ async function unpack() {
   await writeFile(file('stop.html'), '<title>Studyline</title><h1>Blocked during study</h1>')
   await writeFile(file('settings.html'), `<!doctype html><meta charset="utf-8">
     <link rel="stylesheet" href="settings.css">
-    <style>@font-face{font-family:Nunito;src:url(nunito.woff2)}body{max-width:480px;margin:20px auto;background:#111210}</style>
+    <style>@font-face{font-family:Manrope;src:url(manrope.woff2)}body{max-width:480px;margin:20px auto;background:#fdfdfc}</style>
     <body><script src="settings.js"></script></body>`)
-  await copyFile('docs/designs/assets/nunito.woff2', file('nunito.woff2'))
+  await copyFile('docs/designs/assets/manrope.woff2', file('manrope.woff2'))
   await build({ entryPoints: [source + 'worker.js'], bundle: true, outdir: extension })
   await build({ stdin: { contents: `
     import { show } from './tests/settings'

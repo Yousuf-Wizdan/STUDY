@@ -1,70 +1,60 @@
-@font-face {
-  font-family: StudylineNunito;
-  src: url('../../src/renderer/art/nunito.woff2') format('woff2');
-  font-weight: 200 1000;
-  font-display: swap;
+@font-face{
+  font-family:Manrope;
+  src:url('../../docs/designs/assets/manrope.woff2') format('woff2');
+  font-weight:200 800;
 }
-body:has(.sl-guard) { margin: 0; background: #111315 }
+body:has(.sl-guard){margin:0}
+.sl-guard,.sl-guard *{box-sizing:border-box}
+.sl-guard{
+  color-scheme:light dark;
+  --paper:light-dark(#fdfdfc,#111214);
+  --ink:light-dark(#191a1b,#f5f5f4);
+  --sub:light-dark(#646669,#adafb5);
+  --rule:light-dark(#e1e1de,#35363a);
+  --signal:light-dark(#ae481a,#ffa578);
+  background:var(--paper);
+  color:var(--ink);
+  font:500 16px/1.45 Manrope,'Segoe UI',sans-serif;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:76px 24px 40px;
+  overflow-wrap:anywhere;
+  position:relative;
+}
 .sl-guard {
-  color-scheme: dark;
-  --accent: #ee4148;
-  --on-accent: #191a1c;
-  --ink: #f5f5f3;
-  --sub: #adb2b5;
-  background: #111315;
-  color: var(--ink);
-  font: 600 16px/1.45 StudylineNunito, 'Segoe UI', sans-serif;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 62px 20px 44px;
-  text-align: center;
-  overflow-wrap: anywhere;
-  position: relative;
+  & [hidden], & :is(.subject,h2):empty { display:none }
+  & svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  & .brand {position:absolute;left:clamp(24px,4vw,56px);top:24px;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;letter-spacing:-.04em}
+  & section {width:min(100%,660px);min-width:0}
+  & h1,& h2,& p{margin:0;text-wrap:balance}
+  & h1{font-size:clamp(32px,4.6vw,54px);font-weight:600;letter-spacing:-.055em;line-height:1.14}
+  & p{color:var(--sub);margin-top:12px}
+  & .work{margin-block:clamp(24px,5vh,46px);border-top:1px solid var(--rule);padding-top:26px}
+  & .subject{color:var(--sub);font-weight:600;font-size:14px}
+  & .subject:not(:empty)::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#e86b32;margin-right:10px;vertical-align:2px}
+  & h2{margin-top:6px;font-size:clamp(22px,3.4vw,30px);font-weight:650;letter-spacing:-.04em;line-height:1.22}
+  & .timer{color:var(--sub);font-size:15px;margin-top:12px}
+  & strong{color:var(--ink);font-weight:650;font-size:21px;font-variant-numeric:tabular-nums}
+  & button,& textarea{font:inherit;color:inherit}
+  & button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;border:none;border-radius:8px;background:transparent;font-weight:600}
+  & button:hover{background:var(--rule)}
+  & :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+  & .primary{background:var(--ink);color:var(--paper);min-height:48px;padding:12px 24px;font-weight:700;gap:18px}
+  & .primary:hover{opacity:.86}
+  & .work[hidden]+.primary{margin-top:32px}
+  & .save,& .quiet{font-size:14px;color:var(--sub);margin-top:14px}
+  & .save{margin-left:-14px}
+  & .save svg{width:16px;height:16px}
+  & .status{color:var(--signal);font-size:14px;margin-top:8px}
+  & dialog{width:min(450px,94vw);border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink);padding:28px}
+  & dialog::backdrop{background:#10121466}
+  & dialog p{margin:12px 0 24px;font-variant-numeric:tabular-nums}
+  & dialog button{width:100%}
+  & textarea{background:var(--paper);border:1px solid var(--sub);border-radius:8px;width:100%;padding:10px;margin-bottom:20px;resize:vertical}
 }
-.sl-guard, .sl-guard * { box-sizing: border-box }
-.sl-guard {
-  & [hidden], & :is(.subject,h2):empty { display: none }
-  & svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
-  & .brand { position: absolute; left: clamp(20px,3vw,48px); top: 24px; display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 950; letter-spacing: -.6px }
-  & .brand svg { color: var(--accent); width: 25px; height: 25px }
-  & section { width: min(100%, 620px); min-width: 0; position: relative }
-  & img { border-radius:16px; width: min(65%, clamp(190px, 33vh, 328px)); display: block; margin: auto }
-  & h1, & h2, & p { margin: 0; text-wrap: balance }
-  & h1 { font-size: clamp(29px,4.6vw,42px); font-weight: 950; letter-spacing: -.035em; line-height: 1.14 }
-  & p { color: var(--sub); font-size: 17px; margin-top: 8px }
-  & .work { margin-block: clamp(24px,4vh,44px) }
-  & .subject { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--accent); letter-spacing: .14em; font-size: 13px; font-weight: 900; text-transform: uppercase }
-  & .subject::before, & .subject::after { content: ''; width: 48px; height: 1px; background: #45494c }
-  & h2 { margin-top: 6px; font-size: clamp(22px,3.4vw,28px); font-weight: 850; letter-spacing: -.02em; line-height: 1.22 }
-  & .timer { color: var(--sub); font-size: 15px; margin-top: 10px }
-  & strong { color: var(--ink); font-weight: 850; font-size: 21px; font-variant-numeric: tabular-nums; margin-right: 2px }
-  & button, & textarea { font: inherit; color: inherit }
-  & button { cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; margin: auto; padding: 10px 16px; border: none; border-radius: 14px; background: transparent; font-weight: 800 }
-  & button:hover { background: #292124 }
-  & :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
-  & .primary { background: var(--accent); color: var(--on-accent); width: min(100%,344px); min-height: 56px; border: 2px solid var(--accent); font-size: 18px; font-weight: 950; box-shadow: 0 3px #070809; gap: 14px }
-  & .primary:hover { background: #ff6268 }
-  & .primary:active { transform: translateY(2px); box-shadow: none }
-  & .work[hidden] + .primary { margin-top: 32px }
-  & .save { margin-top: 12px }
-  & .save svg { width: 17px; height: 17px }
-  & .quiet { color: var(--sub); font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #777968 }
-  & .status { color: #ffce72; font-size: 14px; margin-top: 6px }
-  & section > .status { position: absolute; width: 100% }
-  & dialog { width: min(420px,94vw); border: 2px solid #686165; border-radius: 20px; background: #1b1e20; color: var(--ink); padding: 28px }
-  & dialog::backdrop { background: #080906cc }
-  & dialog p { margin: 12px 0 24px }
-  & dialog .quiet { margin-top: 12px }
-  & textarea { background: #111315; border: 1px solid #898185; border-radius: 10px; width: 100%; padding: 10px; margin-bottom: 20px; resize: vertical }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sl-guard button { transition: background-color .15s, transform .12s }
-}
-@media (max-height: 680px) {
-  .sl-guard { padding-block: 44px 36px }
-  .sl-guard .brand { top: 12px }
-  .sl-guard img { width: 168px }
-  .sl-guard .work { margin-block: 18px }
-  .sl-guard h1 { font-size: 32px }
+@media(max-height:640px){
+ .sl-guard .brand{top:15px}
+ .sl-guard{padding-block:56px 18px}
+ .sl-guard .work{margin-block:18px;padding-top:18px}
 }

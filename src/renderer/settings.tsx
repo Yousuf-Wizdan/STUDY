@@ -8,10 +8,10 @@ import { settingsSchema } from '../shared/model'
 import { Heading, Panel, SubjectEditor, SubjectRows, Submit, num, str, val } from './ui'
 import { run, useUI } from './store'
 const tabs = { Appearance:Palette, Goals:Target, Timer, Desktop:Monitor, Distractions:Shield, Data:Database, Subjects:BookOpen }
-const sections = {subjects:'Subjects',tasks:'My checklist',week:'Last 7 days',exams:'Upcoming exams',history:'Recent sessions'}
+const sections = {tasks:'Upcoming tasks',exams:'Exam countdown'}
 const clockTime=(minutes:number)=>[Math.floor(minutes/60),minutes%60].map(n=>String(n).padStart(2,'0')).join(':')
 
-const accents={Mochi:'Brooklyn Noir',Teal:'Honey',Blue:'Coral',Violet:'Rose'} satisfies Record<Settings['accent'],string>
+const accents={Mochi:'Ink',Teal:'Honey',Blue:'Coral',Violet:'Rose'} satisfies Record<Settings['accent'],string>
 export function SettingsPage({state}:{state:Snapshot}){
   const s=state.settings
   const [edit,setEdit]=useState<Subject|null|undefined>()
@@ -46,8 +46,9 @@ export function SettingsPage({state}:{state:Snapshot}){
             {(Object.keys(accents) as Settings['accent'][]).map(name=><button key={name} className={s.accent===name?'selected':''} aria-pressed={s.accent===name} onClick={()=>setting({accent:name})}><i className={'accent-chip accent-'+name.toLowerCase()}/>{accents[name]}</button>)}
           </div>
         </Panel>
-        <Panel title="Timer theme" action={<small>Today and Study Timer</small>}>
-          <SceneChoices scene={s.scene??'volt'} onSelect={key=>setting({scene:key==='volt'?null:key})}/>
+        <Panel title="Study companion" action={<label className="check-label"><input type="checkbox" checked={!!s.illustrated} onChange={()=>setting({illustrated:!s.illustrated})}/>Show during study</label>}>
+          {s.illustrated&&
+          <SceneChoices scene={s.scene??'volt'} onSelect={key=>setting({scene:key==='volt'?null:key})}/>}
         </Panel>
         <Panel title="Show on Today">
           <div className="actions">{(Object.keys(sections) as (keyof typeof sections)[]).map(key=>

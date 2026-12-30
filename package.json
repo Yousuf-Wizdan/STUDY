@@ -29,7 +29,7 @@
     "files": [
       "dist/desktop/**/*",
       "dist/ui/**/*",
-      "docs/designs/assets/nunito-OFL.txt",
+      "docs/designs/assets/manrope-OFL.txt",
       "package.json",
       "!node_modules/**/*"
     ],

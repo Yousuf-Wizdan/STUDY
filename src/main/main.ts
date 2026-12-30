@@ -157,9 +157,9 @@ function createWindow(kind:'main'|'mini'){
   const floating=kind==='mini'
   const w=new BrowserWindow({
     ...(floating?{width:304,height:92,minWidth:280,minHeight:88,frame:false,skipTaskbar:true,alwaysOnTop:db.settings.top,opacity:db.settings.opacity}:{
-      width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#171815',symbolColor:'#fff7dd',height:39}
+      width:1450,height:950,minWidth:720,minHeight:550,titleBarStyle:'hidden',titleBarOverlay:{color:'#111214',symbolColor:'#fff7dd',height:39}
     }),
-    title:'Studyline',icon:process.platform==='win32'?taskbarIcon:icon,show:false,backgroundColor:'#111210',
+    title:'Studyline',icon:process.platform==='win32'?taskbarIcon:icon,show:false,backgroundColor:db.settings.theme==='Light'?'#fdfdfc':'#111214',
     webPreferences:{preload:join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}
   })
   if(process.platform==='win32')w.setAppDetails({appId:'app.studyline.desktop',appIconPath:taskbarIcon})
@@ -245,7 +245,7 @@ function applySettings(){
   mini?.setAlwaysOnTop(settings.top)
   mini?.setOpacity(settings.opacity)
   const light=settings.theme==='Light'||settings.theme==='System'&&!nativeTheme.shouldUseDarkColors
-  main?.setTitleBarOverlay({color:light?'#f6f7ed':settings.theme==='OLED'?'#000000':'#171815',symbolColor:light?'#202218':'#fafaf4',height:39})
+  main?.setTitleBarOverlay({color:light?'#fdfdfc':settings.theme==='OLED'?'#000000':'#111214',symbolColor:light?'#202218':'#fafaf4',height:39})
   if(app.isPackaged&&process.platform==='win32')app.setLoginItemSettings({openAtLogin:settings.startup})
 }
 async function handle(command:Command){

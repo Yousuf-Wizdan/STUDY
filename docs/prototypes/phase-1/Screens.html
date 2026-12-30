@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studyline · Screen archive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeefed;color:#242824;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:16px 3%;background:white}
+a{color:inherit}
+header a{text-decoration:none;font-weight:650;letter-spacing:-.03em;font-size:18px}
+select,button{font:inherit;color:inherit;border:none;border-radius:7px;padding:8px 13px;background:#eeefed;cursor:pointer}
+button[aria-pressed=true]{background:#1d201e;color:white}
+:focus-visible{outline:2px solid #ae461e;outline-offset:3px}
+main{margin:22px auto;width:94%}
+img{display:block;max-width:100%;max-height:calc(100vh - 168px);margin:auto;box-shadow:0 1px 10px #20251f12}
+footer{margin:14px auto;justify-content:center;color:#515551}
+footer span{min-width:min(22em,65vw);text-align:center}
+footer button{background:white}
+</style>
+<header><div><a href="Studyline.html">← Studyline</a> &nbsp; <a href="screenshots/gallery.png">Gallery PNG</a></div><nav aria-label="Direction"></nav><select aria-label="Screen"></select></header>
+<main>
+<a id="full" title="Open full resolution"><img alt=""></a>
+<footer><button id="previous" aria-label="Previous screen">←</button><span aria-live="polite"></span><button id="next" aria-label="Next screen">→</button></footer>
+</main>
+<script>
+const groups={
+  'Getting started':'first-launch custom-subject empty',
+  'Today':'today add-task quick-add task-options active paused break completion focus mini',
+  'Planner':'agenda board day week month notes copy',
+  'Progress':'overview analytics syllabus mock-tests',
+  'Utilities':'settings search cloud',
+  'Window sizes':'today-1366 active-1366 today-1280 active-1280 today-1024 active-1024 today-760 active-760 today-720 active-720 large-long large-active'
+}
+const sizes={1366:768,1280:800,1024:768,760:680,720:550}
+const $=q=>document.querySelector(q)
+const buttons=['Ultra Minimal','Minimal Noir','Minimal Companion'].map((title,i)=>{
+  const b=document.createElement('button')
+  b.textContent=title
+  b.onclick=()=>render(i)
+  $('nav').append(b)
+  return b
+})
+const selector=$('select')
+const label=name=>({'large-long':'Long names · Large text','large-active':'Long session title · Large text','mini':'Mini Timer','focus':'Focus Mode'}[name]||name[0].toUpperCase()+name.slice(1).replaceAll('-',' '))
+for(const [group,names] of Object.entries(groups)){
+  const section=document.createElement('optgroup')
+  section.label=group
+  for(const name of names.split(' '))section.append(new Option(label(name),name))
+  selector.append(section)
+}
+let direction=0
+function render(i=direction){
+  direction=i
+  const file=selector.value
+  const width=file.startsWith('large')?720:Number(file.split('-')[1])||1440
+  const path='screenshots/'+['ultra','noir','companion'][i]+'/'+(file==='quick-add'&&i!==2?'add-task':file)+'.png'
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+  $('img').alt=buttons[i].textContent+' · '+label(file)
+  $('#full').href=$('img').src=path
+  $('footer span').textContent=label(file).replace(/ \d+$/,'')+'   ·   '+width+' × '+(sizes[width]||900)
+}
+function step(delta){
+  selector.selectedIndex=(selector.selectedIndex+delta+selector.length)%selector.length
+  render()
+}
+selector.onchange=()=>render()
+$('#previous').onclick=()=>step(-1)
+$('#next').onclick=()=>step(1)
+onkeydown=e=>{
+  if(e.target===selector)return
+  if(['1','2','3'].includes(e.key))render(+e.key-1)
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1)
+}
+selector.value='today'
+render()
+</script></html>

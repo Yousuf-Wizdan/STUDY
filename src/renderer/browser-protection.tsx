@@ -44,9 +44,9 @@ function CleanLayout({ settings, change }: { settings: Preferences; change: Chan
 }
 
 const featurePanels: Record<string, SettingsPanel> = {
-  blocking: BlockedSites,
-  courses: Courses,
-  clean: CleanLayout
+  'Blocked sites': BlockedSites,
+  'Approved lectures and playlists': Courses,
+  'YouTube layout': CleanLayout
 }
 
 const labels = { off: 'Off', connected: 'Connected', disconnected: 'Waiting for a browser', unavailable: 'Local port unavailable' }
@@ -68,7 +68,6 @@ export function BrowserProtection({ browser: { settings, status } }: { browser: 
       <label className="check-label"><input type="checkbox" checked={settings.youtubeStudyMode} onChange={() => void change({ youtubeStudyMode: !settings.youtubeStudyMode })}/>YouTube Study Mode</label>
     </div>
     <p>Connect Chrome or Edge to block sites while you study. Access returns when you pause, take a break or finish. Your lists stay on this device.</p>
-    {Object.entries(featurePanels).map(([id, Feature]) => <Feature key={id} settings={settings} change={change}/>)}
     <details open={status === 'disconnected' || status === 'unavailable'}>
       <summary>Connect Chrome or Edge</summary>
       <ol>
@@ -80,6 +79,7 @@ export function BrowserProtection({ browser: { settings, status } }: { browser: 
         {key && <input style={{ flex: 1, minWidth: 0 }} aria-label="Pairing key" readOnly value={key} onFocus={e => e.target.select()}/>}</div>}
       <p className="muted">Keep Studyline running. If pairing fails, reload the extension and retry. Close other Studyline instances using port 49723. Turning protection off revokes all keys.</p>
     </details>
+    {Object.entries(featurePanels).map(([id, Feature]) => <details key={id}><summary>{id}</summary><Feature settings={settings} change={change}/></details>)}
     <p className="muted">If you use app limits, allow your browser for each study session. This allows all profiles in that browser.</p>
   </Panel>
 }

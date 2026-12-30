@@ -1,4 +1,3 @@
-import { checkTabs } from './tabs.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -8,6 +7,11 @@ import { chromium } from 'playwright'
 
 const out = resolve('artifacts/intervention')
 await mkdir(out, { recursive: true })
+await build({
+  entryPoints: ['extension/intervention/tests/tabs.mjs'], bundle: true,
+  outfile: out + '/tabs.mjs', platform: 'node', format: 'esm'
+})
+const { checkTabs } = await import(pathToFileURL(out + '/tabs.mjs').href)
 await build({
   entryPoints: ['extension/intervention/tests/fixture.ts'], bundle: true,
   outfile: out + '/fixture.js', loader: { '.svg': 'file', '.woff2': 'file' }
@@ -35,7 +39,7 @@ try {
     assert.ok(w <= page.viewportSize().width && h <= page.viewportSize().height, [w,h].join('x'))
   }
   await page.evaluate(() => document.fonts.ready)
-  assert.ok(await page.evaluate(() => document.images[0].naturalWidth && document.fonts.check('900 18px StudylineNunito')))
+  assert.ok(await page.evaluate(() => [...document.fonts].some(f=>f.family==="Manrope"&&f.status==="loaded")))
   for (const [width,height] of [[1920,1080],[1366,768],[1024,768],[800,600],[390,844]]) {
     await page.setViewportSize({width,height})
     await mount({ endsAt: Date.now() + 1938000 })
@@ -50,7 +54,7 @@ try {
     assert.ok((await page.locator('section p').innerText()).includes(copy))
   }
   await mount({subject: 'A'.repeat(150), task: '<img src=x onerror=alert()>'.repeat(12)})
-  assert.equal(await page.locator('img').count(), 1)
+  assert.equal(await page.locator('img').count(), 0)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await mount({subject:'', task:'', endsAt:null}, {}, {resource:'missing'})
   await visible('Open Studyline')

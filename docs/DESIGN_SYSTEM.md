@@ -1,8 +1,41 @@
 # Studyline design system
 
+## Phase 1 · Minimal desktop exploration · December 2026
+
+**Selected — Ultra Minimal.** The [offline gallery](prototypes/phase-1/Studyline.html) remains a comparison of three directions over one temporary study day; the [screen archive](prototypes/phase-1/Screens.html) preserves their captured states. Production desktop and extension surfaces now use the selected direction. Prototype state remains isolated from production data.
+
+### What stays on Today
+
+A student returning from lunch should be able to read the next task and start it without setting up a timer. Keep three groups visible at rest. The day line holds the date, optional exam countdown and daily goal. The current task holds one subject, estimate and start action. The queue holds at most three more tasks and quick entry. The hierarchy stays the same when the goal moves to a margin.
+
+The rough 70% target informed the grouping. The existing session strip, timer scene, goal, checklist, streak, plan comparison, subjects, weekly chart, exams and history become three visible groups. This counts areas of attention. It does not measure cognitive load or the percentage of pixels removed.
+
+| Direction | Composition and type | Interaction and trade-off |
+| --- | --- | --- |
+| [Ultra Minimal](prototypes/phase-1/Studyline.html#ultra) | An 830 px reading column, Manrope, paper white, ink actions and one orange status mark. Compact type for labels keeps task names and tabular time prominent. | Selecting a queue row promotes it in place. Enter starts from the canvas. The clock replaces the task headline. Scheduled times take one more step to see in Planner. |
+| [Minimal Noir](prototypes/phase-1/Studyline.html#noir) | A narrow rail with the red book mark, a near-black work area and a charcoal schedule. Space Grotesk pairs with JetBrains Mono. Red identifies the action, active state and elapsed progress. | Up and Down move between scheduled blocks. The timeline disappears during study. The clock and task share a horizontal line on wide displays and stack on smaller ones. The rail costs some horizontal space. |
+| [Minimal Companion](prototypes/phase-1/Studyline.html#companion) | A warm paper notebook with a sage current task, Fraunces headings, Nunito body and the goal in the margin. A cropped portrait sits on the task edge. | Add a 50-minute block inline or use the full editor. Choosing the portrait changes the study partner. Completing a task briefly shows the happy pose, with Undo available in text. The sidebar leaves less space for long titles. |
+
+**Selection — Ultra Minimal.** It gives the current task the strongest reading order, keeps Start visible across the window range and has the fewest persistent controls during long sessions. Compare Noir if seeing scheduled start times before choosing a task is important. Test the Companion feedback with students who already use the illustrations.
+
+### Production application
+
+Today owns the study timer and completion summary. Pausing or taking a break freezes credited study time; finishing records the interval, while task completion stays explicit. Planner opens on the chronological agenda, with Board, Day, Week and Month available on demand. Progress groups the overview, syllabus and mock tests. Search, Focus Mode, Mini Timer, settings and optional cloud controls remain accessible without permanent dashboard panels.
+
+The desktop applies Ultra Minimal typography and restrained surfaces while preserving saved appearance and accent preferences. The browser extension carries the same compact hierarchy into its popup, blocked-site settings, intervention, unlock and YouTube controls. Personal workflows continue to work offline; optional cloud features remain opt-in.
+
+### Where the other features go
+
+- **Today** changes from selection to timing to a brief summary. A pause or break freezes credited study time. Finish records the interval. Only Complete task checks the item. Continue later keeps the task selected. The timer stays reachable from other pages. Focus removes navigation and art. Mini keeps the same clock and controls.
+- **Planner** starts with an agenda and folded completed tasks. The view selector holds Board, Day, Week and Month. Day separates planned and actual work. The date controls own notes and schedule copying. The editor retains recurrence, deadlines, checklists, topic links, priority and reminders under More details.
+- **Progress** puts weekly time, syllabus coverage and the latest mock above one chart. Open details for intervals and subject totals. Syllabus and Mock tests have separate tabs. Topic completion is explicit. Session history, correction, filters, heatmaps and reports belong in detailed analytics.
+- **Settings and search** keep appearance, subjects, goals, presets, desktop shortcuts, distraction controls, local data and optional cloud tools reachable. Keep recovery visible when needed. Keep app limits opt-in per interval. Protect the existing offline path and make sharing explicit.
+
+The gallery uses a fixed example exam date. Closing or reloading discards all edits. The browser simulates desktop surfaces, timer transitions and representative forms. It does not run the native clock, change system settings, pair browsers, transfer files or connect to cloud services. See the [review guide](prototypes/phase-1/README.md) for shortcuts and verification.
+
 ## Focus Guard · integrated browser experience
 
-The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Brooklyn Noir charcoal, a centered Peter Parker illustration, the current subject and task, and one red return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
+The intervention stays a dedicated extension page, never an overlay on the lecture or PDF. Manrope, a compact Studyline wordmark, the current subject and task, a readable timer and one high-contrast return action keep the next step obvious. The blocked hostname appears in plain text; queries, fragments and private destinations never enter the page URL or logs. Save-for-later and unlock requests stay visually quieter than the return action.
 
 Show the real countdown for timed sessions and a stopwatch for untimed ones. Keep per-second changes silent and motion off. The unlock dialog keeps a safe return option focused, leaves any reason unsaved and separates a Deep Focus emergency exit from ordinary temporary access. Approved lectures are reused in existing tabs before a new tab is opened, so returning never replays a lecture. A missing or disconnected session falls back to opening Studyline.
 
@@ -10,7 +43,7 @@ Studyline helps GATE CSE students decide what to study next and see where their 
 
 ## Focus Guard feature 2 · Blocked sites
 
-Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use the Brooklyn Noir surface, Nunito, a red **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
+Keep [Blocked sites](../extension/blocking/tests/settings.png) separate from the allowed-site picker. Explain when access returns and that subdomains follow the parent domain. Show the configured count next to the heading. Use Manrope, a neutral surface, a restrained **Add** action and a visible keyboard focus ring. Let long domains and suggestions wrap.
 
 Give each domain a named **Remove** action and a thin divider. Offer removed defaults as suggestions. Keep **Restore defaults** available when the list is empty. Show validation beside the input. If saving fails, retain the saved list and offer **Retry**. Never display a blocked URL's query or fragment in the intervention.
 
@@ -26,17 +59,17 @@ Keep full screen separate from app limits. Offer **Set app limits** during runni
 
 Keep **Exit app limits** at full contrast even when the timer fades its controls. In full screen, place it opposite **Exit full screen**. Elsewhere, keep it in a dedicated footer next to the site picker. Include the same exit in the Windows tray and study window menu. Show startup and failure in words. Describe minimization, warnings and pauses by their actual effects.
 
-## Brooklyn Noir with Spider-Man companions
+## Ultra Minimal and companion compatibility
 
-The selected design uses a near-black and charcoal workspace, signal-red actions, Nunito and a red open-book mark. Keep character colors inside the illustrated banner. Preserve colors users explicitly assigned to subjects. Keep optional settings and cloud activity independent of offline study.
+The selected design uses Manrope, a paper-and-ink workspace, thin separators and one restrained orange signal. Keep companion art opt-in and secondary to the task. Preserve saved appearance, accent and subject-color choices. Keep optional settings and cloud activity independent of offline study.
 
-Use 20 px panel radii, thin outlines, soft shadows and thin checklist dividers. The main navigation uses folder tabs. Today, Study Timer and Planner stay visible. More contains secondary pages and the compact tab toggle. Keep Ctrl+K available from any main page.
+Prefer whitespace and separators over nested cards or shadows. The three primary destinations are Today, Planner and Progress. Keep Settings and search available from compact utilities; keep Focus Mode and Mini Timer reachable without permanent dashboard panels. Keep Ctrl+K available from any main page.
 
 ## Focus Guard feature 3 · YouTube Study Mode
 
 Keep YouTube's player, title, resource links, captions and keyboard controls. Center a single lecture column up to 1280 px wide when suggestions disappear. Keep YouTube's columns for course playlists, open transcripts, visible chat and companion ads. Leave theater and fullscreen sizing to YouTube.
 
-Place the Study Mode message inside the home feed. Use the page's light or dark background, Brooklyn Noir text colors and a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
+Place the Study Mode message inside the home feed. Use the page's light or dark background, Studyline's Manrope typography and ink-forward controls, with a visible keyboard focus ring. Show **Return to lecture** only when Studyline can reopen a lecture. On failure, announce the error and keep the button available for retry. Never cover the player with a prompt.
 
 ## Scene readability
 
@@ -63,28 +96,26 @@ Use the same [illustrations and theme names](../src/renderer/companions.tsx) in 
 - [Windows motion](https://learn.microsoft.com/en-us/windows/apps/design/motion/): keep reactions brief and triggered by input; respect reduced motion.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): target 4.5:1 for normal text, 3:1 for large text and essential nontext cues, visible keyboard focus, and at least 24×24 CSS px targets or sufficient spacing. Representative theme checks are part of release QA; this is not a certification claim.
 
-Show real daily progress and a single row of up to 12 stars. The daily target determines the time each star represents. Task completion is independent of finishing a session. The Board groups the selected date into To study, Up next and Done. Up next uses the first unfinished task unless the user selects one. Keep that choice per date in renderer memory. It does not change the scheduled time or a running session. While idle, Today, Study Timer and the session strip can start today’s next block if its subject is available.
+Show daily progress as a compact time-versus-goal line. Task completion is independent of finishing a session. The Board groups the selected date into To study, Up next and Done. Up next uses the first unfinished task unless the user selects one. Keep that choice per date in renderer memory. It does not change the scheduled time or a running session. Today starts the recommended task without requiring a plan.
 
 ## Theme tokens
 
-[Brooklyn Noir tokens](../src/renderer/patch.css) apply to every window. Dark opens by default. System follows Windows. OLED uses a black canvas and a darker surface. Keep stored accent keys compatible with existing backups. Display the existing Mochi key as Brooklyn Noir, Teal as Honey, Blue as Coral and Violet as Rose.
+[Ultra Minimal tokens](../src/renderer/ultra.css) set the paper, ink, divider and signal colors. Dark, Light, System and OLED appearance choices remain available. Existing accent keys remain compatible with saved settings and backups.
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Canvas | #111315 | #F6F4F4 |
-| Surface | #1B1E20 | #FFFEFE |
-| Ink | #F5F5F3 | #241D1E |
-| Secondary text | #ADB2B5 | #625558 |
-| Action | #EE4148 | #B51F2E |
-| On action | #191A1C | #FFFFFF |
-| Timer | #191B1D | #191B1D |
-| Daily goal | #2C1D20 | #F7E9EA |
+| Canvas | #111214 | #FDFDFC |
+| Surface | #191A1D | #FFFFFF |
+| Ink | #F5F5F4 | #191A1B |
+| Secondary text | #ADB2B5 | #646669 |
+| Divider | #35363A | #E1E1DE |
+| Signal | #FC9755 | #E86B32 |
 
 ## Type and layout
 
-Use bundled Nunito with Segoe UI fallback. Set the body at 15 px or 17 px for Large. Use medium weight and reserve heavy weight for headings, navigation, and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
+Use bundled Manrope with Segoe UI fallback. Set the body at 15 px or 17 px for Large. Use medium weight and reserve heavier weights for headings and primary actions. Use tabular numerals for clocks. Keep long names truncated in compact rows and readable in editors.
 
-Use a 64 px header with room for Windows caption buttons. Keep the session strip below it on secondary pages. Cap the content width at 1250 px. Stack the dashboard and timer columns at 930 px. At 760 px and below use named icon tabs and stack the board. Keep both lanes of the day grid accessible.
+Use a 68 px header with room for Windows caption buttons. Cap the content width at 1090 px and the Today reading column at 902 px. Keep the three destinations visible at normal window sizes and use compact named icons when the header collapses. At narrow sizes, stack content and preserve access to the primary study action.
 
 ## Shared controls and states
 
@@ -92,29 +123,29 @@ The session bar, subject rows, tray, and mini timer show the same session. Keep 
 
 | State | Display and action |
 | --- | --- |
-| First use | Offer **Add GATE subjects** and **Add subject**. Leave history empty. |
-| Idle | Show the next linked block or the last available subject and **Start**. Open the subject picker if none exists. |
-| Running | Show subject, task, elapsed time, **Pause**, **Switch**, and **Finish**. |
-| Paused | Freeze elapsed time. Show **Paused**, **Resume**, and **Finish**. Exclude the gap. |
+| First use | Offer GATE CSE setup or custom subjects without empty dashboard cards or zero-value metrics. |
+| Idle | Show the recommended task, subject, estimate and one prominent **Start studying** action; keep daily progress, up to three next tasks and quick add compact. |
+| Running | Make the timer, current subject and task primary. Keep **Pause** and **Finish** visible; collapse unrelated information. |
+| Paused or break | Freeze credited study time, label the state and offer the appropriate resume or finish action. |
+| Session complete | Show duration and the choice to complete the task or continue later. Suggest the next task without a forced form. |
 | Interrupted | Show the last confirmed time and uncertain interval after sleep, crash, or inactivity. Offer **Exclude gap**, **Keep gap**, and **Edit end**. Exclude unresolved time from totals. |
 | Save failed | Keep the edit visible. Show **Retry** beside the error. Never claim a successful save. |
 
-Each 48 px subject row has a play button, code, name, and daily total. Play on another row ends the previous interval and starts the new one at the same instant. Show a brief switch notice with **Undo** to restore the previous selection and correct attribution. Keep task completion separate from finishing a session.
+Keep task completion separate from finishing a session. Switching pages, opening Focus Mode or Mini Timer must not fork or reset the active session.
 
 ## Views in navigation order
 
-- **Today** leads with the date, studied time against the daily goal, and paired time rules. Put pinned subject rows beside the next block and task list. If the day is empty, offer **Plan a block**. Starting requires no plan.
-- **Timer** centers elapsed time above session controls. Show the linked task, subject picker, and today's intervals below. Open an interval to correct its bounds and preview the change in totals.
-- **Planner** opens on Board. Day places date controls over a shared time axis at 90 px per hour. Label hours and mark now. Drag or enter times to create outlined planned blocks. Snap plan edits to ten minutes. Draw solid actual intervals at exact times. Selecting a short interval opens its full details. **Start task** carries the subject and task into the timer. Preserve the plan when work runs late.
-- **Calendar** shows a month with daily totals and paired rules. Select a date to inspect its sessions and open that day in Planner. Distinguish future dates from recorded zeroes.
-- **Analytics** starts with date range and subject filters. Follow with planned and actual totals, daily bars, subject breakdown, and source intervals. Sum elapsed seconds before rounding. Split intervals at local day boundaries. Exclude breaks and duplicate time. Label manual corrections. Show an absent goal as **No goal**. Let actual time exceed the goal.
-- **Syllabus** groups topics by subject. Show completed counts, revision dates, and filters for unfinished or due topics. A topic opens its tasks, study history, and **Start**. Only explicit completion changes coverage.
+- **Today** leads with the date, optional exam countdown and daily progress, then the recommended task and a short queue. An empty day offers quick task creation. Starting never requires a plan.
+- **Planner** opens on the chronological agenda with completed tasks collapsed. Calendar is available through the view selector alongside Board, Day, Week and Month. Preserve notes, schedule copying and the full task editor.
+- **Progress** opens on an overview with at most three primary metrics and one chart. Syllabus and Mock Tests are separate sections. Put detailed analytics, intervals and subject totals behind an explicit action.
+- **Settings** groups appearance, companion selection, subjects, goals, shortcuts, distractions, local data and optional cloud tools. Keep backup and recovery clear without interrupting the offline path.
+- **Groups** and **Rankings** stay hidden until enabled. Show membership and sharing choices before joining. Rank consenting members within the selected group and period. Label the last update offline. Keep personal records independent of group availability.
 - **Groups** and **Rankings** stay hidden until enabled. Show membership and sharing choices before joining. Rank consenting members within the selected group and period. Label the last update offline. Keep personal records independent of group availability.
 - **Settings** opens from More. Group appearance, goals, subjects, shortcuts, idle recovery, tray behavior, privacy, and local backup controls. Use a left column for sections and move it above the content at 1100 px. Apply display and theme changes immediately. Show confirmation after a successful form save. Keep restore and deletion separate from exports.
 
 ## Focus and keyboard
 
-Full-screen focus shows the subject, task, and a clock sized between 80 and 180 px. Reveal controls on pointer movement or keyboard focus. Escape exits without pausing. The frameless 304 by 80 px mini timer has a drag grip, subject picker, elapsed time, pause or resume, and restore. Offer always-on-top. Restore within the current display bounds. Closing the mini timer leaves timing intact.
+Full-screen focus shows the subject, task and a large clock. Reveal controls on pointer movement or keyboard focus. Escape exits without pausing. The frameless Mini Timer has a drag grip, subject picker, elapsed time, pause or resume, and restore. Offer always-on-top. Restore within the current display bounds. Closing the Mini Timer leaves timing intact.
 
 The tray menu shows current status, recent subjects, pause or resume, restore, and quit. Explain active timing before quit. Offer configurable global Ctrl+Alt+Space for pause or resume and Ctrl+Alt+S for subject search. Report shortcut conflicts inline.
 
@@ -148,13 +179,13 @@ Rebuild with `node docs/prototypes/build.mjs`. Run `node docs/prototypes/inspect
 
 ## Focus Guard 1 · Browser companion
 
-Use the existing Brooklyn Noir colors, Nunito and local Peter Parker illustration in the 352 px popup. Keep connection status beside the brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
+Use Manrope and neutral light-or-dark surfaces in the 352 px popup. Keep connection status beside the compact brand. Present phase, subject, task and remaining time in one timer panel. Use tabular numerals and leave stopwatch time blank. Keep the desktop action below the status rows.
 
 Show connection and protection separately. Use **Timer only · no blocking** when enforcement modules are absent. Replace stale session details with pairing instructions on disconnect. Keep the private key hidden by default in **Settings → Distractions**. The connected browser exception in app limits requires a choice for each interval. Warn that Windows covers all profiles.
 
 ## Earlier desktop concepts · Mochi selected for 0.1.2
 
-Open the [interactive comparison](designs/Studyline.html) offline. Each concept shows the same sample study day. The gallery shares temporary state across designs and resets when reloaded. The installed app still uses the release design.
+Open the [interactive comparison](designs/Studyline.html) offline. Each concept shows the same sample study day. The gallery shares temporary state across designs and resets when reloaded. This gallery preserves earlier visual concepts; the current production direction is Ultra Minimal.
 
 | Concept | Primary interaction | Visual direction |
 | --- | --- | --- |
@@ -168,15 +199,15 @@ Rebuild with `node docs/designs/build.mjs`. Run `node docs/designs/inspect.mjs` 
 
 ## Focus Guard · Feature 4 · YouTube study resources
 
-Show the approval count beside the heading. Before study, explain that an empty list blocks every YouTube page. Keep the URL and optional course name above the list. A watch link with a playlist ID approves only the video. Show that scope while pasting. Use the Patch primary button for adding or saving. Keep Open, Rename and Remove beside each resource, with the type and ID readable beneath named entries. Explain how to load later lectures or approve one separately. Keep failed edits visible.
+Show the approval count beside the heading. Before study, explain that an empty list blocks every YouTube page. Keep the URL and optional course name above the list. A watch link with a playlist ID approves only the video. Show that scope while pasting. Use the ink-forward primary action for adding or saving. Keep Open, Rename and Remove beside each resource, with the type and ID readable beneath named entries. Explain how to load later lectures or approve one separately. Keep failed edits visible.
 
 ## Focus Guard · Feature 5 intentional unlock
 
-Embed one charcoal panel with the current protection level, a brief prompt and a red **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Nunito digits on the timer surface. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
+Use a neutral light-or-dark panel with the current protection level, a brief prompt and a high-contrast **Return to study** action above the secondary choices. Show only the hostname in the prompt. Use tabular Manrope digits. Keep per-second changes silent and motion off. Preserve cancellation through reason entry. Leave the reason blank and unsaved. Deep Focus separates **Emergency exit** from **End protection now** and describes the effect across tabs before confirmation.
 
 [Gentle](../extension/unlock/screens/gentle.png) · [Strict countdown](../extension/unlock/screens/strict.png) · [Reason entry](../extension/unlock/screens/reason.png) · [Deep Focus](../extension/unlock/screens/deep.png)
 ## Focus Guard · Feature 6 · Return to study
 
-On the dedicated browser page, center the Peter Parker illustration, a short explanation, the current task and one red return button on Brooklyn Noir charcoal. Use bundled Nunito, a small book wordmark and tabular time. Thin rules frame the subject. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
+On the dedicated browser page, show a compact Studyline wordmark, short explanation, current task and one high-contrast return button on a neutral light-or-dark surface. Use Manrope and tabular time. A thin rule separates the subject from the task. Keep saved links and access requests visually quieter than the return action. Show no previews of the blocked destination.
 
-Let long titles wrap. Reduce the illustration and gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.
+Let long titles wrap and reduce vertical gaps on short windows. Keep the button label specific to the known destination. In access dialogs, focus the safe return option or reason field and restore focus on Escape. Limit motion to brief button feedback and honor reduced motion. See the [desktop](../extension/intervention/tests/screenshots/1366.png) and [narrow](../extension/intervention/tests/screenshots/390.png) fixtures.

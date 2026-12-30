@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type DragEvent } from 'react'
-import { ChevronLeft, ChevronRight, Plus, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Play, ArrowUpRight, CircleDot, NotebookPen, Copy } from 'lucide-react'
 import { day } from '../shared/model'
 import { tasksOn } from '../shared/report'
 import type { Session, Snapshot, Task } from '../shared/model'
@@ -68,7 +68,7 @@ export function TaskEditor({state,value,date,minute,close}:{state:Snapshot;value
 export function Planner({state}:{state:Snapshot}){
   const date=useUI(s=>s.date)
   const setDate=useUI(s=>s.setDate)
-  const [view,setView]=useState('Board')
+  const [view,setView]=useState('Agenda')
   const [edit,setEdit]=useState<Task|null|undefined>()
   const [record,setRecord]=useState<Session|null>(null)
   const [minute,setMinute]=useState<number>()
@@ -104,11 +104,29 @@ export function Planner({state}:{state:Snapshot}){
   }
   const notes=data.notes.find(n=>n.id===date)
   const dates=Array.from({length:7},(_,i)=>datePlus(date,i))
-  const weekStart=datePlus(date,-((new Date(date+'T12:00:00Z').getUTCDay()+6)%7))
-  const weekDates=Array.from({length:7},(_,i)=>datePlus(weekStart,i))
-  return <><Heading title="Planner" detail={formDate(date)} actions={<button className="primary" onClick={()=>planBlock()}><Plus/> Plan a block</button>}/>
-    <div className="planner-weekstrip" aria-label="Choose a day">{weekDates.map(d=><button key={d} className={d===date?'selected':''} aria-pressed={d===date} onClick={()=>setDate(d)}><small>{new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})}</small><strong>{Number(d.slice(-2))}</strong><i>{tasksFor(state,d).length||''}</i></button>)}</div>
-    <div className="toolbar"><DateNav date={date} onDate={setDate} step={view==='Week'?7:1}/><div className="segmented">{['Board','Day','Week','Month'].map(name=><button key={name} aria-pressed={name===view} className={name===view?'active':''} onClick={()=>setView(name)}>{name}</button>)}</div><button onClick={()=>setNotesOpen(true)}>Daily notes</button><button onClick={()=>setTemplate(true)}>Copy schedule</button></div>
+  const row=(t:Task)=>{
+    const subject=data.subjects.find(s=>s.id===t.subjectId&&!s.archived)
+    return <div className="agenda-line" key={t.id}>
+      <time>{hm(t.start)}</time>
+      <input aria-label={(t.done?'Reopen ':'Complete ')+t.name} type="checkbox" checked={t.done} onChange={()=>void run({kind:'put',entry:{table:'tasks',value:{...t,done:!t.done}}})}/>
+      <button className="quiet task-name" onClick={()=>setEdit(t)}><strong>{t.name}</strong><small>{subject?.name??'No subject'} · {t.duration} min{t.deadline?' · Due '+t.deadline:''}</small></button>
+      {!t.done&&<button className="quiet icon" title={t===next?'Up next':'Study next'} aria-label={'Study next: '+t.name} aria-pressed={t===next} onClick={()=>useUI.setState(s=>({nextByDate:{...s.nextByDate,[date]:t.id}}))}>{t===next?<CircleDot/>:<ArrowUpRight/>}</button>}
+      {!t.done&&subject&&state.active?.taskId!==t.id&&<button className="quiet icon" aria-label={'Start '+t.name} onClick={()=>void begin(subject,t)}><Play/></button>}
+    </div>
+  }
+  const done=tasks.filter(t=>t.done)
+  return <><Heading title="Planner" actions={<button className="primary" onClick={()=>planBlock()}><Plus/> Add task</button>}/>
+    <div className="toolbar agenda-toolbar">
+      {view!=='Month'&&<DateNav date={date} onDate={setDate} step={view==='Week'?7:1}/>}
+      <button className="icon quiet" aria-label="Daily notes" title="Daily notes" onClick={()=>setNotesOpen(true)}><NotebookPen/></button>
+      <button className="icon quiet" aria-label="Copy schedule" title="Copy schedule" onClick={()=>setTemplate(true)}><Copy/></button>
+      <select aria-label="Planner view" value={view} onChange={e=>setView(e.target.value)}>{['Agenda','Board','Day','Week','Month'].map(n=><option key={n}>{n}</option>)}</select>
+    </div>
+    {view==='Agenda'&&<section className="agenda" aria-label={formDate(date)}>
+      {tasks.filter(t=>!t.done).map(row)}
+      {!tasks.length&&<Empty>No tasks planned for {formDate(date)}.</Empty>}
+      {done.length>0&&<details key={date}><summary>Completed · {done.length}</summary>{done.map(row)}</details>}
+    </section>}
     {view==='Board'&&<>
       <div className="task-board">{columns.map(column=><section key={column.name}>
         <h2>{column.name} · {column.items.length}</h2>
@@ -153,7 +171,7 @@ export function Planner({state}:{state:Snapshot}){
       }):<Empty>Choose a time on the grid to schedule your first block.</Empty>}{notes?.text&&<p className="daily-note">{notes.text}</p>}</Panel>
     </div>}
     {view==='Week'&&<div className="week-planner">{dates.map(d=><Panel key={d} title={formDate(d)} action={<button className="icon" aria-label={'Open '+d} onClick={()=>{setDate(d);setView('Day')}}><ChevronRight/></button>}>{tasksFor(state,d).map(t=><button className="row-button" key={t.id} onClick={()=>setEdit(t)}><span>{t.name}</span><small>{hm(t.start)}</small></button>)}{!tasksFor(state,d).length&&<Empty>No blocks planned</Empty>}</Panel>)}</div>}
-    {view==='Month'&&<CalendarGrid state={state} date={date} select={d=>{setDate(d);setView('Day')}}/>}
+    {view==='Month'&&<CalendarPage state={state} openDay={()=>setView('Day')}/>}
     {edit!==undefined&&<TaskEditor state={state} value={edit} date={date} minute={minute} close={()=>setEdit(undefined)}/>}
     {record&&<SessionEditor state={state} value={record} date={date} close={()=>setRecord(null)}/>}
     {notesOpen&&<Modal title="Daily notes" onClose={()=>setNotesOpen(false)}><form onSubmit={async e=>{const f=val(e);if(await run({kind:'put',entry:{table:'notes',value:{id:date,text:str(f,'notes')}}}))setNotesOpen(false)}}><label>{formDate(date)}<textarea name="notes" defaultValue={notes?.text}/></label><footer className="actions"><Submit/></footer></form></Modal>}
@@ -182,10 +200,9 @@ export function CalendarGrid({state,date,select}:{state:Snapshot;date:string;sel
     return <button key={d} onClick={()=>select(d)} className={'calendar-day '+(d===date?'active ':'')+(d.startsWith(month)?'':'out-month')}><strong>{Number(d.slice(-2))}</strong><small>{study?duration(study):d<=today?'0m':''}</small><Pair planned={plan} actual={study} max={state.settings.daily*60000}/>{exams.map(e=><span key={e.id} className="exam-chip">{e.name}</span>)}{deadlines.map(t=><span key={t.id} className="exam-chip">{t.name}</span>)}</button>
   })}</div>
 }
-export function CalendarPage({state}:{state:Snapshot}){
+function CalendarPage({state,openDay}:{state:Snapshot;openDay:()=>void}){
   const date=useUI(s=>s.date)
   const setDate=useUI(s=>s.setDate)
-  const route=useUI(s=>s.route)
   const [edit,setEdit]=useState<Session|null>(null)
   const month=new Date(date.slice(0,7)+'-01T12:00:00Z')
   const advance=(value:number)=>{const next=new Date(month);next.setUTCMonth(next.getUTCMonth()+value);setDate(next.toISOString().slice(0,10))}
@@ -193,7 +210,7 @@ export function CalendarPage({state}:{state:Snapshot}){
   return <><Heading title="Calendar" detail={month.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})} actions={<><button onClick={()=>void run({kind:'file',action:'ics-import'})}>Import ICS</button><button onClick={()=>void run({kind:'file',action:'ics-export'})}>Export ICS</button></>}/>
   <div className="toolbar"><button className="icon" aria-label="Previous month" onClick={()=>advance(-1)}><ChevronLeft/></button><button className="icon" aria-label="Next month" onClick={()=>advance(1)}><ChevronRight/></button><button onClick={()=>setDate(studyDay(Date.now(),state.settings))}>Today</button></div>
   <CalendarGrid state={state} date={date} select={setDate}/>
-  <Panel title={formDate(date)} action={<button onClick={()=>route('Planner')}>Open in planner</button>}><SessionRows state={state} sessions={logs} onEdit={setEdit}/></Panel>
+  <Panel title={formDate(date)} action={<button onClick={openDay}>Open day</button>}><SessionRows state={state} sessions={logs} onEdit={setEdit}/></Panel>
   {edit&&<SessionEditor state={state} value={edit} date={date} close={()=>setEdit(null)}/>}</>
 }
 
