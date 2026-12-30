@@ -1,9 +1,8 @@
 import { create } from 'zustand'
 import type { Command, Desktop, Snapshot, Start, Subject, Task } from '../shared/model'
-import { tasksOn } from '../shared/report'
 import { studyDay } from '../shared/time'
 declare global {interface Window{studyline:Desktop}}
-export const pages=['Today','Study Timer','Planner','Calendar','Analytics','Syllabus','Study Groups','Leaderboard','Focus Mode','Settings'] as const
+export const pages=['Today','Planner','Progress','Analytics','Syllabus','Mock tests','Study Groups','Leaderboard','Focus Mode','Settings'] as const
 export type Page=typeof pages[number]
 interface UI {
   state:Snapshot|null
@@ -13,8 +12,9 @@ interface UI {
   error:string
   palette:boolean
   clockMs:number
-  newExam:boolean
-  openExam:(value:boolean)=>void
+  completedId?:string
+  rest?:{id:string;since:number}
+  examId?:string
   route:(page:Page)=>void
   setDate:(date:string)=>void
   setPalette:(value:boolean)=>void
@@ -22,9 +22,17 @@ interface UI {
   accept:(state:Snapshot)=>void
 }
 export const useUI=create<UI>(set=>({
-  state:null,nextByDate:{},page:'Today',date:'',error:'',palette:false,clockMs:0,newExam:false,openExam:newExam=>set({newExam}),
-  route:page=>set({page}),setDate:date=>set({date}),setPalette:palette=>set({palette}),setError:error=>set({error}),
-  accept:state=>set(previous=>({state,date:previous.date||studyDay(Date.now(),state.settings)}))
+  state:null,nextByDate:{},page:'Today',date:'',error:'',palette:false,clockMs:0,
+  route:page=>set(s=>({page,completedId:s.page==='Today'&&page!=='Today'?undefined:s.completedId})),setDate:date=>set({date}),setPalette:palette=>set({palette}),setError:error=>set({error}),
+  accept:state=>set(previous=>{
+    const last=previous.state?.active
+    const finished=last?.kind==='study'&&!state.active&&state.data.sessions.some(s=>s.id===last.id)
+    return {
+      state,date:previous.date||studyDay(Date.now(),state.settings),
+      completedId:state.active?undefined:finished?last.id:previous.completedId,
+      rest:state.active?.status==='paused'&&state.active.id===previous.rest?.id?previous.rest:undefined
+    }
+  })
 }))
 export async function run(command:Command){
   try{
@@ -38,19 +46,11 @@ export async function run(command:Command){
   }
 }
 export function begin(subject:Subject,task:Task|null=null,extra:Partial<Start>={}){
-  return run({kind:'start',value:{subjectId:subject.id,taskId:task?.id??null,topicId:task?.topicId??null,category:'New syllabus',notes:'',...extra}})
+  return run({kind:'start',value:{subjectId:subject.id,taskId:task?.id??null,topicId:task?.topicId??null,category:'New syllabus',notes:'',...extra}}).then(ok=>{if(ok)useUI.getState().route('Today');return ok})
 }
 
 
 export function useUpNext(tasks:Task[],date:string){
   const selected=useUI(s=>s.nextByDate[date])
   return tasks.find(t=>!t.done&&t.id===selected)??tasks.find(t=>!t.done)
-}
-
-export function useNextBlock(state:Snapshot){
-  const date=studyDay(Date.now(),state.settings)
-  const task=useUpNext(state.active?[]:tasksOn(state.data.tasks,date),date)
-  if(!task)return null
-  const subject=state.data.subjects.find(s=>s.id===task.subjectId&&!s.archived)
-  return subject?{task,subject}:null
 }

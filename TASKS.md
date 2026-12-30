@@ -1,5 +1,21 @@
 # Studyline implementation status
 
+## Minimal desktop exploration · Phase 1 · December 2026
+
+- Built [three interactive directions and a comparison gallery](docs/prototypes/phase-1/Studyline.html) entirely under `docs/prototypes/phase-1/`. The standalone HTML embeds fonts, icons, existing companion artwork, styles and sample data. No production or database changes.
+- Combined Today and timing, folded Calendar into Planner and moved exam preparation into Progress. Added first launch, custom subjects, quick entry, task selection and completion, session review, break, Focus Mode, Mini Timer, appearance, search and sample switching. Recorded [design decisions](docs/DESIGN_SYSTEM.md#phase-1--minimal-desktop-exploration--december-2026).
+- Verified 156 screen checks per viewport at 1440 × 900, 1366 × 768, 1280 × 800, 1024 × 768, 760 × 680 and 720 × 550 in the T3 browser. All 936 passed on the loaded document with the local test server stopped. Tested long text, Large mode, empty days, primary action visibility, dialogs, task changes, timer transitions, all planner views, schedule copies, notes, scores and topic completion. Fixed the companion overlap, long-name Mini Timer button overflow and narrow Noir queue.
+- Exercised keyboard switching, search, Enter, Escape, focus return and a running session across directions. Checked representative text contrast. Captured [116 PNGs including the gallery](docs/prototypes/phase-1/Screens.html) at 2×. The [review guide](docs/prototypes/phase-1/README.md) describes scope and repeatable checks.
+- **Approved** — user selected Ultra Minimal for production. The prototype remained isolated from production code and data. Windows shell integration, assistive technology and long-session usability testing remain unverified.
+
+## Ultra Minimal desktop and browser extension
+
+- Applied the selected direction to the production desktop: Today owns the study timer and session summary, Planner opens on the agenda, and Progress groups overview, syllabus and mock tests. Preserved explicit task completion, Focus Mode, Mini Timer, search, settings and optional cloud access; personal workflows remain offline.
+- Refreshed the browser extension popup, blocked-site settings, intervention, unlock flow and YouTube controls with the same restrained Manrope typography, compact hierarchy and neutral surfaces. Existing protection policies and browser permissions remain unchanged.
+- Passed `npm run check`, `npm run lint`, all 116 unit tests and `npm run build`. The Electron desktop workflow passed, including timer transitions, restart recovery, persistence, restore and requested window-size checks. The companion integration passed pairing, popup controls, browser restart and crash recovery.
+- Chromium extension checks passed for blocking, intervention and real tab reuse; YouTube cleanup passed in Chrome, and the unlock-flow test passed its five-minute expiry case. Updated the intervention harness to bundle its TypeScript tab adapter so the documented Node command runs with the project toolchain.
+- **Pending** — native Windows verification and installed Edge checks; this worktree is running on Linux. No live cloud service was required or changed.
+
 ## Agent instructions cleanup
 
 - Simplified `AGENTS.md` into concise repository-specific guidance. Removed the instruction to delegate agent work.

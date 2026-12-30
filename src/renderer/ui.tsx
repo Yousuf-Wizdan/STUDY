@@ -49,10 +49,10 @@ export function Pair({planned,actual,max}:{planned:number;actual:number;max?:num
 }
 export function TimerActions({state,compact=false}:{state:Snapshot;compact?:boolean}){
   const route=useUI(s=>s.route)
-  if(state.active?.status==='interrupted')return <button onClick={()=>{route('Study Timer');if(compact)void run({kind:'window',action:'main'})}}><TimerReset/> Recovery</button>
+  if(state.active?.status==='interrupted')return <button onClick={()=>{route('Today');if(compact)void run({kind:'window',action:'main'})}}><TimerReset/> Recovery</button>
   const needsSubject=!state.active&&!state.data.subjects.some(s=>!s.archived)
   const startLabel=needsSubject?'Open study timer':'Start'
-  return <><button className="primary" aria-label={state.running?'Pause':state.active?'Resume':startLabel} onClick={()=>{if(needsSubject){route('Study Timer');if(compact)void run({kind:'window',action:'main'});return}void run({kind:'toggle'})}}>{state.running?<Pause/>:<Play/>}{!compact&&(state.running?'Pause':state.active?'Resume':startLabel)}</button>
+  return <><button className="primary" aria-label={state.running?'Pause':state.active?'Resume':startLabel} onClick={()=>{if(needsSubject){route('Today');if(compact)void run({kind:'window',action:'main'});return}void run({kind:'toggle'})}}>{state.running?<Pause/>:<Play/>}{!compact&&(state.running?'Pause':state.active?'Resume':startLabel)}</button>
   {state.active&&<button aria-label="Finish" onClick={()=>void run({kind:'finish'})}><Square/>{!compact&&'Finish'}</button>}</>
 }
 export function SubjectPicker({state,allowIdle=true}:{state:Snapshot;allowIdle?:boolean}){
@@ -115,7 +115,7 @@ export function SessionEditor({value,state,date,close}:{value:Session|null;state
   </form></Modal>
 }
 export function SessionRows({state,sessions,onEdit}:{state:Snapshot;sessions:Session[];onEdit:(session:Session)=>void}){
-  if(!sessions.length)return <Empty>No sessions to show. Finish a session or log one in Study Timer.</Empty>
+  if(!sessions.length)return <Empty>No sessions to show. Finish a session or log one from Today.</Empty>
   return <div>{sessions.map(s=><button className="row-button" key={s.id} onClick={()=>onEdit(s)}>
     <i className="dot" style={{background:state.data.subjects.find(x=>x.id===s.subjectId)?.color}}/>
     <span><strong>{s.kind==='break'?'Break':state.data.subjects.find(x=>x.id===s.subjectId)?.name??'Deleted subject'}</strong><small>{s.category} · {s.source==='manual'?'Manual':localTime(s.segments[0].start,state.settings.zone)}</small></span>

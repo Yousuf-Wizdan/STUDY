@@ -6,31 +6,30 @@ const home = `
     box-sizing: border-box;
     width: 100%;
     padding: clamp(40px, 9vh, 96px) 24px;
-    color: #241d1e;
+    color: #191a1b;
     text-align: center;
-    font: 500 16px/1.5 Nunito, "Segoe UI", sans-serif;
+    font: 500 16px/1.5 Manrope, "Segoe UI", sans-serif;
   }
   ytd-browse[page-subtype="home"]:not([hidden]) > #studyline-youtube-home {
     display: block;
   }
-  #studyline-youtube-home h1 { font: 750 clamp(26px, 4vw, 36px)/1.25 Nunito, "Segoe UI", sans-serif; }
+  #studyline-youtube-home h1 { font: 650 clamp(26px, 4vw, 36px)/1.25 Manrope, "Segoe UI", sans-serif; }
   #studyline-youtube-home p { margin: 8px 0 0; }
   #studyline-youtube-home button {
     font: inherit;
     font-weight: 700;
     margin-top: 24px;
     padding: 10px 20px;
-    border: 2px solid #241d1e;
-    border-radius: 20px;
-    box-shadow: 0 3px #241d1e;
-    background: #b51f2e;
+    border: 1px solid #191a1b;
+    border-radius: 8px;
+    background: #191a1b;
     color: white;
     cursor: pointer;
   }
-  #studyline-youtube-home button:focus-visible { outline: 2px solid #b51f2e; outline-offset: 4px; }
+  #studyline-youtube-home button:focus-visible { outline: 2px solid #b34e1d; outline-offset: 4px; }
   html[dark] #studyline-youtube-home { color: #f5f5f3; }
-  html[dark] #studyline-youtube-home button { background: #ee4148; color: #191a1c; border-color: #191a1c; }
-  html[dark] #studyline-youtube-home button:focus-visible { outline-color: #ee4148; }
+  html[dark] #studyline-youtube-home button { background: #f5f5f4; color: #191a1c; border-color: #191a1c; }
+  html[dark] #studyline-youtube-home button:focus-visible { outline-color: #ffa578; }
 `
 
 function layout(hideLiveChat: boolean) {

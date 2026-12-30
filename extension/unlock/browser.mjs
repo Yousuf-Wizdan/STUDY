@@ -10,11 +10,11 @@ const dir = await mkdtemp(join(tmpdir(), 'studyline-unlock-'))
 const bundle = await build({entryPoints:['extension/unlock/index.ts'], bundle:true,
   globalName:'unlock', write:false, platform:'browser'})
 const css = await readFile('extension/unlock/unlock.css', 'utf8')
-const font = await readFile('docs/designs/assets/nunito.woff2', 'base64')
+const font = await readFile('docs/designs/assets/manrope.woff2', 'base64')
 const file = join(dir, 'unlock.html')
 await writeFile(file, `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Nunito;src:url(data:font/woff2;base64,${font});font-weight:200 1000}
-body{display:grid;place-items:center;min-height:100vh;margin:0;background:#111210}
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,${font});font-weight:200 1000}
+body{display:grid;place-items:center;min-height:100vh;margin:0;background:#fdfdfc}
 main{width:min(460px,92vw)}${css}</style><main></main>
 <script>${bundle.outputFiles[0].text}</script><script>
 const state={sessionId:'math',phase:'study',active:true,endsAt:null,protection:location.search.slice(1)}

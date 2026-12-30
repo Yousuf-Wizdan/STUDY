@@ -4,7 +4,7 @@ This module has no registration side effects. The controller runs in the trusted
 
 ## Feature 1 wiring
 
-Bundle `index.ts` with the project's existing Zod dependency. Include `unlock.css` and the local Nunito face in the intervention page. Request storage and alarms permissions in the central manifest. Create one controller per worker so simultaneous tabs use the same write queue.
+Bundle `index.ts` with the project's existing Zod dependency. Include `unlock.css` and the local Manrope face in the intervention page. Request storage and alarms permissions in the central manifest. Create one controller per worker so simultaneous tabs use the same write queue.
 
 ```ts
 const alarm = 'studyline.unlock.expiry'

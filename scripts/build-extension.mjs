@@ -23,10 +23,11 @@ await build({
   minify: true,
   target: 'chrome130',
   format: 'iife',
-  loader: { '.woff2': 'dataurl', '.svg': 'dataurl' }
+  assetNames: '[name]',
+  loader: { '.woff2': 'file', '.svg': 'dataurl' }
 })
 for (const source of ['extension/manifest.json', 'extension/core/popup.html', 'extension/core/popup.css',
-  'extension/intervention/intervention.html', 'resources/icon.png', 'src/renderer/art/nunito.woff2',
-  'extension/core/peter.svg', 'docs/designs/assets/nunito-OFL.txt']) {
+  'extension/intervention/intervention.html', 'resources/icon.png',
+  'docs/designs/assets/manrope-OFL.txt']) {
   await copyFile(source, resolve(outdir, source.split('/').at(-1)))
 }
