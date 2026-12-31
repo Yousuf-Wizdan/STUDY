@@ -3,7 +3,7 @@
   "minimum_chrome_version": "130",
   "name": "Studyline Companion",
   "description": "Follow your local Studyline timer in Chrome or Edge.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvQySI4oBrRSv/3eDRDi1zYYMBMv0PVdYpSGAWmKivxQwGFELNKhwFs2SdU+RwEcx6LYZlnumWoIPnJekftJEvbsGg0TQUhIQQ61I314J8/BQ/OyUNVJnIVPm4Co3tKf4xE6zSXtCHiyp73mM8lnsnCY6I4Q439LdEcW+ts+on+dhEbZhiv7olGERxSPBlewXo7TK6Q38rfckY/rUQCwwisj/BptJNcbxnNo1GHEmLnGGzTdpYMRJSzcjl6rYhiufYAQrSHhRQyesBFLKXr1t81W0UKAN0FaIiIzhwkiGHJXNlEfkCENNb6stATJ6OW48vdyHoVbaczWffUHtiuaMwQIDAQAB",
   "permissions": ["alarms", "storage", "declarativeNetRequestWithHostAccess", "webRequest"],
   "host_permissions": ["http://*/*", "https://*/*"],
