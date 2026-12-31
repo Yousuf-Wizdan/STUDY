@@ -9,17 +9,18 @@ const folder=await mkdtemp(join(tmpdir(),'studyline-taskbar-'))
 const executable=process.env.STUDYLINE_E2E_EXE
 const env={...process.env}
 delete env.ELECTRON_RUN_AS_NODE
-const app=await electron.launch({executablePath:executable,args:[...(executable?[]:['.']),'--user-data-dir='+folder],env})
+const app=await electron.launch({executablePath:executable?resolve(executable):undefined,args:[...(executable?[]:['.']),'--user-data-dir='+folder],env})
 try{
   const page=await app.firstWindow()
   await page.getByRole('heading',{name:'Today',exact:true}).waitFor({timeout:20000})
   const details=await app.evaluate(({app,BrowserWindow})=>({
     handle:BrowserWindow.getAllWindows()[0].getNativeWindowHandle().readBigUInt64LE().toString(),
     packaged:app.isPackaged,
-    resources:process.resourcesPath
+    exe:process.execPath
   }))
-  const icon=details.packaged?join(details.resources,'icon.ico'):resolve('dist/desktop/icon.ico')
-  process.stdout.write(execFileSync('powershell.exe',['-NoProfile','-File',resolve('tests/taskbar-properties.ps1'),details.handle,icon],{encoding:'utf8'}))
+  const icon=details.packaged?details.exe:resolve('dist/desktop/icon.ico')
+  const launch=details.packaged?[details.exe]:[details.exe,resolve('.')]
+  process.stdout.write(execFileSync('powershell.exe',['-NoProfile','-File',resolve('tests/taskbar-properties.ps1'),details.handle,icon,...launch],{encoding:'utf8'}))
 }finally{
   const exited=new Promise(resolve=>app.process().once('exit',resolve))
   await app.evaluate(({app})=>app.exit(0))

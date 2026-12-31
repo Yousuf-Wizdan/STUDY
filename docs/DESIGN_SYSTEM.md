@@ -6,7 +6,9 @@
 
 The selected mark is an ink S (`#191A1D`) and a paper dot (`#FFFAF0`) on an orange tile (`#FF803C`). Keep the rounded corners transparent and the colors fixed across themes and accent preferences. The broad stroke and separate dot keep the letter legible at 16 px. Place the Studyline name beside the icon where space permits.
 
-Use [the SVG](../resources/icon.svg) as the source for the desktop and companion. After changing it, run `npm run icons` and commit both generated files. Windows uses the same multi-size ICO for the system tray, taskbar and packaged executables. The PNG supplies the other desktop platforms and extension icon.
+Use [the SVG](../resources/icon.svg) as the source for the desktop and companion. After changing it, run `npm run icons` and commit both generated files. Windows uses the same multi-size ICO for the system tray, taskbar and packaged executables. Keep the 16–128 px frames as 32-bit Windows bitmaps with transparency masks. Only the 256 px frame uses PNG compression. The standalone PNG supplies the other desktop platforms and extension icon.
+
+The running window uses the ICO. For taskbar groups and pins, use the icon embedded in the installed executable or the original portable launcher. The portable copy under the temporary extraction folder disappears when the app closes. Set these properties before showing the window.
 
 ## README screenshots
 
