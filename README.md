@@ -16,21 +16,21 @@ Plan your day and compare scheduled tasks with time studied. No account required
 
 ## Install on Windows
 
-Open the [latest release](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) and choose a file under **Assets**.
+Choose one Windows x64 build below. You can always find the [latest release](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) on GitHub.
 
 | Download | When to use it |
 | --- | --- |
-| `Studyline-Setup-*.exe` | Install Studyline with Start menu and desktop shortcuts. |
-| `Studyline-Portable-*.exe` | Run the app without installing it. Your records still live in your Windows profile. |
-| `Studyline-Extension-*.zip` | Add optional [browser protection](#focus-guard-for-chrome-and-edge) to either desktop build. |
+| [Installer 0.1.4](https://github.com/Yousuf-Wizdan/STUDY/releases/download/v0.1.4/Studyline-Setup-0.1.4.exe) | Install Studyline with Start menu and desktop shortcuts. |
+| [Portable 0.1.4](https://github.com/Yousuf-Wizdan/STUDY/releases/download/v0.1.4/Studyline-Portable-0.1.4.exe) | Run the app without installing it. Your records still live in your Windows profile. |
+| [Extension 1.0.1](https://github.com/Yousuf-Wizdan/STUDY/releases/download/v0.1.4/Studyline-Extension-1.0.1.zip) | Add optional [browser protection](#focus-guard-for-chrome-and-edge) to either desktop build. |
 
-Windows may warn about unsigned builds. To check your downloads, open PowerShell in the download folder and compare each hash with `SHA256SUMS.txt` from the same release.
+Windows may warn about unsigned builds. To check your downloads, open PowerShell in the download folder and compare each hash with [SHA256SUMS.txt](https://github.com/Yousuf-Wizdan/STUDY/releases/download/v0.1.4/SHA256SUMS.txt) from the same release.
 
 ```powershell
 Get-FileHash -Path .\Studyline-*.exe, .\Studyline-*.zip -Algorithm SHA256
 ```
 
-The screenshots show the current source build with sample data. In [v0.1.3](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3), the timer has its own **Study Timer** tab and Planner opens on **Board**.
+The screenshots show the Studyline 0.1.4 layout with sample data. In [v0.1.3](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3), the timer has its own **Study Timer** tab and Planner opens on **Board**.
 
 ## Your first study session
 

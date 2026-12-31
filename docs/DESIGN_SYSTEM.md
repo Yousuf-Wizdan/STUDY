@@ -14,6 +14,8 @@ Lead with [Today](screenshots/today.png) in the default light appearance. Follow
 
 Capture the production windows at 2× in disposable profiles. Keep the desktop controls visible, show the popup at its compact size, and keep pairing keys out of view. Link paired desktop thumbnails to their full-resolution PNGs in `docs/screenshots/` so readers can inspect small labels. Label differences between the source build and published releases.
 
+On GitHub Releases, put direct downloads above the Today screenshot. Link the image to the screenshot gallery and pin both to the matching documentation revision so older releases keep their original appearance.
+
 ## Phase 1 · Minimal desktop exploration · December 2026
 
 **Selected — Ultra Minimal.** The [offline gallery](prototypes/phase-1/Studyline.html) remains a comparison of three directions over one temporary study day; the [screen archive](prototypes/phase-1/Screens.html) preserves their captured states. Production desktop and extension surfaces now use the selected direction. Prototype state remains isolated from production data.

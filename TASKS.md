@@ -1,5 +1,11 @@
 # Studyline implementation status
 
+## GitHub release · Studyline 0.1.4
+
+- Published [Studyline 0.1.4](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.4) from `e9b8433` with the Windows x64 installer, portable build, companion 1.0.1, SHA-256 checksums and build details. Refreshed the [0.1.3 notes](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3) and kept the original files and tag.
+- Passed the production build, TypeScript, lint, 117 unit tests, the disposable Electron desktop and companion workflows, and Chromium Focus Guard integration. Verified matching Windows payloads, executable versions, icon resources, ZIP integrity and GitHub asset hashes.
+- Both Windows builds are unsigned. Native Windows installation, launch and shell integration still need a Windows machine.
+
 ## README and screenshot refresh · December 2026
 
 - Updated the [README](README.md) for Today, Planner, Progress, Focus Guard, Windows downloads, backups, shortcuts and development. Recorded the [screenshot conventions](docs/DESIGN_SYSTEM.md#readme-screenshots) and aligned the companion setup and permissions with the extension.
