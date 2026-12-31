@@ -8,6 +8,12 @@ The selected mark is an ink S (`#191A1D`) and a paper dot (`#FFFAF0`) on an oran
 
 Use [the SVG](../resources/icon.svg) as the source for the desktop and companion. After changing it, run `npm run icons` and commit both generated files. Windows uses the same multi-size ICO for the system tray, taskbar and packaged executables. The PNG supplies the other desktop platforms and extension icon.
 
+## README screenshots
+
+Lead with [Today](screenshots/today.png) in the default light appearance. Follow one sample Algorithms task from its place in the plan through the dark timer, Mini timer and paired browser. Use the same study history for the weekly overview and detailed report.
+
+Capture the production windows at 2× in disposable profiles. Keep the desktop controls visible, show the popup at its compact size, and keep pairing keys out of view. Link paired desktop thumbnails to their full-resolution PNGs in `docs/screenshots/` so readers can inspect small labels. Label differences between the source build and published releases.
+
 ## Phase 1 · Minimal desktop exploration · December 2026
 
 **Selected — Ultra Minimal.** The [offline gallery](prototypes/phase-1/Studyline.html) remains a comparison of three directions over one temporary study day; the [screen archive](prototypes/phase-1/Screens.html) preserves their captured states. Production desktop and extension surfaces now use the selected direction. Prototype state remains isolated from production data.

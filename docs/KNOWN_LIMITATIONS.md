@@ -1,9 +1,8 @@
 # Known limitations
 
 - Focus Guard is verified in a disposable Chromium build of the production extension. Branded Chrome and Edge store installs, managed profiles, incognito, live signed-in YouTube playback and physical window focus were not available on the Linux integration host. Course membership comes from loaded playlist rows, so remote edits require a fresh snapshot and virtualized rows can lose approval. Temporary grants end on worker eviction or browser restart.
-- Deep Focus emergency exit lifts protection for the current desktop session only after a deliberate desktop acknowledgement. It does not end the study timer, change app limits or write a permanent exception. The Electron workflow and native Windows focus suite require a Windows desktop with `powershell.exe` and an X display.
-
-- Strict distraction handling pauses study timing when it detects a flagged foreground application. Windows process blocking, website detection, a browser extension, and Google Calendar OAuth are outside this release.
+- Deep Focus emergency exit lifts protection for the current desktop session only after a deliberate desktop acknowledgement. It does not end the study timer, change app limits or write a permanent exception. The native app-limit checks require a Windows desktop with `powershell.exe`.
+- Strict distraction handling pauses study timing when it detects a flagged foreground application. App limits try to minimize unlisted windows. Elevated applications can resist minimization. Website rules apply only in [paired browser profiles](COMPANION.md). Calendar exchange uses ICS files without Google Calendar OAuth.
 - The planner can copy a previous day as a reusable schedule. It has no named template library. Weekly scheduling uses the task editor. Day view supports drag and resize.
 - ICS import supports common date-only, floating, and UTC events. It does not expand external recurrence rules or interpret custom VTIMEZONE definitions.
 - The GATE CSE template is an editable outline using [IIT Guwahati's 2026 CS syllabus](https://gate2026.iitg.ac.in/doc/GATE2026_Syllabus/CS_2026_Syllabus.pdf). Weak topics can be recorded in mock notes. The app does not infer them from question-level scores.

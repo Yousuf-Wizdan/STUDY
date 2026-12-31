@@ -1,168 +1,155 @@
 <div align="center">
 
-<img src="resources/icon.png" alt="Studyline S on an orange tile" width="128" />
+<img src="resources/icon.png" alt="" width="76" />
 
 # Studyline
 
-### Plan your study day, time sessions and track exam preparation offline on Windows.
+**An offline study planner and focus timer for Windows.**
 
-![Platform](https://img.shields.io/badge/Windows-x64-1b3058?style=flat-square&logo=windows&logoColor=white)
-![Version](https://img.shields.io/badge/Release-0.1.3-ffb27e?style=flat-square&labelColor=211e22)
-![Offline First](https://img.shields.io/badge/Offline--First-SQLite-286f65?style=flat-square)
-![Electron + React](https://img.shields.io/badge/Electron%20%2B%20React-TypeScript-718de3?style=flat-square)
+Plan your day and compare scheduled tasks with time studied. No account required.
 
-<br />
+[**Download for Windows x64**](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) · [Screenshots](#screenshots) · [Chrome and Edge](#focus-guard-for-chrome-and-edge) · [Build from source](#build-from-source)
 
-<img src="docs/screenshots/companions.png" alt="Today with Miles Morales and the study timer" width="900" />
+<a href="docs/screenshots/today.png"><img src="docs/screenshots/today.png" alt="Today shows a 50-minute Algorithms task, three tasks for later, and 2 hours 40 minutes toward a 5-hour goal." width="920" /></a>
 
 </div>
 
----
+## Install on Windows
 
-## Choose your study companion
+Open the [latest release](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) and choose a file under **Assets**.
 
-Open **Settings → Appearance** or choose the palette button on the timer. Pick Peter Parker, Miles Morales, Symbiote Spider-Man, Spider-Man 2099 or Ghost-Spider. The timer and Today share your selection. Each illustration has a ready, studying, paused, break and task completion state. All artwork stays on your device.
+| Download | When to use it |
+| --- | --- |
+| `Studyline-Setup-*.exe` | Install Studyline with Start menu and desktop shortcuts. |
+| `Studyline-Portable-*.exe` | Run the app without installing it. Your records still live in your Windows profile. |
+| `Studyline-Extension-*.zip` | Add optional [browser protection](#focus-guard-for-chrome-and-edge) to either desktop build. |
 
-![Display preferences and five timer themes](docs/screenshots/timer-themes.png)
+Windows may warn about unsigned builds. To check your downloads, open PowerShell in the download folder and compare each hash with `SHA256SUMS.txt` from the same release.
 
-[Compare five timer layout prototypes](docs/prototypes/Timer.html) offline. Use keys 1 to 5 to switch layouts. The preview uses sample time and leaves your preferences and history alone.
+```powershell
+Get-FileHash -Path .\Studyline-*.exe, .\Studyline-*.zip -Algorithm SHA256
+```
 
----
+The screenshots show the current source build with sample data. In [v0.1.3](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3), the timer has its own **Study Timer** tab and Planner opens on **Board**.
 
-## Built for Real Study Days
+## Your first study session
 
-Planner opens on **Board**. Select **Up next** to bring a block with a subject into Today and Study Timer. This choice lasts until you close Studyline and leaves the schedule intact. Select **Day** for the ten-minute grid or **Week** and **Month** for a longer view.
+1. On **Today**, choose **Custom subject** or **Set up GATE CSE**. The editable GATE outline includes 11 subjects and 44 topics.
+2. Choose **Add task**, give it a subject and a time, then save. To work without a schedule, start directly from a subject.
+3. Open **⋯** beside **Start studying** to choose **Stopwatch**, **Countdown**, or **Pomodoro**. The task estimate and timer length are independent.
+4. Select **Start studying**. Pauses and breaks stop the study clock. Select **Finish** to save your time. For a linked task, choose **Complete task** to check it off or **Continue later** to leave it open.
 
-![Studyline task board](docs/screenshots/board.png)
+Set your daily target, time zone, and the start of your study day in **Settings → Goals**. If you study past midnight, a later start keeps those hours with the previous day.
+
+## Screenshots
+
+Select a screenshot to see it at full resolution.
+
+### Plan the day
+
+Planner opens on [Agenda](docs/screenshots/agenda.png). Choose **Study next** to bring a task to Today without changing its scheduled time. Use **Day** to drag or resize blocks in ten-minute steps, or switch to **Week** or **Month** to plan ahead.
+
+| Board | Day |
+| --- | --- |
+| [![Board groups tasks into To study, Up next, and Done.](docs/screenshots/board.png)](docs/screenshots/board.png) | [![Day compares planned blocks with recorded study intervals and lists time logged per task.](docs/screenshots/planner.png)](docs/screenshots/planner.png) |
+
+### Stay with the task
+
+Open **Focus Mode** for a full-screen clock. Press **Esc** to return without pausing. Under **Settings → Appearance**, choose Light, Dark, OLED, or System and optionally turn on one of five illustrated study companions.
+
+| Today in dark mode | Focus Mode |
+| --- | --- |
+| [![A running Algorithms session with an optional illustration, break controls, and daily goal.](docs/screenshots/companions.png)](docs/screenshots/companions.png) | [![Full-screen countdown with the task, subject switcher, and daily progress.](docs/screenshots/focus.png)](docs/screenshots/focus.png) |
+
+For a lecture or PDF, press **Ctrl+Shift+T** to float the **Mini timer** above your notes. Expand it to switch subjects or adjust the always-on-top setting.
+
+<p align="center">
+  <a href="docs/screenshots/mini-timer.png"><img src="docs/screenshots/mini-timer.png" alt="Mini timer showing Shortest paths with pause and finish controls." width="304" /></a>
+</p>
+
+### Review the week
+
+**Progress** shows seven days of study time, syllabus coverage, and your latest mock score. Open [Syllabus](docs/screenshots/syllabus.png) to log revisions or filter for topics due for review. **Detailed analytics** compares planned and recorded time by date, subject, and category.
+
+| Progress | Detailed analytics |
+| --- | --- |
+| [![Weekly study time beside 64% syllabus coverage and a mock score of 72 out of 100.](docs/screenshots/progress.png)](docs/screenshots/progress.png) | [![Weekly report with filters and paired bars for planned and actual hours.](docs/screenshots/analytics.png)](docs/screenshots/analytics.png) |
+
+## Focus Guard for Chrome and Edge
+
+The optional extension follows the desktop timer. During study intervals it can block listed sites, limit YouTube to approved lectures and playlists, and hide recommendations and comments. Pausing, taking a break, or finishing releases protection.
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>📅 10-Minute Planned vs. Actual Planner</h3>
-      <p>
-        Sketch your day in 10-minute blocks on the left, then watch solid actual intervals fill in beside your plan as you study. Includes a 7-day strip, recurring tasks, checklists, deadlines, and paper-style daily notes.
-      </p>
-      <img src="docs/screenshots/planner.png" alt="Studyline 10-minute Planner view" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>📊 Honest Study Analytics</h3>
-      <p>
-        Filter by day, week, month, year, subject, or study category (Lectures, Problem solving, PYQ practice, Revision, Mock tests). Export full sessions to CSV or shareable reports.
-      </p>
-      <img src="docs/screenshots/analytics.png" alt="Studyline Analytics view" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎯 Full-Screen Focus Mode</h3>
-      <p>
-        One click (or <code>Ctrl+Shift+F</code>) hides the tabs, planner, and clutter—leaving just your subject, your task, your daily goal bar, and giant crisp digits. Press <code>Esc</code> to pop right back out without pausing.
-      </p>
-      <img src="docs/screenshots/focus.png" alt="Studyline full-screen Focus Mode" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>📌 Always-on-Top Mini Timer</h3>
-      <p>
-        Reading a PDF, watching a lecture, or solving problems in another window? Dock the compact 304×92 floating timer above your notes with pause, finish, and quick subject switching.
-      </p>
-      <br />
-      <div align="center">
-        <img src="docs/screenshots/mini-timer.png" alt="Studyline floating mini timer" width="340" />
-      </div>
-    </td>
+    <td width="34%"><a href="docs/screenshots/companion-study.png"><img src="docs/screenshots/companion-study.png" alt="Paired extension showing the active Algorithms session with Strict protection on." /></a></td>
+    <td width="66%"><a href="docs/screenshots/focus-guard.png"><img src="docs/screenshots/focus-guard.png" alt="A blocked site offers a return to the approved lecture, saving the link, or requesting temporary access." /></a></td>
   </tr>
 </table>
 
-### What else is tucked inside?
-- **⭐ Hourly Daily Goal Stars & Streaks** — Set your daily target (default 8h, up to 12 stars) and watch the progress bar and stars fill in real time, even before your first full star.
-- **🎓 GATE CSE Ready Out of the Box** — One-click **Choose GATE subjects** setup, topic syllabus tracking, revision history, and mock test score logs.
-- **🛡️ Crash & Sleep Recovery** — Windows went to sleep mid-session? Studyline detects uncertain gaps and lets you **Exclude gap**, **Keep gap**, or **Edit end** instead of corrupting your stats.
-- **Optional app limits**. Start studying, then choose **Set app limits** in Focus Mode or Settings → Distractions. List executable names such as `Notepad.exe`. Studyline tries to minimize other foreground windows. Windows system tools remain available and elevated apps may resist minimization.
-- **Allowed sites**. Add full HTTPS addresses and use **Open allowed site**. Studyline checks the host and port for pages and frames in its separate window. Each entry allows all paths on that origin. Other origins can still supply resources such as images. Leave regular browsers off the app list to avoid allowing every tab.
-- **Exit app limits** in Studyline, the study window menu or the tray keeps the timer running. Pausing, switching subjects, ending the interval or quitting also releases limits. Lists stay local. Each interval requires a fresh opt-in. The separate foreground monitor can log, warn or pause study time when limits are off.
-- **🎨 4 Themes × 4 Accents** — `Dark`, `Light`, `OLED`, and `System` paired with `Volt`, `Honey`, `Coral`, or `Rose` accents.
-- **💾 Your Data Stays Yours** — Local SQLite storage with automatic backups plus one-click SQLite, JSON, CSV, and ICS import/export.
+1. Extract the extension ZIP into a folder you can keep. Open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, choose **Load unpacked**, and select that folder.
+2. In Studyline, open **Settings → Distractions → Browser protection**. Enable protection, expand **Connect Chrome or Edge**, and choose **Show pairing key**.
+3. Paste the private key into the extension popup and select **Connect**. Hide the key in Studyline. Repeat for each browser profile you want to protect.
 
----
+The extension requests access to HTTP and HTTPS sites to apply your rules. Pairing runs locally. See the [companion guide](docs/COMPANION.md) for permissions, playlist setup, and connection help.
 
-## Focus Guard · Chrome & Edge
+**Windows app limits** work separately. During a session, choose **Set app limits** in Focus Mode to minimize unlisted apps. Allowing a browser permits all its tabs and profiles. **Exit app limits** leaves the timer running.
 
-Studyline's companion extension follows your desktop timer and protects a study session across paired browser profiles. It redirects listed distractions such as Kick and Twitch to a calm intervention with one-click return, restricts YouTube to approved lectures and course playlists, hides feed recommendations and comments, and adds a deliberate unlock delay before temporary access. Gentle, Strict and Deep Focus levels share one session state from Studyline.
+## Keyboard shortcuts
 
-![Return-to-study intervention](artifacts/screens/focus-guard-intervention.png)
-![Strict unlock countdown](artifacts/screens/focus-guard-strict.png)
-
-The extension is built locally into `dist/extension` and loaded unpacked. See [companion setup and privacy](docs/COMPANION.md) for Chrome and Edge installation, pairing and troubleshooting. Everything stays on the local machine: no account, API key, telemetry or cloud service is involved. Windows app limits and the isolated allowed-site window remain separate and unchanged.
-
----
-
-## Install on Windows
-
-Download the ready-to-run files from the [latest GitHub release](https://github.com/Yousuf-Wizdan/STUDY/releases/latest):
-
-| Option | Download | Best for |
-| --- | --- | --- |
-| **Installer** | [Studyline-Setup-0.1.3.exe](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Setup-0.1.3.exe) | Standard Windows install with Start Menu &amp; Desktop shortcuts |
-| **Portable** | [Studyline-Portable-0.1.3.exe](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Portable-0.1.3.exe) | Zero-install single `.exe` you can run from anywhere |
-| **Browser extension** | [Studyline-Extension-1.0.0.zip](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/Studyline-Extension-1.0.0.zip) | Companion that follows the local timer in Chrome/Edge |
-
-Both Windows builds store your study database under your Windows roaming `AppData` folder. Because the release is self-signed/unsigned, Windows SmartScreen may ask once — choose **More info → Run anyway**. Verify downloads against [SHA256SUMS.txt](https://github.com/Yousuf-Wizdan/STUDY/releases/latest/download/SHA256SUMS.txt). For the extension, extract the ZIP into a permanent folder, enable Developer mode in `chrome://extensions` / `edge://extensions`, choose **Load unpacked**, and select that folder.
-
----
-
-## Keyboard Kung-Fu
-
-| Shortcut | Move |
+| Shortcut | Action |
 | --- | --- |
-| `Ctrl+Shift+Space` | Start, pause, or resume your active timer globally |
-| `Ctrl+Shift+T` | Summon or dismiss the floating mini timer |
-| `Ctrl+Shift+Y` | Show or hide Studyline from anywhere |
-| `Ctrl+Shift+F` | Toggle full-screen Focus Mode |
-| `Ctrl+K` | Open the command palette to jump to any page, subject, or task |
-| `Esc` | Exit Focus Mode or close any dialog |
+| `Ctrl+Shift+Space` | Start, pause, or resume the timer |
+| `Ctrl+Shift+T` | Show or hide the Mini timer |
+| `Ctrl+Shift+Y` | Show or hide Studyline |
+| `Ctrl+Shift+F` | Toggle Focus Mode |
+| `Ctrl+K` | Search pages, subjects, and tasks in Studyline |
+| `Esc` | Close a dialog or leave Focus Mode |
 
-*(Global shortcuts can be customized anytime in **Settings → Shortcuts**.)*
+The first four shortcuts work globally. Change or disable them in **Settings → Desktop**.
 
----
+## Records and backups
 
-## Build & Hack Locally
+Both Windows builds save your SQLite database under `%APPDATA%\Studyline`. If sleep or a crash interrupts a session, review the gap before resuming or save only the confirmed time.
 
-Requires **Windows x64** and **Node.js 22.12+**.
+- Studyline keeps the last 14 daily JSON backups by default. Manage backups in **Settings → Data**. Export JSON or SQLite before restoring a backup, since restoring replaces local records and settings.
+- **Progress → Detailed analytics** exports all sessions or a filtered daily report as CSV.
+- **Planner → Month** imports and exports calendar events as ICS files.
+
+Study groups, leaderboards, and manual cloud backups use [optional Supabase setup](docs/CLOUD.md). Planning, timing, reports, and local backups work offline.
+
+## Build from source
+
+Use Windows x64 and Node.js 22.12 or later. From the repository root, run the following in PowerShell.
 
 ```powershell
-# 1. Install dependencies
 npm ci
-
-# 2. Build and launch the desktop app
 npm run dev
 ```
 
+This builds and launches the Electron app. For the browser companion, load `dist/extension` unpacked using the [pairing steps](#focus-guard-for-chrome-and-edge).
+
 <details>
-<summary><strong>All dev, test, and Windows packaging commands</strong></summary>
+<summary>Development, tests, and packaging</summary>
+
+| Command | Purpose |
+| --- | --- |
+| `npm run check` · `npm run lint` | Check TypeScript and run ESLint |
+| `npm test` | Run the unit tests |
+| `npm run build` | Build the React UI, Electron processes, and extension |
+| `npm run build:extension` | Rebuild just the extension |
+| `npm run test:e2e` | Exercise the desktop app with a disposable profile |
+| `npm run test:companion` | Test desktop pairing and timer updates in Chromium |
+| `npm run test:integration` | Test browser protection against local fixtures |
+| `npm run test:performance` | Measure startup and idle resource use |
+| `npm run package:win` | Write the installer and portable executable to `release/` |
+
+For browser tests, run `npx playwright install chromium` and leave local port `49723` free. Run the two suites separately. On Windows, point the integration test to the installed Chromium executable.
 
 ```powershell
-npm run check            # TypeScript typecheck (tsc --noEmit)
-npm run lint             # ESLint across src, tests, and scripts
-npm test                 # Vitest unit tests (19 tests)
-npm run test:e2e         # Build + Playwright Electron E2E suite (disposable profile)
-npm run test:performance # Startup & idle resource measurement
-npm run build            # Vite renderer + esbuild main/preload bundles
-npm run package:win      # Build NSIS installer + Portable .exe into release/
+$env:CHROMIUM = node -p "require('playwright').chromium.executablePath()"
+npm run test:integration
 ```
-
-The Electron E2E suite uses an isolated temporary profile so your real study history stays untouched, and saves fresh screenshots under `artifacts/screens/`. Point it at a packaged binary with `$env:STUDYLINE_E2E_EXE="release\win-unpacked\Studyline.exe"`.
 
 </details>
 
----
-
-## Optional Cloud & Docs
-
-Want shared study groups, live leaderboards, or optional cloud backup? Check [docs/CLOUD.md](docs/CLOUD.md) for Supabase setup — offline mode works completely without it.
-
-- [Pair the optional Chrome and Edge companion](docs/COMPANION.md) for offline session updates. The standalone build has no website blocking.
-- [Architecture](docs/ARCHITECTURE.md)
-- [Database Reference](docs/DATABASE.md)
-- [Design System](docs/DESIGN_SYSTEM.md)
-- [Implementation & QA Status](TASKS.md)
-- [Known Limitations](docs/KNOWN_LIMITATIONS.md)
+[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Implementation and QA](TASKS.md)

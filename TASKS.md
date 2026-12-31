@@ -1,5 +1,11 @@
 # Studyline implementation status
 
+## README and screenshot refresh · December 2026
+
+- Updated the [README](README.md) for Today, Planner, Progress, Focus Guard, Windows downloads, backups, shortcuts and development. Recorded the [screenshot conventions](docs/DESIGN_SYSTEM.md#readme-screenshots) and aligned the companion setup and permissions with the extension.
+- Captured 14 PNGs at 2× from a clean build of `7c153dc` using disposable Electron and Chromium profiles with sample GATE CSE records. Verified the study timer, Mini timer, Focus Mode, extension pairing, blocked-site return to a local lecture fixture, and saving a session with **Continue later**.
+- Passed `npm ci`, `npm run build`, and all 117 unit tests. The Chromium integration suite passed on retry after port 49723 became available. Checked the release assets, local links, images, and rendered README and companion guide at 1160 and 390 px. No documentation blockers. Native Windows installation and live YouTube playback were outside this check.
+
 ## Study S branding · December 2026
 
 - Selected **B · Study S** from four designs. Applied the [Study S icon](docs/DESIGN_SYSTEM.md#app-icon--study-s) to the desktop, Mini Timer, Focus Mode window, Windows tray and taskbar, companion extension and README.
