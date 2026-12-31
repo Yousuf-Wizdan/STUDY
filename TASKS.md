@@ -1,5 +1,10 @@
 # Studyline implementation status
 
+## Single README screenshot · Studyline 0.1.4
+
+- Replaced the gallery and separate logo in the [README](README.md) with one [Today capture](docs/screenshots/today.png) from a clean build of `7da8ca4`. The application code matches release `v0.1.4`. Used sample data in a disposable Electron profile on Linux.
+- Verified exactly one image, all 18 links, and desktop and mobile layouts at 1280 and 390 px. Checked the download URLs against the latest GitHub release. Build, TypeScript, lint, all 117 unit tests and the Electron workflow passed. No documentation blockers.
+
 ## GitHub release · Studyline 0.1.4
 
 - Published [Studyline 0.1.4](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.4) from `e9b8433` with the Windows x64 installer, portable build, companion 1.0.1, SHA-256 checksums and build details. Refreshed the [0.1.3 notes](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3) and kept the original files and tag.

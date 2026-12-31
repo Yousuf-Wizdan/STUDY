@@ -10,11 +10,9 @@ Use [the SVG](../resources/icon.svg) as the source for the desktop and companion
 
 ## README screenshots
 
-Lead with [Today](screenshots/today.png) in the default light appearance. Follow one sample Algorithms task from its place in the plan through the dark timer, Mini timer and paired browser. Use the same study history for the weekly overview and detailed report.
+Use a single [Today screenshot](screenshots/today.png) in the root README. Capture the latest desktop build at 2× in a disposable profile using the default light appearance. Show the next task, daily goal and queue together. Label the version and sample data in the caption. Keep the other feature descriptions in text.
 
-Capture the production windows at 2× in disposable profiles. Keep the desktop controls visible, show the popup at its compact size, and keep pairing keys out of view. Link paired desktop thumbnails to their full-resolution PNGs in `docs/screenshots/` so readers can inspect small labels. Label differences between the source build and published releases.
-
-On GitHub Releases, put direct downloads above the Today screenshot. Link the image to the screenshot gallery and pin both to the matching documentation revision so older releases keep their original appearance.
+For release notes, pin images to the matching documentation revision so older releases keep their original appearance.
 
 ## Phase 1 · Minimal desktop exploration · December 2026
 

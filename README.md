@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="resources/icon.png" alt="" width="76" />
-
 # Studyline
 
 **An offline study planner and focus timer for Windows.**
 
 Plan your day and compare scheduled tasks with time studied. No account required.
 
-[**Download for Windows x64**](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) · [Screenshots](#screenshots) · [Chrome and Edge](#focus-guard-for-chrome-and-edge) · [Build from source](#build-from-source)
+[**Download for Windows x64**](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) · [First session](#your-first-study-session) · [Chrome and Edge](#focus-guard-for-chrome-and-edge) · [Build from source](#build-from-source)
 
-<a href="docs/screenshots/today.png"><img src="docs/screenshots/today.png" alt="Today shows a 50-minute Algorithms task, three tasks for later, and 2 hours 40 minutes toward a 5-hour goal." width="920" /></a>
+![Studyline 0.1.4 on Today with a 50-minute dynamic programming task, three tasks for later, and 2 hours 15 minutes toward a 4-hour goal.](docs/screenshots/today.png)
+
+*Studyline 0.1.4 · Today with sample study data*
 
 </div>
 
@@ -30,8 +30,6 @@ Windows may warn about unsigned builds. To check your downloads, open PowerShell
 Get-FileHash -Path .\Studyline-*.exe, .\Studyline-*.zip -Algorithm SHA256
 ```
 
-The screenshots show the Studyline 0.1.4 layout with sample data. In [v0.1.3](https://github.com/Yousuf-Wizdan/STUDY/releases/tag/v0.1.3), the timer has its own **Study Timer** tab and Planner opens on **Board**.
-
 ## Your first study session
 
 1. On **Today**, choose **Custom subject** or **Set up GATE CSE**. The editable GATE outline includes 11 subjects and 44 topics.
@@ -41,50 +39,17 @@ The screenshots show the Studyline 0.1.4 layout with sample data. In [v0.1.3](ht
 
 Set your daily target, time zone, and the start of your study day in **Settings → Goals**. If you study past midnight, a later start keeps those hours with the previous day.
 
-## Screenshots
+## Planning, focus, and progress
 
-Select a screenshot to see it at full resolution.
+- **Planner** opens on **Agenda**. Choose **Study next** to bring a task to Today without changing its schedule. Use **Board** to see what’s next and what’s done, **Day** to adjust blocks in ten-minute steps, or **Week** and **Month** to plan ahead.
+- **Focus Mode** fills the screen with your timer. Press **Esc** to return without pausing. For lectures and PDFs, press **Ctrl+Shift+T** to float the **Mini timer** above your notes.
+- **Progress** shows seven days of study time, syllabus coverage, and your latest mock score. Open **Syllabus** to log revisions or find topics due for review. **Detailed analytics** compares planned and recorded time by date, subject, and category.
 
-### Plan the day
-
-Planner opens on [Agenda](docs/screenshots/agenda.png). Choose **Study next** to bring a task to Today without changing its scheduled time. Use **Day** to drag or resize blocks in ten-minute steps, or switch to **Week** or **Month** to plan ahead.
-
-| Board | Day |
-| --- | --- |
-| [![Board groups tasks into To study, Up next, and Done.](docs/screenshots/board.png)](docs/screenshots/board.png) | [![Day compares planned blocks with recorded study intervals and lists time logged per task.](docs/screenshots/planner.png)](docs/screenshots/planner.png) |
-
-### Stay with the task
-
-Open **Focus Mode** for a full-screen clock. Press **Esc** to return without pausing. Under **Settings → Appearance**, choose Light, Dark, OLED, or System and optionally turn on one of five illustrated study companions.
-
-| Today in dark mode | Focus Mode |
-| --- | --- |
-| [![A running Algorithms session with an optional illustration, break controls, and daily goal.](docs/screenshots/companions.png)](docs/screenshots/companions.png) | [![Full-screen countdown with the task, subject switcher, and daily progress.](docs/screenshots/focus.png)](docs/screenshots/focus.png) |
-
-For a lecture or PDF, press **Ctrl+Shift+T** to float the **Mini timer** above your notes. Expand it to switch subjects or adjust the always-on-top setting.
-
-<p align="center">
-  <a href="docs/screenshots/mini-timer.png"><img src="docs/screenshots/mini-timer.png" alt="Mini timer showing Shortest paths with pause and finish controls." width="304" /></a>
-</p>
-
-### Review the week
-
-**Progress** shows seven days of study time, syllabus coverage, and your latest mock score. Open [Syllabus](docs/screenshots/syllabus.png) to log revisions or filter for topics due for review. **Detailed analytics** compares planned and recorded time by date, subject, and category.
-
-| Progress | Detailed analytics |
-| --- | --- |
-| [![Weekly study time beside 64% syllabus coverage and a mock score of 72 out of 100.](docs/screenshots/progress.png)](docs/screenshots/progress.png) | [![Weekly report with filters and paired bars for planned and actual hours.](docs/screenshots/analytics.png)](docs/screenshots/analytics.png) |
+In **Settings → Appearance**, choose Light, Dark, OLED, or System and optionally turn on one of five illustrated study companions.
 
 ## Focus Guard for Chrome and Edge
 
 The optional extension follows the desktop timer. During study intervals it can block listed sites, limit YouTube to approved lectures and playlists, and hide recommendations and comments. Pausing, taking a break, or finishing releases protection.
-
-<table>
-  <tr>
-    <td width="34%"><a href="docs/screenshots/companion-study.png"><img src="docs/screenshots/companion-study.png" alt="Paired extension showing the active Algorithms session with Strict protection on." /></a></td>
-    <td width="66%"><a href="docs/screenshots/focus-guard.png"><img src="docs/screenshots/focus-guard.png" alt="A blocked site offers a return to the approved lecture, saving the link, or requesting temporary access." /></a></td>
-  </tr>
-</table>
 
 1. Extract the extension ZIP into a folder you can keep. Open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, choose **Load unpacked**, and select that folder.
 2. In Studyline, open **Settings → Distractions → Browser protection**. Enable protection, expand **Connect Chrome or Edge**, and choose **Show pairing key**.
