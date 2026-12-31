@@ -1,4 +1,5 @@
-import { BrowserWindow, Menu, session } from 'electron'
+import { type BrowserWindow, Menu, session } from 'electron'
+import { createStudyWindow } from './branding'
 import { randomUUID } from 'node:crypto'
 import type { FocusLists } from '../shared/model'
 
@@ -40,7 +41,7 @@ export class FocusSession {
     if(!address||!this.ready)throw new Error('Choose an allowed site during focus.')
     if(!this.window){
       this.browser??=this.createBrowser()
-      const w=new BrowserWindow({width:1040,height:780,title:'Studyline',webPreferences:{
+      const w=createStudyWindow({width:1040,height:780,title:'Studyline',webPreferences:{
         session:this.browser,disableDialogs:true,sandbox:true,contextIsolation:true,nodeIntegration:false,devTools:false,webSecurity:true
       }})
       this.window=w

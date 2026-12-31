@@ -1,5 +1,13 @@
 # Studyline design system
 
+## App icon · Study S
+
+<img src="../resources/icon.svg" alt="Study S" width="64" height="64">
+
+The selected mark is an ink S (`#191A1D`) and a paper dot (`#FFFAF0`) on an orange tile (`#FF803C`). Keep the rounded corners transparent and the colors fixed across themes and accent preferences. The broad stroke and separate dot keep the letter legible at 16 px. Place the Studyline name beside the icon where space permits.
+
+Use [the SVG](../resources/icon.svg) as the source for the desktop and companion. After changing it, run `npm run icons` and commit both generated files. Windows uses the same multi-size ICO for the system tray, taskbar and packaged executables. The PNG supplies the other desktop platforms and extension icon.
+
 ## Phase 1 · Minimal desktop exploration · December 2026
 
 **Selected — Ultra Minimal.** The [offline gallery](prototypes/phase-1/Studyline.html) remains a comparison of three directions over one temporary study day; the [screen archive](prototypes/phase-1/Screens.html) preserves their captured states. Production desktop and extension surfaces now use the selected direction. Prototype state remains isolated from production data.
