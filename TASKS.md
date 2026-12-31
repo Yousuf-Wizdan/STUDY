@@ -1,5 +1,12 @@
 # Studyline implementation status
 
+## Windows taskbar logo
+
+- Kept the [Study S artwork](docs/DESIGN_SYSTEM.md#app-icon--study-s). Generated native bitmap frames at 16–128 px and kept the 256 px PNG. Taskbar groups and new pins use the embedded icon and launch command of the installed app or the original portable launcher. Focus windows now receive these settings before they appear.
+- Added regression coverage for installed, portable and development launches. The Windows checks inspect the small and large icons supplied by the running window and extracted by the shell, plus the relaunch properties.
+- Passed the build, type checking, lint and 120 unit tests. The disposable Electron desktop workflow passed with software rendering after a screenshot timeout. Verified all ten embedded frames byte-for-byte in the Windows x64 app and portable launcher (store compression). Under Wine, `LoadImage` loaded all ICO sizes and `ExtractIconEx` returned the Study S colors from both executables. An in-process check of the Windows Electron window factory under Wine returned the expected 16 and 32 px icons via `WM_GETICON` before showing the window.
+- **Pending** — confirm the taskbar button, pin and relaunch in Windows Explorer. Run `node tests/taskbar-icon.mjs` against the development build and with `STUDYLINE_E2E_EXE` pointing at the unpacked app. Run `scripts/smoke-portable.ps1` for the portable launcher. Wine crashed when showing the window on this Linux host. The GitHub connection lacks permission to add a Windows workflow.
+
 ## Current README gallery · Studyline 0.1.4
 
 - Captured Today, Board, Day, the running timer and Progress from one clean build of `9d46c50` with a disposable Electron profile. The application code matches the latest release, `v0.1.4`.

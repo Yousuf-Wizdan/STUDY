@@ -15,13 +15,18 @@ try {
     $child = Get-CimInstance Win32_Process -Filter "Name = 'Studyline.exe'" |
       Where-Object { $_.CommandLine -like "*$profile*" -and $_.CommandLine -notlike '*--type=*' } |
       Select-Object -First 1
-    if ($child -and (Test-Path -LiteralPath (Join-Path $profile 'studyline.sqlite'))) { break }
+    if ($child) {
+      $window = (Get-Process -Id $child.ProcessId).MainWindowHandle
+      if ($window -ne [IntPtr]::Zero) { break }
+    }
     if ($wrapper.HasExited) { throw "Portable wrapper exited before startup with code $($wrapper.ExitCode)." }
     Start-Sleep -Milliseconds 500
   } while ([DateTime]::UtcNow -lt $deadline)
   if (!$child -or !(Test-Path -LiteralPath (Join-Path $profile 'studyline.sqlite'))) {
     throw 'Portable launch did not create the isolated SQLite profile.'
   }
+  if ($window -eq [IntPtr]::Zero) { throw 'The portable app did not show its main window.' }
+  & "$PSScriptRoot/../tests/taskbar-properties.ps1" $window.ToInt64() $portable $portable
   node scripts/check-sqlite.mjs (Join-Path $profile 'studyline.sqlite')
   if ($LASTEXITCODE -ne 0) { throw 'The portable database failed its integrity check.' }
   Write-Output 'Portable executable launched and created a healthy SQLite profile.'
