@@ -6,7 +6,7 @@
 
 Plan your day and compare scheduled tasks with time studied. No account required.
 
-[**Download for Windows x64**](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) · [First session](#your-first-study-session) · [Chrome and Edge](#focus-guard-for-chrome-and-edge) · [Build from source](#build-from-source)
+[**Download for Windows x64**](https://github.com/Yousuf-Wizdan/STUDY/releases/latest) · [Screenshots](#screenshots) · [Chrome and Edge](#focus-guard-for-chrome-and-edge) · [Build from source](#build-from-source)
 
 ![Studyline 0.1.4 on Today with a 50-minute dynamic programming task, three tasks for later, and 2 hours 15 minutes toward a 4-hour goal.](docs/screenshots/today.png)
 
@@ -39,7 +39,17 @@ Get-FileHash -Path .\Studyline-*.exe, .\Studyline-*.zip -Algorithm SHA256
 
 Set your daily target, time zone, and the start of your study day in **Settings → Goals**. If you study past midnight, a later start keeps those hours with the previous day.
 
-## Planning, focus, and progress
+## Screenshots
+
+Follow the same study day in Studyline 0.1.4. Select any screenshot to see it at full size.
+
+| Planner · Board | Planner · Day |
+| --- | --- |
+| [![Dynamic programming is up next, with three tasks remaining and three completed.](docs/screenshots/board.png)](docs/screenshots/board.png) | [![Three morning sessions shown beside their planned time blocks.](docs/screenshots/planner.png)](docs/screenshots/planner.png) |
+
+| Study timer · Dark mode | Progress · Weekly overview |
+| --- | --- |
+| [![A 50-minute dynamic programming session with pause, finish, and break controls.](docs/screenshots/timer.png)](docs/screenshots/timer.png) | [![Seven days of study time, 68% syllabus coverage, and the latest mock score.](docs/screenshots/progress.png)](docs/screenshots/progress.png) |
 
 - **Planner** opens on **Agenda**. Choose **Study next** to bring a task to Today without changing its schedule. Use **Board** to see what’s next and what’s done, **Day** to adjust blocks in ten-minute steps, or **Week** and **Month** to plan ahead.
 - **Focus Mode** fills the screen with your timer. Press **Esc** to return without pausing. For lectures and PDFs, press **Ctrl+Shift+T** to float the **Mini timer** above your notes.

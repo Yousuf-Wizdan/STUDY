@@ -1,5 +1,10 @@
 # Studyline implementation status
 
+## Current README gallery · Studyline 0.1.4
+
+- Captured Today, Board, Day, the running timer and Progress from one clean build of `9d46c50` with a disposable Electron profile. The application code matches the latest release, `v0.1.4`.
+- Build and 117 unit tests passed. Verified all five images against the new captures, checked local links and anchors, and confirmed the gallery fits at 1280 and 390 px. No gallery blockers.
+
 ## Single README screenshot · Studyline 0.1.4
 
 - Replaced the gallery and separate logo in the [README](README.md) with one [Today capture](docs/screenshots/today.png) from a clean build of `7da8ca4`. The application code matches release `v0.1.4`. Used sample data in a disposable Electron profile on Linux.

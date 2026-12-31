@@ -10,7 +10,7 @@ Use [the SVG](../resources/icon.svg) as the source for the desktop and companion
 
 ## README screenshots
 
-Use a single [Today screenshot](screenshots/today.png) in the root README. Capture the latest desktop build at 2× in a disposable profile using the default light appearance. Show the next task, daily goal and queue together. Label the version and sample data in the caption. Keep the other feature descriptions in text.
+Lead with [Today](screenshots/today.png), then pair Planner Board with Day and the running dark timer with Progress. Capture all five screens at 2× from the same release build and disposable profile so the task names and study totals agree. Label the version and sample data, and link thumbnails to the full-size PNGs.
 
 For release notes, pin images to the matching documentation revision so older releases keep their original appearance.
 
